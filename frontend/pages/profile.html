@@ -1,380 +1,353 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
     <script src="../assets/js/auth-guard.js"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Profile - MTALK</title>
-    <link rel="icon" href="https://t3.ftcdn.net/jpg/06/76/63/78/360_F_676637882_ywOxjtsIXUK79F6lKVtXAwYiI9zZ2h3H.jpg"
-        type="image/png">
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/css/performance.css">
-    <link rel="stylesheet" href="../assets/css/premium-buttons.css">
-    <link rel="stylesheet" href="../assets/css/responsive.css">
-    <link rel="stylesheet" href="../assets/css/nav-search.css">
-    <link rel="stylesheet" href="../assets/css/notifications.css">
-    <link rel="stylesheet" href="../assets/css/beast-mode.css">
-      <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/global.css" />
-  <link rel="stylesheet" href="../assets/css/profile.css" />
+    <title>Profile — MouthTalk</title>
+    <meta name="description" content="Manage your MouthTalk profile, Movie DNA preferences, followers, and verified review history.">
+    <link rel="icon" href="https://t3.ftcdn.net/jpg/06/76/63/78/360_F_676637882_ywOxjtsIXUK79F6lKVtXAwYiI9zZ2h3H.jpg" type="image/png">
+
+    <!-- Fonts: Space Grotesk (geometric headings) + Inter (body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="../manifest.json">
+
+    <!-- Shared Base + Homepage Editorial System + Profile Styles -->
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/home.css?v=spfy5">
+    <link rel="stylesheet" href="../assets/css/profile-editorial.css?v=spfy5">
 </head>
 
-<body>
-    <div id="loading-overlay">
-        <div class="spinner"></div>
-    </div>
+<body class="mt-home mt-profile">
 
-    <!-- Header -->
-  <div class="ambient-glow"></div>
-  <header class="site-header">
-    <a href="../index.html" class="site-logo">MTALK</a>
-    <button class="hamburger-btn" aria-label="Toggle navigation menu" onclick="toggleMenu()">☰</button>
-    <nav class="site-nav" aria-label="Main navigation">
-      <a href="../index.html">Home</a>
-      <a href="profile.html">Profile</a>
-      <a href="location.html">Location</a>
-      <a href="about.html">About</a>
+    <a href="#main-content" class="mt-skip-link">Skip to profile</a>
+
+    <!-- ─── NAVIGATION BAR (Shared with Homepage) ─── -->
+    <header class="mt-header" id="siteHeader">
+        <div class="mt-header-inner">
+            <a href="../index.html" class="mt-brand" aria-label="MouthTalk Home">
+                <span class="mt-brand-mark" aria-hidden="true">
+                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                        <path d="M7 3v18"></path>
+                        <path d="M17 3v18"></path>
+                        <path d="M3 12h18"></path>
+                    </svg>
+                </span>
+                <span>MouthTalk<span class="mt-brand-dot">.</span></span>
+            </a>
+
+            <nav class="mt-nav" aria-label="Primary navigation">
+                <a href="../index.html" class="mt-nav-link">Home</a>
+                <a href="get-started.html" class="mt-nav-link">Explore</a>
+                <a href="../index.html#community-reviews" class="mt-nav-link">Reviews</a>
+                <a href="location.html" class="mt-nav-link">Location</a>
+                <a href="about.html" class="mt-nav-link">About</a>
+            </nav>
+
+            <div class="mt-nav-actions">
+                <!-- Search -->
+                <div class="mt-popover-anchor">
+                    <button type="button" class="mt-icon-btn" id="searchToggleBtn" aria-label="Search films and members" aria-expanded="false" aria-controls="searchPopover">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </button>
+                    <div class="mt-popover" id="searchPopover" role="dialog" aria-label="Search films and members">
+                        <div class="mt-search-box">
+                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                            <input type="search" id="profHeaderSearchInput" class="mt-search-input" placeholder="Search films, directors, members..." autocomplete="off" aria-label="Search films and members">
+                        </div>
+                        <div class="mt-popover-body" id="profHeaderSearchResults"></div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="mt-popover-anchor">
+                    <button type="button" class="mt-icon-btn" id="notifToggleBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPopover">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                        </svg>
+                        <span class="mt-badge-count" id="notifCountBadge">0</span>
+                    </button>
+                    <div class="mt-popover" id="notifPopover" role="dialog" aria-label="Notifications">
+                        <div class="mt-popover-head">
+                            <span class="mt-popover-title">Notifications</span>
+                            <button type="button" class="mt-popover-action" id="notifMarkAllBtn">Mark all read</button>
+                        </div>
+                        <div class="mt-popover-body" id="notifPopoverBody"></div>
+                    </div>
+                </div>
+
+                <!-- Account Menu -->
+                <div class="mt-popover-anchor" id="navProfileAnchor">
+                    <button type="button" class="mt-profile-btn" id="profileToggleBtn" aria-label="Account menu" aria-expanded="false" aria-controls="profilePopover">
+                        <span class="mt-profile-avatar" id="navProfileAvatar">M</span>
+                        <span class="mt-profile-name" id="navProfileName">Profile</span>
+                    </button>
+                    <div class="mt-popover mt-popover-sm" id="profilePopover" role="menu">
+                        <a href="profile.html" class="mt-menu-item" role="menuitem">My Profile</a>
+                        <button type="button" class="mt-menu-item danger" id="menuLogoutBtn" role="menuitem">Sign Out</button>
+                    </div>
+                </div>
+
+                <button type="button" class="mt-mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mt-mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+        <a href="../index.html" class="mt-mobile-link">Home</a>
+        <a href="get-started.html" class="mt-mobile-link">Explore</a>
+        <a href="../index.html#community-reviews" class="mt-mobile-link">Reviews</a>
+        <a href="location.html" class="mt-mobile-link">Location</a>
+        <a href="about.html" class="mt-mobile-link">About</a>
+        <div class="mt-mobile-divider"></div>
+        <a href="profile.html" class="mt-mobile-link active" id="mobileAuthLink">Profile</a>
     </nav>
-  </header>
 
-    <!-- Follows Modal -->
-    <div class="modal-overlay" id="followsModal" onclick="closeFollowsModal()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3 class="modal-title" id="modalTitle">Followers</h3>
-                <button class="modal-close" onclick="closeFollowsModal()">&times;</button>
-            </div>
-            <div class="modal-body" id="modalBody">
-                <!-- List items will be rendered here -->
-            </div>
-        </div>
-    </div>
+    <main id="main-content">
 
-    <!-- Profile Section -->
-    <div class="profile-container">
-        <img id="profile-img" class="profile-img"
-            src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Icon-round-Question_mark.svg/768px-Icon-round-Question_mark.svg.png"
-            alt="User">
-
-        <div class="user-info">
-            <div id="auth-badge" class="badge">-</div>
-            <h2 class="username-row">
-                <span id="name-text">Loading...</span>
-                <span class="verified-badge" id="verified-badge"></span>
-            </h2>
-            <p id="display-contact">-</p>
-            <div class="stats-bar" style="border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 20px;">
-                <div class="stat-item" onclick="openFollowsModal('followers')">
-                    <span class="stat-value" id="follower-count">0</span>
-                    <span class="stat-label">Followers</span>
-                </div>
-                <div class="stat-item" onclick="openFollowsModal('following')">
-                    <span class="stat-value" id="following-count">0</span>
-                    <span class="stat-label">Following</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Read-only info display -->
-        <div class="info-display" id="info-display" style="display:none;">
-            <div class="info-display-title">Your Movie DNA</div>
-            <div class="info-row">
-                <span class="info-label">Name</span>
-                <span class="info-value" id="ro-name">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Mother Tongue</span>
-                <span class="info-value" id="ro-tongue">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Fav Actor</span>
-                <span class="info-value" id="ro-actor">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Fav Actress</span>
-                <span class="info-value" id="ro-actress">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Fav Director</span>
-                <span class="info-value" id="ro-director">—</span>
-            </div>
-            <div class="info-row">
-                <span class="info-label">Fav Composer</span>
-                <span class="info-value" id="ro-composer">—</span>
-            </div>
-        </div>
-
-        <button class="btn-edit" id="btn-edit" onclick="toggleEdit()">✎ Edit Profile</button>
-
-        <div class="edit-section" id="edit-section">
-            <div class="input-group">
-                <label style="display:block; margin-bottom:8px; font-size:12px; color:#FF073A;">Name</label>
-                <input type="text" id="user-name-input" class="premium-input" style="width:100%"
-                    placeholder="Your Name">
-            </div>
-            <div class="input-group" id="edit-prefs" style="display:none;">
-                <label style="display:block; margin-bottom:8px; font-size:12px; color:#FF073A;">Mother Tongue</label>
-                <input type="text" id="tongue-input" class="premium-input" style="width:100%"
-                    placeholder="Mother Tongue">
-            </div>
-            <div class="input-group" id="edit-actor-wrap" style="display:none;">
-                <label style="display:block; margin-bottom:8px; font-size:12px; color:#FF073A;">Favourite
-                    Actor</label>
-                <input type="text" id="actor-input" class="premium-input" style="width:100%"
-                    placeholder="Favourite Actor">
-            </div>
-            <div class="input-group" id="edit-actress-wrap" style="display:none;">
-                <label style="display:block; margin-bottom:8px; font-size:12px; color:#FF073A;">Favourite
-                    Actress</label>
-                <input type="text" id="actress-input" class="premium-input" style="width:100%"
-                    placeholder="Favourite Actress">
-            </div>
-            <div class="input-group" id="edit-director-wrap" style="display:none;">
-                <label style="display:block; margin-bottom:8px; font-size:12px; color:#FF073A;">Favourite
-                    Director</label>
-                <input type="text" id="director-input" class="premium-input" style="width:100%"
-                    placeholder="Favourite Director">
-            </div>
-            <div class="input-group" id="edit-composer-wrap" style="display:none;">
-                <label style="display:block; margin-bottom:8px; font-size:12px; color:#FF073A;">Favourite
-                    Composer</label>
-                <input type="text" id="composer-input" class="premium-input" style="width:100%"
-                    placeholder="Favourite Composer">
-            </div>
-            <button class="btn-update premium-btn" style="margin-top: 20px;" onclick="updateProfile()">Update
-                Profile</button>
-        </div>
-
-        <button class="btn-logout premium-btn" style="margin-top: 15px;" onclick="logout()">Logout Session</button>
-
-        <!-- Firebase SDKs for logout -->
-        <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
-        <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js"></script>
-        <script src="../assets/js/firebase-init.js"></script>
-        <script src="../assets/js/premium-buttons.js"></script>
-        <script src="../assets/js/responsive.js"></script>
-
-        <script>
-            const BADGE_MAP = {
-                rocky: { emoji: '💪', name: 'ROCKY' },
-                ram: { emoji: '🌸', name: 'RAM' },
-                shivaji: { emoji: '🏛️', name: 'SHIVAJI' },
-                anil: { emoji: '👨‍👩‍👧‍👦', name: 'ANIL' }
-            };
-
-            async function fetchUserData() {
-                try {
-                    const res = await fetch('/api/auth/me', { credentials: 'include' });
-                    if (!res.ok) {
-                        window.location.href = 'login.html';
-                        return;
-                    }
-                    const userData = await res.json();
-
-                    document.getElementById('name-text').textContent = userData.fullName;
-                    document.getElementById('user-name-input').value = userData.fullName;
-                    document.getElementById('display-contact').textContent = (userData.email || userData.phone || '-');
-                    document.getElementById('info-display').setAttribute('data-uid', userData.uid);
-                
-                    // Display Follow Stats
-                    document.getElementById('follower-count').textContent = userData.followerCount || 0;
-                    document.getElementById('following-count').textContent = userData.followingCount || 0;
-                    
-                    // Badge Logic
-                    const bType = userData.badge || 'rocky';
-                    document.getElementById('auth-badge').textContent = (userData.provider || 'JWT') + ' authenticated';
-
-                    if (userData.picture) {
-                        document.getElementById('profile-img').src = userData.picture;
-                    }
-
-                    // Verified badge with emoji
-                    if (userData.badge && BADGE_MAP[userData.badge]) {
-                        const vb = document.getElementById('verified-badge');
-                        vb.textContent = BADGE_MAP[userData.badge].emoji;
-                        vb.classList.add('visible');
-                    }
-
-                    // Always show Movie DNA section with available data
-                    document.getElementById('info-display').style.display = 'block';
-                    document.getElementById('ro-name').textContent = userData.fullName || '—';
-                    document.getElementById('ro-tongue').textContent = userData.motherTongue || '—';
-                    document.getElementById('ro-actor').textContent = userData.actor || '—';
-                    document.getElementById('ro-actress').textContent = userData.favouriteActress || '—';
-                    document.getElementById('ro-director').textContent = userData.favouriteDirector || '—';
-                    document.getElementById('ro-composer').textContent = userData.favouriteComposer || '—';
-
-                    // Show edit pref inputs only if onboarding was completed
-                    if (userData.onboardingComplete) {
-                        document.getElementById('edit-prefs').style.display = 'block';
-                        document.getElementById('edit-actor-wrap').style.display = 'block';
-                        document.getElementById('edit-actress-wrap').style.display = 'block';
-                        document.getElementById('edit-director-wrap').style.display = 'block';
-                        document.getElementById('edit-composer-wrap').style.display = 'block';
-
-                        if (userData.motherTongue) document.getElementById('tongue-input').value = userData.motherTongue;
-                        if (userData.actor) document.getElementById('actor-input').value = userData.actor;
-                        if (userData.favouriteActress) document.getElementById('actress-input').value = userData.favouriteActress;
-                        if (userData.favouriteDirector) document.getElementById('director-input').value = userData.favouriteDirector;
-                        if (userData.favouriteComposer) document.getElementById('composer-input').value = userData.favouriteComposer;
-                    }
-
-                    document.getElementById('loading-overlay').style.display = 'none';
-                } catch (err) {
-                    console.error(err);
-                    window.location.href = 'login.html';
-                }
-            }
-
-            function toggleEdit() {
-                const section = document.getElementById('edit-section');
-                const btn = document.getElementById('btn-edit');
-                const infoDisplay = document.getElementById('info-display');
-                if (section.classList.contains('visible')) {
-                    section.classList.remove('visible');
-                    if (infoDisplay && infoDisplay.textContent.trim()) infoDisplay.style.display = 'block';
-                    btn.innerHTML = '✎ Edit Profile';
-                } else {
-                    section.classList.add('visible');
-                    if (infoDisplay) infoDisplay.style.display = 'none';
-                    btn.innerHTML = '✕ Cancel';
-                }
-            }
-
-            async function updateProfile() {
-                const fullName = document.getElementById('user-name-input').value;
-
-                const motherTongue = document.getElementById('tongue-input') ? document.getElementById('tongue-input').value : undefined;
-                const actor = document.getElementById('actor-input') ? document.getElementById('actor-input').value : undefined;
-                const favouriteActress = document.getElementById('actress-input') ? document.getElementById('actress-input').value : undefined;
-                const favouriteDirector = document.getElementById('director-input') ? document.getElementById('director-input').value : undefined;
-                const favouriteComposer = document.getElementById('composer-input') ? document.getElementById('composer-input').value : undefined;
-
-                try {
-                    const res = await fetch('/api/auth/profile', {
-                        method: 'PATCH',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ fullName, motherTongue, actor, favouriteActress, favouriteDirector, favouriteComposer })
-                    });
-
-                    if (res.ok) {
-                        const data = await res.json();
-                        document.getElementById('name-text').textContent = data.user.fullName;
-                        document.getElementById('ro-name').textContent = data.user.fullName || '—';
-                        if (motherTongue) document.getElementById('ro-tongue').textContent = motherTongue;
-                        if (actor) document.getElementById('ro-actor').textContent = actor;
-                        if (favouriteActress) document.getElementById('ro-actress').textContent = favouriteActress;
-                        if (favouriteDirector) document.getElementById('ro-director').textContent = favouriteDirector;
-                        if (favouriteComposer) document.getElementById('ro-composer').textContent = favouriteComposer;
-                        toggleEdit();
-                        alert("Profile updated successfully!");
-                    } else {
-                        const error = await res.json();
-                        alert(error.error || "Failed to update profile");
-                    }
-                } catch (err) {
-                    console.error(err);
-                    alert("An error occurred. Please try again.");
-                }
-            }
-
-            async function logout() {
-                try {
-                    // 1. Clear backend JWT cookie
-                    await fetch('/api/auth/logout', { method: 'POST' });
-
-                    // 2. Firebase signOut
-                    await firebase.auth().signOut();
-
-                    // 3. Redirect
-                    window.location.href = 'login.html';
-                } catch (err) {
-                    console.error(err);
-                    location.reload();
-                }
-            }
-
-            fetchUserData();
-        </script>
-
-    <!-- Social List Logic -->
-    <script>
-        async function openFollowsModal(type) {
-            const modal = document.getElementById('followsModal');
-            const title = document.getElementById('modalTitle');
-            const body = document.getElementById('modalBody');
-
-            // Find current user's UID (it's stored in public window.currentUser from profile.html logic or we can fetch it again)
-            // But we already have it from the /me call which filled userData
-            const uid = document.getElementById('info-display').getAttribute('data-uid');
-
-            title.textContent = type === 'followers' ? 'Followers' : 'Following';
-            body.innerHTML = '<div class="search-loading"><div class="spinner"></div></div>';
-            modal.classList.add('active');
-
-            try {
-                const res = await fetch(`/api/users/${uid}/${type}`);
-                if (!res.ok) throw new Error('Fetch failed');
-                const users = await res.json();
-
-                if (users.length === 0) {
-                    body.innerHTML = `<div class="search-no-results">No ${type} yet.</div>`;
-                    return;
-                }
-
-                body.innerHTML = users.map(u => `
-                    <div class="list-item">
-                        <img class="list-avatar" src="${u.picture || 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Icon-round-Question_mark.svg/768px-Icon-round-Question_mark.svg.png'}" alt="" onclick="window.location.href='user-details.html?id=${u.uid}'">
-                        <div class="list-info" onclick="window.location.href='user-details.html?id=${u.uid}'">
-                            <div class="list-name">${esc(u.fullName)}</div>
-                            <div class="list-badge">${u.badge ? u.badge.toUpperCase() : 'MEMBER'}</div>
+        <!-- ─── PROFILE HEADER ─── -->
+        <section class="mt-prof-hero">
+            <div class="mt-container">
+                <div class="mt-prof-header-card">
+                    <div class="mt-prof-identity">
+                        <div class="mt-prof-avatar" id="profileAvatar">M</div>
+                        <div>
+                            <div class="mt-prof-badges">
+                                <span class="mt-prof-chip" id="tribeChip" style="display:none;">Tribe</span>
+                                <span class="mt-prof-chip neutral" id="providerChip">Account</span>
+                            </div>
+                            <h1 class="mt-prof-name" id="nameText">Loading...</h1>
+                            <p class="mt-prof-contact" id="displayContact">—</p>
                         </div>
                     </div>
-                `).join('');
 
-            } catch (err) {
-                console.error(err);
-                body.innerHTML = '<div class="search-no-results">Failed to load list.</div>';
-            }
-        }
+                    <div class="mt-prof-right">
+                        <div class="mt-prof-stats">
+                            <button type="button" class="mt-prof-stat-btn" id="followersBtn">
+                                <span class="mt-prof-stat-val" id="followerCount">0</span>
+                                <span class="mt-prof-stat-lbl">Followers</span>
+                            </button>
+                            <button type="button" class="mt-prof-stat-btn" id="followingBtn">
+                                <span class="mt-prof-stat-val" id="followingCount">0</span>
+                                <span class="mt-prof-stat-lbl">Following</span>
+                            </button>
+                            <div class="mt-prof-stat-btn">
+                                <span class="mt-prof-stat-val" id="reviewCount">0</span>
+                                <span class="mt-prof-stat-lbl">Reviews</span>
+                            </div>
+                        </div>
 
-        function closeFollowsModal() {
-            document.getElementById('followsModal').classList.remove('active');
-        }
-
-        function esc(str) {
-            const d = document.createElement('div');
-            d.textContent = str || '';
-            return d.innerHTML;
-        }
-    </script>
-    <script src="../assets/js/nav-search.js"></script>
-    <script src="../assets/js/notifications.js"></script>
-    <script src="../assets/js/beast-mode-nav.js"></script>
-    <!-- Follows Modal -->
-    <div class="modal-overlay" id="followsModal" onclick="closeFollowsModal()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <div class="modal-header">
-                <h3 class="modal-title" id="modalTitle">Followers</h3>
-                <button class="modal-close" onclick="closeFollowsModal()">&times;</button>
+                        <div class="mt-prof-actions">
+                            <button type="button" class="mt-btn mt-btn-secondary" id="editProfileBtn">Edit Profile</button>
+                            <button type="button" class="mt-btn mt-btn-danger-ghost" id="logoutBtn">Sign Out</button>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="modal-body" id="modalBody">
-                <!-- List items will be rendered here -->
+        </section>
+
+        <!-- ─── 2-COLUMN BODY: MOVIE DNA + REVIEW HISTORY ─── -->
+        <section class="mt-prof-body">
+            <div class="mt-container">
+                <div class="mt-prof-grid">
+                    <!-- Left: Movie DNA & Edit Form -->
+                    <div class="mt-panel">
+                        <div class="mt-panel-head">
+                            <h2 class="mt-panel-title">Your Movie DNA</h2>
+                            <button type="button" class="mt-panel-action" id="inlineEditToggle">Edit</button>
+                        </div>
+
+                        <div class="mt-dna-ledger" id="dnaLedger">
+                            <div class="mt-dna-row">
+                                <span class="mt-dna-key">Name</span>
+                                <span class="mt-dna-val" id="roName">—</span>
+                            </div>
+                            <div class="mt-dna-row">
+                                <span class="mt-dna-key">Mother Tongue</span>
+                                <span class="mt-dna-val" id="roTongue">—</span>
+                            </div>
+                            <div class="mt-dna-row">
+                                <span class="mt-dna-key">Fav Actor</span>
+                                <span class="mt-dna-val" id="roActor">—</span>
+                            </div>
+                            <div class="mt-dna-row">
+                                <span class="mt-dna-key">Fav Actress</span>
+                                <span class="mt-dna-val" id="roActress">—</span>
+                            </div>
+                            <div class="mt-dna-row">
+                                <span class="mt-dna-key">Fav Director</span>
+                                <span class="mt-dna-val" id="roDirector">—</span>
+                            </div>
+                            <div class="mt-dna-row">
+                                <span class="mt-dna-key">Fav Composer</span>
+                                <span class="mt-dna-val" id="roComposer">—</span>
+                            </div>
+                        </div>
+
+                        <form class="mt-edit-form" id="editForm">
+                            <div class="mt-field">
+                                <label for="inputName">Name</label>
+                                <input type="text" id="inputName" class="mt-field-input" maxlength="100" required>
+                            </div>
+                            <div class="mt-field" data-pref-field style="display:none;">
+                                <label for="inputTongue">Mother Tongue</label>
+                                <input type="text" id="inputTongue" class="mt-field-input" maxlength="50">
+                            </div>
+                            <div class="mt-field" data-pref-field style="display:none;">
+                                <label for="inputActor">Favourite Actor</label>
+                                <input type="text" id="inputActor" class="mt-field-input" maxlength="100">
+                            </div>
+                            <div class="mt-field" data-pref-field style="display:none;">
+                                <label for="inputActress">Favourite Actress</label>
+                                <input type="text" id="inputActress" class="mt-field-input" maxlength="100">
+                            </div>
+                            <div class="mt-field" data-pref-field style="display:none;">
+                                <label for="inputDirector">Favourite Director</label>
+                                <input type="text" id="inputDirector" class="mt-field-input" maxlength="100">
+                            </div>
+                            <div class="mt-field" data-pref-field style="display:none;">
+                                <label for="inputComposer">Favourite Composer</label>
+                                <input type="text" id="inputComposer" class="mt-field-input" maxlength="100">
+                            </div>
+                            <div class="mt-edit-actions">
+                                <button type="button" class="mt-btn mt-btn-secondary" id="cancelEditBtn">Cancel</button>
+                                <button type="submit" class="mt-btn mt-btn-primary" id="saveProfileBtn">Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Right: Review History -->
+                    <div class="mt-panel">
+                        <div class="mt-panel-head">
+                            <h2 class="mt-panel-title">Your Verified Reviews</h2>
+                            <a href="get-started.html" class="mt-panel-action">Explore Films</a>
+                        </div>
+                        <div id="reviewsHistory">
+                            <div class="mt-skel" style="height: 110px; margin-bottom: 12px;" aria-hidden="true"></div>
+                            <div class="mt-skel" style="height: 110px;" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
+
+    </main>
+
+    <!-- ─── FOLLOWERS / FOLLOWING MODAL ─── -->
+    <div class="mt-modal-backdrop" id="followsModal" role="dialog" aria-modal="true" aria-labelledby="followsModalTitle">
+        <div class="mt-modal-card">
+            <div class="mt-modal-head">
+                <h2 id="followsModalTitle">Followers</h2>
+                <button type="button" class="mt-icon-btn" id="closeFollowsBtn" aria-label="Close modal">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="mt-modal-body" id="followsModalBody"></div>
         </div>
     </div>
-  <footer class="site-footer">
-    <div class="footer-brand">MTALK</div>
-    <p class="footer-tagline">Its word of mouth</p>
-    <div class="footer-links">
-      <a href="about.html">About</a>
-      <a href="../index.html">Home</a>
+
+    <!-- ─── MINIMAL EDITORIAL FOOTER ─── -->
+    <footer class="mt-footer">
+        <div class="mt-container">
+            <div class="mt-footer-grid">
+                <div>
+                    <a href="../index.html" class="mt-brand">
+                        <span class="mt-brand-mark" aria-hidden="true">
+                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                                <path d="M7 3v18"></path>
+                                <path d="M17 3v18"></path>
+                                <path d="M3 12h18"></path>
+                            </svg>
+                        </span>
+                        <span>MouthTalk<span class="mt-brand-dot">.</span></span>
+                    </a>
+                    <p class="mt-footer-brand-desc">
+                        It's all word of mouth. An editorial home for cinema discovery and ticket-verified audience opinions.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="mt-footer-heading">Platform</h3>
+                    <ul class="mt-footer-links">
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="get-started.html">Explore Movies</a></li>
+                        <li><a href="location.html">Nearby Theatres</a></li>
+                        <li><a href="about.html">About MouthTalk</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="mt-footer-heading">Info &amp; Connect</h3>
+                    <ul class="mt-footer-links">
+                        <li><button type="button" data-info-modal="contact">Contact</button></li>
+                        <li><button type="button" data-info-modal="privacy">Privacy Policy</button></li>
+                        <li><button type="button" data-info-modal="terms">Terms &amp; Conditions</button></li>
+                        <li>
+                            <a href="https://www.instagram.com/mr_ramaiah/" target="_blank" rel="noopener noreferrer" class="mt-social-link">
+                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-footer-bottom">
+                <span>&copy; 2026 MouthTalk. All rights reserved.</span>
+                <span>Built for genuine film lovers.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Footer Info Modal -->
+    <div class="mt-info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+        <div class="mt-info-modal">
+            <div class="mt-info-modal-head">
+                <h3 id="infoModalTitle">Information</h3>
+                <button type="button" class="mt-icon-btn" id="infoModalClose" aria-label="Close modal">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="mt-info-modal-body" id="infoModalBody"></p>
+        </div>
     </div>
-    <p class="footer-copy">© 2026 MTALK. All rights reserved.</p>
-  </footer>
+
+    <!-- Existing Firebase SDKs & shared scripts (preserved for sign-out) -->
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js" defer></script>
+    <script src="../assets/js/firebase-init.js" defer></script>
+    <script src="../assets/js/toast.js" defer></script>
+    <script src="../assets/js/profile-page.js?v=1" defer></script>
 </body>
+
 </html>

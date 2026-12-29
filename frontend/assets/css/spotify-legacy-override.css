@@ -1,0 +1,498 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MouthTalk — Spotify Dark Identity Override for Legacy Pages
+   Applies cleanly to: login.html, location.html, onboarding.html, user-details.html
+   Preserves all layout mechanics, forms, auth flows, Leaflet maps, and JS hooks.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --mt-primary: #1ED760 !important;
+    --mt-primary-dark: #1DB954 !important;
+    --mt-primary-glow: rgba(30, 215, 96, 0.22) !important;
+    --mt-primary-subtle: rgba(30, 215, 96, 0.12) !important;
+    --mt-cyan: #1ED760 !important;
+    --mt-cyan-glow: rgba(30, 215, 96, 0.2) !important;
+    --mt-gold: #E6B85C !important;
+    --mt-success: #1DB954 !important;
+    --mt-error: #E95D6A !important;
+    --mt-warning: #E6B85C !important;
+    --mt-bg: #121212 !important;
+    --mt-bg-elevated: #1F1F1F !important;
+    --mt-surface: #1F1F1F !important;
+    --mt-surface-hover: #282828 !important;
+    --mt-surface-active: #333333 !important;
+    --mt-glass: #1F1F1F !important;
+    --mt-glass-border: #333333 !important;
+    --mt-glass-border-hover: rgba(30, 215, 96, 0.45) !important;
+    --mt-glass-heavy: rgba(18, 18, 18, 0.94) !important;
+    --mt-text-primary: #FFFFFF !important;
+    --mt-text-secondary: #FFFFFF !important;
+    --mt-text-tertiary: #B3B3B3 !important;
+    --mt-text-muted: #6A6A6A !important;
+    --mt-border: #333333 !important;
+    --mt-border-accent: rgba(30, 215, 96, 0.35) !important;
+    --mt-border-accent-hover: #1ED760 !important;
+    --primary: #1ED760 !important;
+    --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Base Canvas & Typography */
+html,
+body {
+    background-color: #121212 !important;
+    color: #FFFFFF !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+h1, h2, h3, h4,
+.site-logo,
+.brand,
+.logo,
+.username-row,
+.dna-title,
+.reviews-title,
+.modal-title {
+    font-family: 'Space Grotesk', 'Inter', sans-serif !important;
+}
+
+.ambient-glow {
+    display: none !important;
+}
+
+/* Shared Legacy Header (.site-header / .header) */
+.site-header,
+.header {
+    background: #000000 !important;
+    border-bottom: 1px solid #282828 !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+}
+
+.site-logo,
+.header .logo {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    letter-spacing: -0.02em !important;
+}
+
+.site-logo::after,
+.header .logo::after {
+    content: '.';
+    color: #1ED760;
+}
+
+.site-nav a,
+.header .nav-links a {
+    color: #B3B3B3 !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 500 !important;
+    text-shadow: none !important;
+}
+
+.site-nav a:hover,
+.site-nav a.active,
+.header .nav-links a:hover,
+.header .nav-links a.active {
+    color: #1ED760 !important;
+    text-shadow: none !important;
+}
+
+.hamburger-btn {
+    color: #FFFFFF !important;
+    border-color: #333333 !important;
+    background: #1F1F1F !important;
+}
+
+/* Primary Buttons (Spotify Pill Green #1ED760, Black Ink) */
+.premium-btn,
+.btn-primary,
+.btn-next,
+.follow-btn.follow,
+.search-btn,
+.fab:not(.secondary) {
+    background: #1ED760 !important;
+    border: 1px solid #1ED760 !important;
+    color: #000000 !important;
+    border-radius: 999px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-weight: 700 !important;
+    text-shadow: none !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+.premium-btn::before,
+.premium-btn::after {
+    display: none !important;
+}
+
+.premium-btn:hover,
+.btn-primary:hover,
+.btn-next:hover,
+.follow-btn.follow:hover,
+.search-btn:hover,
+.fab:not(.secondary):hover {
+    background: #1DB954 !important;
+    border-color: #1DB954 !important;
+    color: #000000 !important;
+    box-shadow: 0 8px 22px rgba(30, 215, 96, 0.25) !important;
+}
+
+.btn-secondary,
+.follow-btn.unfollow,
+.fab.secondary {
+    background: #282828 !important;
+    border: 1px solid #333333 !important;
+    color: #FFFFFF !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+.btn-secondary:hover,
+.follow-btn.unfollow:hover,
+.fab.secondary:hover {
+    background: #333333 !important;
+    border-color: #1ED760 !important;
+    color: #1ED760 !important;
+}
+
+/* ─── login.html ─── */
+.login-container {
+    background: #1F1F1F !important;
+    border: 1px solid #333333 !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+    border-radius: 18px !important;
+}
+
+.login-container::before {
+    background: #1ED760 !important;
+    height: 3px !important;
+}
+
+.login-container h2 {
+    background: none !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    letter-spacing: -0.02em !important;
+}
+
+.tabs {
+    border-bottom-color: #333333 !important;
+}
+
+.tab {
+    font-family: 'Inter', sans-serif !important;
+    color: #B3B3B3 !important;
+}
+
+.tab.active {
+    color: #1ED760 !important;
+    border-bottom-color: #1ED760 !important;
+}
+
+.input-group label {
+    color: #B3B3B3 !important;
+}
+
+.login-container input,
+.onboard-input,
+.premium-input {
+    background: #282828 !important;
+    border: 1px solid #333333 !important;
+    color: #FFFFFF !important;
+    border-radius: 10px !important;
+}
+
+.login-container input:focus,
+.onboard-input:focus,
+.premium-input:focus {
+    border-color: #1ED760 !important;
+    box-shadow: 0 0 0 2px rgba(30, 215, 96, 0.22) !important;
+    background: #282828 !important;
+}
+
+.login-container input::placeholder,
+.onboard-input::placeholder {
+    color: #6A6A6A !important;
+}
+
+.loading-spinner,
+.spinner {
+    border-color: rgba(30, 215, 96, 0.16) !important;
+    border-top-color: #1ED760 !important;
+}
+
+/* ─── location.html ─── */
+#loader {
+    background: #121212 !important;
+}
+
+#loader p {
+    font-family: 'Space Grotesk', sans-serif !important;
+    color: #1ED760 !important;
+}
+
+.leaflet-tile-pane {
+    filter: grayscale(0.65) brightness(0.88) contrast(1.05) !important;
+}
+
+.search-glass,
+.radius-inline {
+    background: #1F1F1F !important;
+    border: 1px solid #333333 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55) !important;
+}
+
+.search-glass:focus-within {
+    border-color: #1ED760 !important;
+    box-shadow: 0 0 0 2px rgba(30, 215, 96, 0.22) !important;
+}
+
+.search-input {
+    color: #FFFFFF !important;
+}
+
+.search-input::placeholder {
+    color: #6A6A6A !important;
+}
+
+.radius-inline label {
+    color: #1ED760 !important;
+}
+
+.radius-inline input[type="range"],
+.slider {
+    accent-color: #1ED760 !important;
+}
+
+.results-panel,
+.detail-panel,
+.radius-panel,
+.nav-overlay {
+    background: #1F1F1F !important;
+    border-color: #333333 !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6) !important;
+}
+
+.results-header,
+.nav-header {
+    background: #000000 !important;
+    border-bottom: 1px solid #282828 !important;
+}
+
+.results-header h3 {
+    color: #FFFFFF !important;
+}
+
+.stat-card {
+    background: #282828 !important;
+    border: 1px solid #333333 !important;
+}
+
+.stat-card span {
+    color: #B3B3B3 !important;
+}
+
+.stat-card strong {
+    color: #1ED760 !important;
+}
+
+.nav-header button {
+    background: #1ED760 !important;
+    color: #000000 !important;
+}
+
+/* ─── onboarding.html ─── */
+.progress-bar {
+    background: #1ED760 !important;
+    box-shadow: none !important;
+}
+
+.brand {
+    color: #FFFFFF !important;
+    letter-spacing: -0.02em !important;
+}
+
+.brand::after {
+    content: '.';
+    color: #1ED760;
+}
+
+.step-counter,
+.step-label {
+    color: #1ED760 !important;
+    text-shadow: none !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.step h2 {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+    white-space: normal !important;
+}
+
+.step h2 span {
+    color: #1ED760 !important;
+}
+
+.btn-skip {
+    color: #B3B3B3 !important;
+}
+
+.btn-skip:hover {
+    color: #FFFFFF !important;
+}
+
+.pic-upload-area {
+    background: #1F1F1F !important;
+    border-color: #333333 !important;
+}
+
+.pic-upload-area:hover {
+    border-color: #1ED760 !important;
+}
+
+.quiz-progress {
+    color: #1ED760 !important;
+}
+
+.quiz-option {
+    background: #1F1F1F !important;
+    border: 1px solid #333333 !important;
+    color: #FFFFFF !important;
+}
+
+.quiz-option:hover {
+    background: #282828 !important;
+    border-color: #1ED760 !important;
+}
+
+.badge-reveal {
+    background: #1F1F1F !important;
+    border: 1px solid #333333 !important;
+    border-radius: 18px !important;
+}
+
+/* ─── user-details.html ─── */
+.profile-container {
+    background: #1F1F1F !important;
+    border: 1px solid #333333 !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55) !important;
+    border-radius: 18px !important;
+}
+
+.profile-img {
+    border: 3px solid #1ED760 !important;
+    box-shadow: none !important;
+}
+
+.username-row {
+    color: #FFFFFF !important;
+    text-shadow: none !important;
+}
+
+.badge,
+.relationship-label.mutual,
+.mutual-label {
+    background: rgba(30, 215, 96, 0.14) !important;
+    border: 1px solid rgba(30, 215, 96, 0.35) !important;
+    color: #1ED760 !important;
+}
+
+.relationship-label {
+    background: #282828 !important;
+    color: #B3B3B3 !important;
+}
+
+.dna-section,
+.review-card {
+    background: #282828 !important;
+    border: 1px solid #333333 !important;
+}
+
+.dna-title {
+    color: #1ED760 !important;
+    border-bottom-color: #333333 !important;
+}
+
+.dna-label,
+.stat-label,
+.review-date,
+.list-badge {
+    color: #B3B3B3 !important;
+}
+
+.reviews-title::after {
+    background: #333333 !important;
+}
+
+.review-card:hover {
+    border-color: rgba(30, 215, 96, 0.45) !important;
+    background: #333333 !important;
+}
+
+.review-movie {
+    color: #1ED760 !important;
+}
+
+.review-rating {
+    color: #E6B85C !important;
+}
+
+.review-text {
+    color: #FFFFFF !important;
+    font-family: 'Inter', sans-serif !important;
+}
+
+.stats-bar {
+    border-top-color: #333333 !important;
+    border-bottom-color: #333333 !important;
+}
+
+.stat-item:hover .stat-value {
+    color: #1ED760 !important;
+    text-shadow: none !important;
+}
+
+#loading-overlay {
+    background: #121212 !important;
+}
+
+.modal-overlay {
+    background: rgba(0, 0, 0, 0.78) !important;
+}
+
+.modal-content {
+    background: #1F1F1F !important;
+    border: 1px solid #333333 !important;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.7) !important;
+}
+
+.modal-header {
+    border-bottom-color: #333333 !important;
+}
+
+.modal-title {
+    color: #FFFFFF !important;
+}
+
+.modal-close {
+    color: #B3B3B3 !important;
+}
+
+.modal-close:hover {
+    color: #FFFFFF !important;
+}
+
+.list-item {
+    border-bottom-color: #282828 !important;
+}
+
+.list-item:hover {
+    background: #282828 !important;
+}
+
+.list-avatar {
+    border-color: #333333 !important;
+}

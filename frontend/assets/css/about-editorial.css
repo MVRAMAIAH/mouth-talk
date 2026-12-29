@@ -1,0 +1,319 @@
+﻿/* ═══════════════════════════════════════════════════════════════════════════
+   MouthTalk — About Page Editorial Styles (Companion to home.css)
+   Scoped to body.mt-about. Uses exact official palette tokens from home.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.mt-about {
+    padding-bottom: 0;
+}
+
+/* ─── Hero / Editorial Intro + Founder Feature ─── */
+.mt-about-hero {
+    padding: 48px 0 60px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg);
+}
+
+.mt-about-hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 44px;
+    align-items: center;
+}
+
+.mt-about-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 4.2vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    color: var(--text);
+    margin: 0 0 18px;
+}
+
+.mt-about-lead {
+    font-size: clamp(0.98rem, 1.35vw, 1.08rem);
+    line-height: 1.72;
+    color: var(--text-secondary);
+    max-width: 56ch;
+    margin: 0 0 28px;
+}
+
+.mt-about-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* Founder Editorial Card */
+.mt-founder-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 14px;
+}
+
+.mt-founder-photo-wrap {
+    width: 148px;
+    height: 148px;
+    border-radius: var(--r-full);
+    overflow: hidden;
+    border: 2px solid var(--accent-border);
+    background: var(--surface-elevated);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.mt-founder-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+}
+
+.mt-founder-role {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.mt-founder-name {
+    font-family: var(--font-heading);
+    font-size: 1.18rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.mt-founder-social {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 18px;
+    border-radius: var(--r-full);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-founder-social:hover {
+    background: var(--cta);
+    border-color: var(--cta-border);
+    color: #000000;
+}
+
+/* ─── How It Works (Editorial Pillars) ─── */
+.mt-vision-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mt-vision-card {
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    padding: 24px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: border-color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.mt-vision-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+}
+
+.mt-vision-step {
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    text-transform: uppercase;
+}
+
+.mt-vision-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-sm);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+}
+
+.mt-vision-card h3 {
+    font-size: 1.04rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+}
+
+.mt-vision-card p {
+    font-size: 0.89rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* ─── Team Grids (Brains Behind & Crew) ─── */
+.mt-team-group + .mt-team-group {
+    margin-top: 44px;
+}
+
+.mt-team-subhead {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.mt-team-subhead h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text);
+    margin: 0;
+    white-space: nowrap;
+}
+
+.mt-team-rule {
+    flex: 1;
+    height: 1px;
+    background: var(--border-subtle);
+}
+
+.mt-team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mt-team-grid.two-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.mt-member-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s var(--ease);
+}
+
+.mt-member-card:hover {
+    border-color: var(--accent-border);
+    background: var(--surface-elevated);
+    transform: translateY(-2px);
+}
+
+.mt-member-monogram {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-full);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-heading);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    flex-shrink: 0;
+}
+
+.mt-member-role {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+}
+
+.mt-member-name {
+    font-family: var(--font-heading);
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.25;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 960px) {
+    .mt-about-hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .mt-founder-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        padding: 22px;
+        gap: 20px;
+    }
+
+    .mt-founder-photo-wrap {
+        width: 108px;
+        height: 108px;
+        flex-shrink: 0;
+    }
+
+    .mt-founder-info {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .mt-vision-grid,
+    .mt-team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .mt-about-hero {
+        padding: 32px 0 44px;
+    }
+
+    .mt-founder-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .mt-founder-info {
+        align-items: center;
+    }
+
+    .mt-team-grid.two-col {
+        grid-template-columns: 1fr;
+    }
+
+    .mt-about-actions .mt-btn {
+        flex: 1;
+        min-width: 150px;
+        padding: 0 14px;
+        font-size: 0.85rem;
+    }
+}

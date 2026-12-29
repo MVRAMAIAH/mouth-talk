@@ -1,0 +1,750 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MouthTalk — Movie Detail Page · Editorial Cinema Edition
+   Exact geometric diptych: Poster (6fr, 2:3) + Trailer (16fr, 16:9) lock to
+   identical pixel heights across every desktop & tablet viewport.
+   Scoped to body.mt-movie. Official palette tokens inherited from home.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.mt-movie {
+    padding-bottom: 0;
+}
+
+/* Theater Mode Dimming Overlay */
+.mt-theater-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+    background: rgba(0, 0, 0, 0.92);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease);
+}
+
+body.mt-movie.theater-mode .mt-theater-scrim {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+body.mt-movie.theater-mode .mt-header {
+    z-index: 800;
+    opacity: 0.25;
+}
+
+body.mt-movie.theater-mode .mt-trailer-frame {
+    position: relative;
+    z-index: 950;
+    box-shadow: 0 36px 96px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(30, 215, 96, 0.32);
+}
+
+body.mt-movie.theater-mode .mt-theater-exit {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.mt-theater-exit {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 960;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: var(--r-full);
+    background: var(--surface-elevated);
+    border: 1px solid var(--accent-border);
+    color: var(--text);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.25s ease, transform 0.25s var(--ease), background-color 0.2s ease;
+}
+
+.mt-theater-exit:hover {
+    background: var(--cta);
+    color: #000000;
+}
+
+/* ─── Hero Media Stage ─── */
+.mt-movie-hero {
+    position: relative;
+    padding: 24px 0 36px;
+    border-bottom: 1px solid var(--border-subtle);
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.mt-movie-hero-bg {
+    position: absolute;
+    inset: -20px;
+    background-size: cover;
+    background-position: center 22%;
+    opacity: 0.14;
+    filter: blur(52px) saturate(0.45);
+    transform: scale(1.06);
+    pointer-events: none;
+}
+
+.mt-movie-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(18, 18, 18, 0.9);
+    pointer-events: none;
+}
+
+.mt-movie-hero-inner {
+    position: relative;
+    z-index: 2;
+}
+
+/* Top Utility Bar (Breadcrumb + Share / Dim Lights) */
+.mt-hero-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.mt-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.mt-breadcrumb a {
+    color: var(--link);
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.18s ease;
+}
+
+.mt-breadcrumb a:hover {
+    color: var(--hover-accent);
+    text-decoration: underline;
+}
+
+.mt-breadcrumb-current {
+    color: var(--text);
+    font-weight: 500;
+    max-width: 240px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.mt-hero-utils {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mt-util-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: var(--r-full);
+    background: rgba(31, 31, 31, 0.9);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.76rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.mt-util-btn:hover {
+    color: var(--text);
+    background: var(--surface-elevated);
+    border-color: var(--accent-border);
+}
+
+/* ─── Mathematically Matched Poster (6) + Trailer (16) Diptych ─── */
+.mt-media-stage {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.mt-spotlight-poster-wrap {
+    flex: 6 1 0;
+    min-width: 0;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.18),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+
+.mt-spotlight-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.mt-trailer-frame {
+    position: relative;
+    flex: 16 1 0;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: #000000;
+    border: 1px solid var(--border);
+    box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.16),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.35s var(--ease);
+}
+
+.mt-trailer-iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.mt-trailer-label {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--r-full);
+    background: rgba(0, 0, 0, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text);
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+}
+
+.mt-trailer-frame:hover .mt-trailer-label {
+    opacity: 0;
+}
+
+/* Graceful fallback if movie has no trailer URL */
+.mt-trailer-empty {
+    position: relative;
+    flex: 16 1 0;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: linear-gradient(135deg, #333333 0%, #282828 100%);
+    border: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 36px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.mt-trailer-empty-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: var(--r-full);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+}
+
+.mt-trailer-empty strong {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    color: var(--text);
+}
+
+/* ─── Editorial Details Band (2-Column Magazine Spread) ─── */
+.mt-details-section {
+    padding: 46px 0 60px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.mt-editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.95fr);
+    gap: 48px;
+    align-items: start;
+}
+
+/* Left Column: Headline, Rating Line, Synopsis, Actions */
+.mt-editorial-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.mt-meta-tags {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.mt-meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--r-full);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.mt-meta-pill.neutral {
+    background: var(--surface);
+    border-color: var(--border);
+    color: var(--text-secondary);
+}
+
+.mt-spotlight-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2.1rem, 4vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+    color: var(--text);
+    margin: 0 0 18px;
+}
+
+.mt-rating-strip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+    font-size: 0.88rem;
+}
+
+.mt-rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--gold);
+}
+
+.mt-rating-score {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.96rem;
+}
+
+.mt-rating-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: var(--r-full);
+    background: var(--border);
+}
+
+.mt-rating-count {
+    color: var(--text-secondary);
+    font-size: 0.84rem;
+}
+
+/* Pull-quote Editorial Synopsis (no heavy box!) */
+.mt-synopsis-block {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--accent-border);
+    margin-bottom: 30px;
+    max-width: 64ch;
+}
+
+.mt-block-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 8px;
+}
+
+.mt-spotlight-synopsis {
+    font-size: 1.04rem;
+    line-height: 1.75;
+    color: var(--text);
+    opacity: 0.92;
+    margin: 0;
+}
+
+/* Actions Row */
+.mt-spotlight-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mt-btn-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: var(--r-full);
+    background: rgba(0, 0, 0, 0.12);
+    font-size: 0.72rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Right Column: Swiss Credits Ledger + Rating Breakdown Card */
+.mt-editorial-rail {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mt-rail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 20px 22px;
+}
+
+.mt-rail-title {
+    font-family: var(--font-heading);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* Credits Ledger Rows */
+.mt-ledger {
+    display: flex;
+    flex-direction: column;
+}
+
+.mt-ledger-row {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.mt-ledger-row:first-child {
+    padding-top: 2px;
+}
+
+.mt-ledger-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.mt-ledger-key {
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+.mt-ledger-val {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+/* Audience Rating Breakdown Card */
+.mt-breakdown-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.mt-breakdown-big {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.mt-breakdown-num {
+    font-family: var(--font-heading);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--gold);
+    font-variant-numeric: tabular-nums;
+}
+
+.mt-breakdown-outof {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.mt-breakdown-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mt-bar-row {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.74rem;
+    color: var(--text-secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.mt-bar-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: var(--text-secondary);
+}
+
+.mt-bar-track {
+    height: 6px;
+    border-radius: var(--r-full);
+    background: var(--bg);
+    overflow: hidden;
+    border: 1px solid #333333;
+}
+
+.mt-bar-fill {
+    height: 100%;
+    border-radius: var(--r-full);
+    background: var(--gold);
+    transition: width 0.55s var(--ease);
+}
+
+.mt-bar-count {
+    text-align: right;
+    color: var(--text-secondary);
+}
+
+.mt-breakdown-empty {
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin: 0;
+}
+
+/* ─── Reviews Preview Empty State ─── */
+.mt-movie-rev-empty {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 32px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.mt-movie-rev-empty h3 {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin: 0 0 6px;
+}
+
+.mt-movie-rev-empty p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 0;
+    max-width: 52ch;
+}
+
+/* ─── Loading Skeleton (Matches 6:16 Diptych) ─── */
+.mt-movie-loading {
+    display: flex;
+    gap: 18px;
+    align-items: stretch;
+}
+
+.mt-movie-loading .mt-skel-poster {
+    flex: 6 1 0;
+    min-width: 0;
+    aspect-ratio: 2 / 3;
+    border-radius: var(--r-md);
+}
+
+.mt-movie-loading .mt-skel-trailer {
+    flex: 16 1 0;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--r-md);
+    border: 1px solid var(--border-subtle);
+}
+
+/* Not Found */
+.mt-notfound-card {
+    max-width: 540px;
+    margin: 64px auto;
+    padding: 44px 32px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+}
+
+.mt-notfound-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 16px;
+    border-radius: var(--r-md);
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+}
+
+.mt-notfound-card h1 {
+    font-size: 1.5rem;
+    margin: 0 0 10px;
+}
+
+.mt-notfound-card p {
+    font-size: 0.94rem;
+    color: var(--text-secondary);
+    margin: 0 0 24px;
+}
+
+/* Entrance fade-in */
+.mt-stage-enter {
+    animation: mtStageIn 0.55s var(--ease) both;
+}
+
+@keyframes mtStageIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 980px) {
+    .mt-editorial-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .mt-editorial-rail {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 720px) {
+    .mt-movie-hero {
+        padding: 18px 0 28px;
+    }
+
+    .mt-media-stage,
+    .mt-movie-loading {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .mt-spotlight-poster-wrap,
+    .mt-movie-loading .mt-skel-poster {
+        flex: none;
+        width: 100%;
+        max-width: 220px;
+        margin: 0 auto;
+    }
+
+    .mt-trailer-frame,
+    .mt-trailer-empty,
+    .mt-movie-loading .mt-skel-trailer {
+        flex: none;
+        width: 100%;
+        min-height: 200px;
+    }
+
+    .mt-hero-utils .mt-util-label {
+        display: none;
+    }
+
+    .mt-details-section {
+        padding: 30px 0 42px;
+    }
+
+    .mt-editorial-rail {
+        grid-template-columns: 1fr;
+    }
+
+    .mt-spotlight-title {
+        font-size: 1.95rem;
+    }
+
+    .mt-synopsis-block {
+        padding-left: 16px;
+    }
+
+    .mt-movie-rev-empty {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .mt-spotlight-actions {
+        width: 100%;
+    }
+
+    .mt-spotlight-actions .mt-btn {
+        flex: 1;
+        min-width: 132px;
+        padding: 0 14px;
+        font-size: 0.84rem;
+    }
+
+    .mt-ledger-row {
+        grid-template-columns: 82px minmax(0, 1fr);
+    }
+}

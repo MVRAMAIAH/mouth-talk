@@ -46,6 +46,7 @@ const notificationsRoutes = require('./routes/notifications');
 const theatresRoutes = require('./routes/theatres');
 const bookingsRoutes = require('./routes/bookings');
 const commentsRoutes = require('./routes/comments');
+const chatRoutes = require('./routes/chat');
 
 app.use('/api/auth', authRoutes);
 app.use('/api/movies', moviesRoutes);
@@ -94,6 +95,7 @@ app.post('/api/reviews/:id/comments', (req, res, next) => {
     commentsRoutes(req, res, next);
 });
 app.use('/api/comments', commentsRoutes);
+app.use('/api/chat', chatRoutes);
 
 // ─── Static Files ──────────────────────────────────────
 const STATIC_ROOT = path.resolve(__dirname, '..', 'frontend');

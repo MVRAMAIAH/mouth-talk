@@ -1,0 +1,536 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   MouthTalk — Explore Movies Page Styles (Companion to home.css)
+   Scoped to body.mt-explore to preserve zero impact on other pages.
+   Uses exact official palette tokens inherited from body.mt-home.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.mt-explore {
+    padding-bottom: 0;
+}
+
+.mt-explore-top {
+    padding-top: 32px;
+    padding-bottom: 52px;
+}
+
+@media (max-width: 768px) {
+    .mt-explore-top {
+        padding-top: 24px;
+        padding-bottom: 40px;
+    }
+}
+
+/* ─── Page Editorial Header ─── */
+.mt-explore-hero {
+    padding: 52px 0 42px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--bg);
+}
+
+.mt-explore-hero-grid {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.mt-explore-title {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.06;
+    color: var(--text);
+    margin: 0 0 12px;
+}
+
+.mt-explore-subtitle {
+    font-size: clamp(0.94rem, 1.3vw, 1.05rem);
+    color: var(--text-secondary);
+    max-width: 54ch;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Live Stats Strip */
+.mt-explore-stats {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mt-stat-pill {
+    display: flex;
+    flex-direction: column;
+    min-width: 96px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+}
+
+.mt-stat-num {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.mt-stat-label {
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+/* ─── Browse By Cinema (Editorial Image Bento Cards) ─── */
+.mt-cinema-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.mt-cinema-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 250px;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mt-cinema-card.featured {
+    grid-column: span 2;
+    min-height: 270px;
+}
+
+.mt-cinema-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-poster);
+}
+
+.mt-cinema-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.55s var(--ease), filter 0.4s ease;
+    filter: brightness(0.72) saturate(0.95);
+}
+
+.mt-cinema-card:hover .mt-cinema-img {
+    transform: scale(1.05);
+    filter: brightness(0.9) saturate(1.05);
+}
+
+.mt-cinema-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0.48) 52%,
+        rgba(0, 0, 0, 0.94) 100%
+    );
+    pointer-events: none;
+}
+
+.mt-cinema-count {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: var(--r-full);
+    background: rgba(18, 18, 18, 0.88);
+    border: 1px solid var(--border);
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+}
+
+.mt-cinema-content {
+    position: relative;
+    z-index: 2;
+    padding: 18px 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.mt-cinema-name {
+    font-family: var(--font-heading);
+    font-size: 1.22rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin: 0 0 3px;
+}
+
+.mt-cinema-card.featured .mt-cinema-name {
+    font-size: 1.5rem;
+}
+
+.mt-cinema-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.mt-cinema-arrow {
+    width: 36px;
+    height: 36px;
+    border-radius: var(--r-full);
+    background: rgba(31, 31, 31, 0.92);
+    border: 1px solid var(--border);
+    color: var(--text);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.mt-cinema-card:hover .mt-cinema-arrow {
+    background: var(--nav-dark);
+    border-color: var(--nav-dark);
+    color: #FFFFFF;
+    transform: translateX(2px);
+}
+
+/* ─── Full Catalogue Toolbar (Filter Chips + Search + Sort) ─── */
+.mt-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 26px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--r-md);
+}
+
+.mt-filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    flex: 1;
+    min-width: 240px;
+}
+
+.mt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 13px;
+    border-radius: var(--r-full);
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-chip:hover {
+    color: var(--text);
+    border-color: var(--accent-border);
+    background: var(--surface-elevated);
+}
+
+.mt-chip.active {
+    background: var(--nav-dark);
+    border-color: var(--nav-dark);
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+.mt-chip-count {
+    font-size: 0.7rem;
+    opacity: 0.78;
+    font-variant-numeric: tabular-nums;
+}
+
+.mt-toolbar-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.mt-inline-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--r-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    min-width: 210px;
+    transition: border-color 0.2s ease;
+}
+
+.mt-inline-search:focus-within {
+    border-color: var(--accent);
+}
+
+.mt-inline-search input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text);
+    font-size: 0.84rem;
+    outline: none;
+}
+
+.mt-inline-search input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.72;
+}
+
+.mt-sort-select {
+    height: 36px;
+    padding: 0 32px 0 12px;
+    border-radius: var(--r-sm);
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.84rem;
+    font-family: var(--font-body);
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23B3B3B3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    transition: border-color 0.2s ease;
+}
+
+.mt-sort-select:focus,
+.mt-sort-select:hover {
+    border-color: var(--accent-border);
+}
+
+.mt-sort-select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.mt-catalogue-status {
+    margin-bottom: 16px;
+    font-size: 0.84rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.mt-reset-btn {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.mt-reset-btn:hover {
+    text-decoration: underline;
+}
+
+/* Admin Edit Button on Poster Card */
+.mt-card-edit-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 4;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: var(--r-full);
+    background: rgba(18, 18, 18, 0.9);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.mt-card-edit-btn:hover {
+    background: var(--cta);
+    border-color: var(--cta-border);
+    color: #000000;
+}
+
+/* Catalogue Empty State */
+.mt-explore-empty {
+    grid-column: 1 / -1;
+    padding: 52px 24px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+}
+
+.mt-explore-empty h3 {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin: 12px 0 6px;
+}
+
+.mt-explore-empty p {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0 0 18px;
+}
+
+/* Make movie card link inside wrapper cleanly fill height */
+.mt-movie-card-wrap {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.mt-movie-card-wrap .mt-movie-card {
+    flex: 1;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1080px) {
+    .mt-cinema-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mt-cinema-card.featured {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .mt-explore-hero {
+        padding: 36px 0 32px;
+    }
+
+    .mt-cinema-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .mt-cinema-card,
+    .mt-cinema-card.featured {
+        grid-column: span 1;
+        min-height: 210px;
+    }
+
+    .mt-cinema-card.featured {
+        grid-column: span 2;
+        min-height: 220px;
+    }
+
+    .mt-toolbar {
+        padding: 12px;
+    }
+
+    .mt-toolbar-controls {
+        width: 100%;
+    }
+
+    .mt-inline-search {
+        flex: 1;
+        min-width: 160px;
+    }
+}
+
+@media (max-width: 560px) {
+    .mt-explore-stats {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .mt-stat-pill {
+        min-width: 0;
+        padding: 10px 10px;
+    }
+
+    .mt-stat-num {
+        font-size: 1.05rem;
+    }
+
+    .mt-stat-label {
+        font-size: 0.62rem;
+    }
+
+    .mt-cinema-card,
+    .mt-cinema-card.featured {
+        min-height: 175px;
+    }
+
+    .mt-cinema-content {
+        padding: 14px;
+    }
+
+    .mt-cinema-name,
+    .mt-cinema-card.featured .mt-cinema-name {
+        font-size: 1.05rem;
+    }
+
+    .mt-cinema-arrow {
+        width: 30px;
+        height: 30px;
+    }
+
+    .mt-filter-chips {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 4px;
+        min-width: 0;
+        width: 100%;
+        scrollbar-width: none;
+    }
+
+    .mt-filter-chips::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mt-toolbar-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mt-inline-search,
+    .mt-sort-select {
+        width: 100%;
+    }
+}

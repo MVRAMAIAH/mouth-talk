@@ -1,0 +1,545 @@
+﻿/* ═══════════════════════════════════════════════════════════════════════════
+   MouthTalk — Profile Page · Editorial Styles (Companion to home.css)
+   Scoped to body.mt-profile. Uses exact official palette tokens from home.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body.mt-profile {
+    padding-bottom: 0;
+}
+
+/* ─── Profile Hero Card Band ─── */
+.mt-prof-hero {
+    padding: 36px 0 32px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: var(--surface-elevated);
+}
+
+.mt-prof-header-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 30px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    flex-wrap: wrap;
+}
+
+.mt-prof-identity {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    min-width: 0;
+    flex: 1;
+}
+
+.mt-prof-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: var(--r-full);
+    object-fit: cover;
+    background: var(--surface-elevated);
+    border: 2px solid var(--accent-border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-heading);
+    font-size: 2.1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+.mt-prof-badges {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.mt-prof-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--r-full);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    color: var(--accent);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.mt-prof-chip.neutral {
+    background: var(--bg);
+    border-color: var(--border);
+    color: var(--text-secondary);
+}
+
+.mt-prof-name {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--text);
+    margin: 0 0 6px;
+}
+
+.mt-prof-contact {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Right Side Stats + Actions */
+.mt-prof-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.mt-prof-stats {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.mt-prof-stat-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 92px;
+    padding: 10px 14px;
+    border-radius: var(--r-md);
+    background: var(--bg);
+    border: 1px solid var(--border-subtle);
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+button.mt-prof-stat-btn:hover {
+    border-color: var(--accent-border);
+    background: var(--surface-elevated);
+}
+
+div.mt-prof-stat-btn {
+    cursor: default;
+}
+
+.mt-prof-stat-val {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+}
+
+.mt-prof-stat-lbl {
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.mt-prof-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mt-btn-danger-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border-color: var(--border);
+}
+
+.mt-btn-danger-ghost:hover {
+    color: var(--error);
+    border-color: rgba(233, 93, 106, 0.45);
+    background: rgba(233, 93, 106, 0.08);
+}
+
+/* ─── 2-Column Body (Movie DNA + Review History) ─── */
+.mt-prof-body {
+    padding: 36px 0 68px;
+}
+
+.mt-prof-grid {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+.mt-panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 24px;
+}
+
+.mt-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.mt-panel-title {
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0;
+}
+
+.mt-panel-action {
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+
+.mt-panel-action:hover {
+    text-decoration: underline;
+}
+
+/* Movie DNA Ledger */
+.mt-dna-ledger {
+    display: flex;
+    flex-direction: column;
+}
+
+.mt-dna-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    padding: 11px 0;
+    border-bottom: 1px solid #333333;
+}
+
+.mt-dna-row:first-child { padding-top: 2px; }
+.mt-dna-row:last-child  { padding-bottom: 0; border-bottom: none; }
+
+.mt-dna-key {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+}
+
+.mt-dna-val {
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--text);
+    word-break: break-word;
+}
+
+/* Edit Profile Form */
+.mt-edit-form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mt-edit-form.visible {
+    display: flex;
+}
+
+.mt-field label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+}
+
+.mt-field-input {
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: var(--r-sm);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.mt-field-input:focus {
+    border-color: var(--accent);
+}
+
+.mt-edit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.mt-edit-actions .mt-btn {
+    flex: 1;
+}
+
+/* Review History List */
+.mt-prof-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.mt-hist-card {
+    padding: 18px 20px;
+    border-radius: var(--r-md);
+    background: var(--bg);
+    border: 1px solid var(--border-subtle);
+    transition: border-color 0.2s ease;
+}
+
+.mt-hist-card:hover {
+    border-color: var(--accent-border);
+}
+
+.mt-hist-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+.mt-hist-movie {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--accent);
+}
+
+.mt-hist-movie:hover {
+    color: var(--text);
+}
+
+.mt-hist-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--gold);
+}
+
+.mt-hist-text {
+    font-size: 0.9rem;
+    line-height: 1.62;
+    color: var(--text);
+    opacity: 0.92;
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.mt-hist-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 0.76rem;
+    color: var(--text-secondary);
+}
+
+.mt-prof-empty {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--text-secondary);
+}
+
+.mt-prof-empty h3 {
+    font-size: 1.08rem;
+    color: var(--text);
+    margin: 10px 0 6px;
+}
+
+.mt-prof-empty p {
+    font-size: 0.88rem;
+    margin: 0 auto 18px;
+    max-width: 40ch;
+    line-height: 1.55;
+}
+
+/* Follows Modal */
+.mt-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 3500;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.mt-modal-backdrop.active {
+    display: flex;
+}
+
+.mt-modal-card {
+    width: 100%;
+    max-width: 440px;
+    max-height: 80vh;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.18);
+}
+
+.mt-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.mt-modal-head h2 {
+    font-size: 1.08rem;
+    margin: 0;
+}
+
+.mt-modal-body {
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.mt-user-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 22px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #333333;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.mt-user-row:last-child { border-bottom: none; }
+.mt-user-row:hover { background: var(--surface-elevated); }
+
+.mt-user-row-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--r-full);
+    object-fit: cover;
+    background: var(--surface-elevated);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.mt-user-row-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+.mt-user-row-sub {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 960px) {
+    .mt-prof-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mt-prof-right {
+        align-items: flex-start;
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .mt-prof-hero {
+        padding: 24px 0 24px;
+    }
+
+    .mt-prof-header-card {
+        padding: 22px 18px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mt-prof-identity {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+    }
+
+    .mt-prof-badges {
+        justify-content: center;
+    }
+
+    .mt-prof-avatar {
+        width: 82px;
+        height: 82px;
+    }
+
+    .mt-prof-right {
+        align-items: stretch;
+    }
+
+    .mt-prof-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mt-prof-stat-btn {
+        min-width: 0;
+        padding: 10px 8px;
+    }
+
+    .mt-prof-actions .mt-btn {
+        flex: 1;
+    }
+
+    .mt-panel {
+        padding: 18px;
+    }
+
+    .mt-dna-row {
+        grid-template-columns: 98px minmax(0, 1fr);
+    }
+}

@@ -1,0 +1,39 @@
+# Dependencies (re-installed in container)
+node_modules/
+npm-debug.log*
+
+# Environment files (injected at runtime)
+.env
+
+# Git
+.git/
+.gitignore
+
+# Logs
+*.log
+server_error.log
+server_output.log
+
+# Temp / dev files
+temp_*.json
+fix-*.ps1
+fix_posters.js
+check_mongo.js
+
+# Firebase credentials (injected via env vars in production)
+backend/config/firebase-service-account.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+Dockerfile
+.dockerignore
+docker-compose*.yml

@@ -4,537 +4,354 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MTALK - The Ultimate Movie Review Destination. Discover, review, and discuss the latest movies across Tollywood, Bollywood, Kollywood, Hollywood and more.">
-    <title>MTALK - The Ultimate Movie Destination</title>
+    <meta name="description" content="MouthTalk — Discover films, read genuine ticket-verified word-of-mouth reviews, and connect with a community of people who love cinema.">
+    <title>MouthTalk — It's All Word of Mouth</title>
 
-    <!-- PERF: Preload critical hero background (943KB, LCP element) -->
-    <link rel="preload" href="assets/images/land.jpg" as="image" type="image/jpeg">
-
-    <!-- Fonts: Inter (body) + Orbitron (display) -->
+    <!-- Fonts: Space Grotesk (geometric headings) + Inter (body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <link rel="icon" href="https://t3.ftcdn.net/jpg/06/76/63/78/360_F_676637882_ywOxjtsIXUK79F6lKVtXAwYiI9zZ2h3H.jpg" type="image/png">
-
-    <!-- Design System -->
-    <link rel="stylesheet" href="assets/css/performance.css">
-    <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/premium-buttons.css">
-    <link rel="stylesheet" href="assets/css/interactive-heading.css">
-    <link rel="stylesheet" href="assets/css/responsive.css">
-    <link rel="stylesheet" href="assets/css/nav-search.css">
-    <link rel="stylesheet" href="assets/css/notifications.css">
-    <link rel="stylesheet" href="assets/css/beast-mode.css">
     <link rel="manifest" href="manifest.json">
 
-    <style>
-        body {
-            background: black;
-            background-image: url("assets/images/land.jpg");
-            background-size: cover;
-            background-repeat: no-repeat;
-            background-position: center;
-            min-height: 100vh;
-            position: relative;
-            overflow-x: hidden;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            animation: none; /* Override page enter for full-bleed hero */
-        }
-
-        /* Hero overlay gradient */
-        body::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(
-                180deg,
-                rgba(0, 0, 0, 0.3) 0%,
-                rgba(0, 0, 0, 0.1) 40%,
-                rgba(0, 0, 0, 0.5) 70%,
-                rgba(0, 0, 0, 0.85) 100%
-            );
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        /* BOTTOM SECTION — Flex container for main content */
-        .bottom-section {
-            flex: 1;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-end;
-            padding: 120px 0 60px; /* Safe space from header and bottom edge */
-            z-index: 10;
-            position: relative;
-        }
-
-        .hero-content {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 4px;
-            width: 100%;
-            margin-top: -50px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-tagline {
-            font-family: var(--font-body);
-            font-size: var(--fs-base);
-            color: var(--mt-text-tertiary);
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: var(--sp-3);
-            opacity: 0;
-            animation: fadeInUp 0.8s 1.5s ease-out forwards;
-            text-align: center;
-            padding: 0 15px;
-        }
-
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* MARQUEE */
-        .marquee-wrapper {
-            position: relative;
-            overflow: hidden;
-            width: 75vw;
-            margin: 0 auto 20px;
-            height: 380px;
-            display: flex;
-            align-items: center;
-        }
-
-        .marquee-fade-left,
-        .marquee-fade-right {
-            position: absolute;
-            top: 0;
-            bottom: 0;
-            width: 100px;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .marquee-fade-left {
-            left: 0;
-            background: linear-gradient(to right, rgba(0, 0, 0, 0.6), transparent);
-        }
-
-        .marquee-fade-right {
-            right: 0;
-            background: linear-gradient(to left, rgba(0, 0, 0, 0.6), transparent);
-        }
-
-        .marquee-track {
-            display: flex;
-            align-items: center;
-            gap: 30px;
-            padding: 90px 0;
-            will-change: transform;
-        }
-
-        .marquee-track img {
-            width: 140px;
-            height: 200px;
-            border-radius: var(--radius-lg);
-            object-fit: cover;
-            flex-shrink: 0;
-            border: 2px solid rgba(255, 7, 58, 0.15);
-            cursor: pointer;
-            box-shadow: var(--shadow-md);
-            transition: border-color 0.4s, box-shadow 0.4s;
-            will-change: transform;
-        }
-
-        .marquee-track img:hover {
-            border-color: var(--mt-primary);
-            box-shadow: 0 0 25px var(--mt-primary-glow);
-            z-index: 10;
-        }
-
-        /* CTA BUTTON */
-        .cta-button {
-            display: inline-block;
-            margin-top: var(--sp-4);
-        }
-
-        /* Fix z-index for elements over the body::before overlay */
-        .site-header, #admin-modal-container {
-            position: relative;
-            z-index: 10;
-        }
-        
-        .site-header {
-            position: fixed;
-            z-index: 1000;
-        }
-
-        @media (max-width: 768px) {
-            .heading {
-                font-size: 40px;
-            }
-            .marquee-wrapper {
-                width: 90vw;
-                height: 300px;
-                margin-bottom: 30px;
-            }
-            .hero-content {
-                margin-top: 0;
-                gap: 8px;
-            }
-            .bottom-section {
-                padding: 100px 0 50px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .heading {
-                font-size: 28px;
-            }
-            .marquee-wrapper {
-                width: 100%;
-                height: 220px;
-                margin-bottom: 24px;
-                border-radius: 0;
-            }
-            .marquee-track {
-                gap: 14px;
-                padding: 40px 0;
-            }
-            .marquee-track img {
-                width: 80px;
-                height: 115px;
-                border-radius: 10px;
-            }
-            .marquee-fade-left,
-            .marquee-fade-right {
-                width: 30px;
-            }
-            .movie-card img {
-                width: 80px;
-                height: 115px;
-            }
-            .hero-content {
-                margin-top: 0;
-                gap: 6px;
-                padding: 0 15px;
-            }
-            .hero-tagline {
-                font-size: 0.75rem;
-                letter-spacing: 2px;
-                margin-bottom: 8px;
-            }
-            .bottom-section {
-                padding: 80px 0 40px;
-                justify-content: center;
-            }
-            .cta-button {
-                margin-top: 10px;
-            }
-        }
-    </style>
+    <!-- Existing shared widget styles (preserved) -->
+    <link rel="stylesheet" href="assets/css/global.css">
+    <link rel="stylesheet" href="assets/css/ai-chat.css?v=3">
+    <!-- Homepage Editorial Design System -->
+    <link rel="stylesheet" href="assets/css/home.css?v=spfy5">
 </head>
 
-<body>
+<body class="mt-home">
 
-    <!-- Skip to content -->
-    <a href="#hero-content" class="skip-link">Skip to content</a>
+    <a href="#main-content" class="mt-skip-link">Skip to content</a>
 
-    <!-- Login toast notification -->
-    <div class="login-toast" id="loginToast" role="alert" aria-live="assertive">
-        Please log in to access this feature.
-        <a href="pages/login.html">Log In</a>
+    <!-- Auth Toast -->
+    <div class="login-toast" id="loginToast" role="alert" aria-live="polite">
+        <span id="loginToastMsg">Sign in to access this page.</span>
+        <a href="pages/login.html">Log in</a>
     </div>
 
-    <header class="site-header">
-        <a href="index.html" class="site-logo">MTALK</a>
-        <button class="hamburger-btn" onclick="toggleMenu()" aria-label="Toggle navigation menu">☰</button>
-        <nav class="site-nav" aria-label="Main navigation">
-            <button class="add-movie-btn admin-only premium-btn" onclick="openModal()">+ Add Movie</button>
-            <a href="index.html" class="active">Home</a>
-            <a href="#" onclick="handleAuthNav('pages/profile.html'); return false;">Profile</a>
-            <a href="#" onclick="handleAuthNav('pages/location.html'); return false;">Location</a>
-            <a href="#" onclick="handleAuthNav('pages/about.html'); return false;">About</a>
-            <a href="pages/login.html" class="nav-login-link" id="navLoginLink">Login</a>
-        </nav>
+    <!-- ─── A. NAVIGATION BAR ─── -->
+    <header class="mt-header" id="siteHeader">
+        <div class="mt-header-inner">
+            <!-- Left: Logo -->
+            <a href="index.html" class="mt-brand" aria-label="MouthTalk Home">
+                <span class="mt-brand-mark" aria-hidden="true">
+                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                        <path d="M7 3v18"></path>
+                        <path d="M17 3v18"></path>
+                        <path d="M3 12h18"></path>
+                    </svg>
+                </span>
+                <span>MouthTalk<span class="mt-brand-dot">.</span></span>
+            </a>
+
+            <!-- Centre: Primary Navigation -->
+            <nav class="mt-nav" aria-label="Primary navigation">
+                <a href="index.html" class="mt-nav-link active" aria-current="page">Home</a>
+                <a href="pages/get-started.html" class="mt-nav-link">Explore</a>
+                <a href="#community-reviews" class="mt-nav-link">Reviews</a>
+                <a href="pages/location.html" class="mt-nav-link">Location</a>
+                <a href="pages/about.html" class="mt-nav-link">About</a>
+            </nav>
+
+            <!-- Right: Search, Notifications, Auth -->
+            <div class="mt-nav-actions">
+                <button type="button" class="mt-nav-admin-btn" id="navAdminAddBtn" aria-label="Add a new movie">
+                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5v14"></path>
+                    </svg>
+                    <span>Add Movie</span>
+                </button>
+
+                <!-- Search -->
+                <div class="mt-popover-anchor">
+                    <button type="button" class="mt-icon-btn" id="searchToggleBtn" aria-label="Search films and members" aria-expanded="false" aria-controls="searchPopover">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.3-4.3"></path>
+                        </svg>
+                    </button>
+                    <div class="mt-popover" id="searchPopover" role="dialog" aria-label="Search films and members">
+                        <div class="mt-search-box">
+                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </svg>
+                            <input type="search" id="homeSearchInput" class="mt-search-input" placeholder="Search films, directors, members..." autocomplete="off" aria-label="Search films and members">
+                        </div>
+                        <div class="mt-popover-body" id="homeSearchResults"></div>
+                    </div>
+                </div>
+
+                <!-- Notifications -->
+                <div class="mt-popover-anchor">
+                    <button type="button" class="mt-icon-btn" id="notifToggleBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPopover">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
+                            <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
+                        </svg>
+                        <span class="mt-badge-count" id="notifCountBadge">0</span>
+                    </button>
+                    <div class="mt-popover" id="notifPopover" role="dialog" aria-label="Notifications">
+                        <div class="mt-popover-head">
+                            <span class="mt-popover-title">Notifications</span>
+                            <button type="button" class="mt-popover-action" id="notifMarkAllBtn" style="display:none;">Mark all read</button>
+                        </div>
+                        <div class="mt-popover-body" id="notifPopoverBody"></div>
+                    </div>
+                </div>
+
+                <!-- Logged-out: Login button -->
+                <a href="pages/login.html" class="mt-nav-login" id="navLoginLink">Login</a>
+
+                <!-- Logged-in: Profile trigger -->
+                <div class="mt-popover-anchor" id="navProfileAnchor" style="display:none;">
+                    <button type="button" class="mt-profile-btn" id="profileToggleBtn" aria-label="Account menu" aria-expanded="false" aria-controls="profilePopover">
+                        <span class="mt-profile-avatar" id="navProfileAvatar">M</span>
+                        <span class="mt-profile-name" id="navProfileName">Profile</span>
+                    </button>
+                    <div class="mt-popover mt-popover-sm" id="profilePopover" role="menu">
+                        <a href="pages/profile.html" class="mt-menu-item" role="menuitem">My Profile</a>
+                        <button type="button" class="mt-menu-item" id="menuAdminAddBtn" role="menuitem" style="display:none;">Add Movie</button>
+                        <button type="button" class="mt-menu-item danger" id="menuLogoutBtn" role="menuitem">Sign Out</button>
+                    </div>
+                </div>
+
+                <!-- Mobile Hamburger -->
+                <button type="button" class="mt-mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="12" y2="12"></line>
+                        <line x1="4" x2="20" y1="6" y2="6"></line>
+                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
     </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mt-mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+        <a href="index.html" class="mt-mobile-link active">Home</a>
+        <a href="pages/get-started.html" class="mt-mobile-link">Explore</a>
+        <a href="#community-reviews" class="mt-mobile-link">Reviews</a>
+        <a href="pages/location.html" class="mt-mobile-link">Location</a>
+        <a href="pages/about.html" class="mt-mobile-link">About</a>
+        <div class="mt-mobile-divider"></div>
+        <a href="pages/login.html" class="mt-mobile-link" id="mobileAuthLink">Login</a>
+    </nav>
 
     <div id="admin-modal-container"></div>
 
-    <main id="hero-content" class="bottom-section site-main">
-        <div class="marquee-wrapper">
-            <div class="marquee-fade-left"></div>
-            <div class="marquee-fade-right"></div>
-            <div class="marquee-track" id="marqueeTrack"></div>
-        </div>
+    <main id="main-content">
 
-        <div class="hero-content">
-            <h1 class="interactive-heading heading-interactive-trigger" data-text="Its word of mouth"></h1>
-            <p class="hero-tagline">Where Every Opinion Matters</p>
-            <a href="#" onclick="handleAuthNav('pages/get-started.html'); return false;"
-                class="cta-button premium-btn">Explore Movies</a>
-        </div>
+        <!-- ─── B. HERO SECTION ─── -->
+        <section class="mt-hero" aria-label="Featured cinema">
+            <div class="mt-hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
+            <div class="mt-container mt-hero-inner">
+                <div class="mt-hero-eyebrow">
+                    <span class="mt-hero-eyebrow-dot" aria-hidden="true"></span>
+                    <span>Word-of-Mouth Cinema</span>
+                </div>
+
+                <h1 class="mt-hero-title">IT'S ALL WORD OF MOUTH.</h1>
+
+                <p class="mt-hero-subtitle">
+                    Discover films. Share your perspective. Find your next favourite.
+                </p>
+
+                <div class="mt-hero-ctas">
+                    <a href="pages/get-started.html" class="mt-btn mt-btn-primary">
+                        <span>Explore Movies</span>
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </a>
+                    <a href="pages/login.html" class="mt-btn mt-btn-secondary" id="heroSecondaryCta">
+                        Join the Community
+                    </a>
+                </div>
+
+                <!-- Curated Poster Stage -->
+                <div class="mt-stage-wrap">
+                    <button type="button" class="mt-stage-nav prev" id="heroPrevBtn" aria-label="Previous film">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m15 18-6-6 6-6"></path>
+                        </svg>
+                    </button>
+
+                    <div class="mt-stage" id="heroStage" tabindex="0" aria-roledescription="carousel" aria-label="Featured film posters">
+                        <!-- Hydrated dynamically from /api/movies -->
+                    </div>
+
+                    <button type="button" class="mt-stage-nav next" id="heroNextBtn" aria-label="Next film">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m9 18 6-6-6-6"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="mt-stage-caption" id="heroCaption" aria-live="polite"></div>
+                <div class="mt-stage-dots" id="heroStageDots" aria-label="Choose featured film"></div>
+            </div>
+        </section>
+
+        <!-- ─── C. TRENDING MOVIES ─── -->
+        <section class="mt-section mt-reveal" id="trending-movies" aria-labelledby="trendingHeading">
+            <div class="mt-container">
+                <div class="mt-section-head">
+                    <div>
+                        <div class="mt-section-kicker">Curated Catalogue</div>
+                        <h2 class="mt-section-title" id="trendingHeading">Trending Now</h2>
+                        <p class="mt-section-desc">Films everyone is talking about.</p>
+                    </div>
+                    <a href="pages/get-started.html" class="mt-view-all">
+                        <span>View All</span>
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="mt-movie-grid" id="trendingGrid">
+                    <!-- Skeleton placeholders while loading -->
+                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── D. COMMUNITY REVIEWS ─── -->
+        <section class="mt-section mt-section-alt mt-reveal" id="community-reviews" aria-labelledby="reviewsHeading">
+            <div class="mt-container">
+                <div class="mt-section-head">
+                    <div>
+                        <div class="mt-section-kicker">Verified Perspectives</div>
+                        <h2 class="mt-section-title" id="reviewsHeading">Straight From The Audience</h2>
+                        <p class="mt-section-desc">Real reflections from ticketed moviegoers across communities.</p>
+                    </div>
+                    <a href="pages/get-started.html" class="mt-view-all">
+                        <span>Explore Films</span>
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 12h14"></path>
+                            <path d="m12 5 7 7-7 7"></path>
+                        </svg>
+                    </a>
+                </div>
+
+                <div id="reviewsContainer">
+                    <!-- Hydrated dynamically from /api/reviews -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ─── E. DISCOVER MORE ─── -->
+        <section class="mt-section mt-reveal" id="discover-more" aria-labelledby="discoverHeading">
+            <div class="mt-container">
+                <div class="mt-section-head">
+                    <div>
+                        <div class="mt-section-kicker">Browse By Cinema</div>
+                        <h2 class="mt-section-title" id="discoverHeading">Discover More</h2>
+                        <p class="mt-section-desc">Explore regional industries and series supported on MouthTalk.</p>
+                    </div>
+                </div>
+
+                <div class="mt-cat-grid" id="categoriesGrid">
+                    <!-- Hydrated dynamically with real film counts -->
+                </div>
+            </div>
+        </section>
+
     </main>
 
+    <!-- ─── F. MINIMAL EDITORIAL FOOTER ─── -->
+    <footer class="mt-footer">
+        <div class="mt-container">
+            <div class="mt-footer-grid">
+                <div>
+                    <a href="index.html" class="mt-brand">
+                        <span class="mt-brand-mark" aria-hidden="true">
+                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                                <path d="M7 3v18"></path>
+                                <path d="M17 3v18"></path>
+                                <path d="M3 12h18"></path>
+                            </svg>
+                        </span>
+                        <span>MouthTalk<span class="mt-brand-dot">.</span></span>
+                    </a>
+                    <p class="mt-footer-brand-desc">
+                        It's all word of mouth. An editorial home for cinema discovery and ticket-verified audience opinions.
+                    </p>
+                </div>
+
+                <div>
+                    <h3 class="mt-footer-heading">Platform</h3>
+                    <ul class="mt-footer-links">
+                        <li><a href="pages/get-started.html">Explore Movies</a></li>
+                        <li><a href="#community-reviews">Audience Reviews</a></li>
+                        <li><a href="pages/location.html">Nearby Theatres</a></li>
+                        <li><a href="pages/about.html">About MouthTalk</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="mt-footer-heading">Info &amp; Connect</h3>
+                    <ul class="mt-footer-links">
+                        <li><button type="button" data-info-modal="contact">Contact</button></li>
+                        <li><button type="button" data-info-modal="privacy">Privacy Policy</button></li>
+                        <li><button type="button" data-info-modal="terms">Terms &amp; Conditions</button></li>
+                        <li>
+                            <a href="https://www.instagram.com/mr_ramaiah/" target="_blank" rel="noopener noreferrer" class="mt-social-link">
+                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                </svg>
+                                <span>Instagram</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="mt-footer-bottom">
+                <span>&copy; 2026 MouthTalk. All rights reserved.</span>
+                <span>Built for genuine film lovers.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Footer Info Modal -->
+    <div class="mt-info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+        <div class="mt-info-modal">
+            <div class="mt-info-modal-head">
+                <h3 id="infoModalTitle">Information</h3>
+                <button type="button" class="mt-icon-btn" id="infoModalClose" aria-label="Close modal">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <p class="mt-info-modal-body" id="infoModalBody"></p>
+        </div>
+    </div>
+
+    <!-- Existing shared interactive scripts (preserved) -->
     <script src="assets/js/toast.js" defer></script>
     <script src="assets/js/admin.js" defer></script>
-    <script src="assets/js/interactive-heading.js" defer></script>
-    <script src="assets/js/premium-buttons.js" defer></script>
-    <script src="assets/js/responsive.js"></script>
-    <script src="assets/js/nav-search.js" defer></script>
-    <script src="assets/js/notifications.js" defer></script>
-    <script src="assets/js/beast-mode-nav.js" defer></script>
-    <script>
-        let globalUser = null;
-        let isLoggedIn = false;
-
-        // Show a toast notification prompting login
-        function showLoginToast() {
-            const toast = document.getElementById('loginToast');
-            toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 3000);
-        }
-
-        // Gate navigation behind auth check
-        function handleAuthNav(url) {
-            if (isLoggedIn) {
-                window.location.href = url;
-            } else {
-                showLoginToast();
-            }
-        }
-
-        function updateUIWithUser(user) {
-            if (!user) return;
-            globalUser = user;
-            isLoggedIn = true;
-
-            const loginLink = document.getElementById('navLoginLink');
-            if (loginLink) loginLink.style.display = 'none';
-
-            const navLinks = document.querySelectorAll('.site-nav a');
-            const profileLink = Array.from(navLinks).find(a => a.textContent.includes('Profile'));
-            if (profileLink && user.fullName) {
-                profileLink.textContent = user.fullName.split(' ')[0] + "'s Profile";
-            }
-
-            if (user.isAdmin) {
-                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'inline-block');
-            }
-        }
-
-        async function init() {
-            try {
-                // Check if user is logged in by calling the API
-                try {
-                    const authRes = await fetch('/api/auth/me?lite=true&_t=' + Date.now(), { cache: 'no-store', credentials: 'include' });
-                    if (authRes.ok) {
-                        const user = await authRes.json();
-                        if (user) {
-                            updateUIWithUser(user);
-                        }
-                    } else {
-                        // Not logged in — show the login link in nav
-                        const loginLink = document.getElementById('navLoginLink');
-                        if (loginLink) loginLink.style.display = 'inline-block';
-                    }
-                } catch (authErr) {
-                    console.log('Auth check failed:', authErr);
-                    const loginLink = document.getElementById('navLoginLink');
-                    if (loginLink) loginLink.style.display = 'inline-block';
-                }
-
-                // Fetch movies
-                const moviesRes = await fetch('/api/movies').then(res => res.json()).catch(() => []);
-                renderMarquee(moviesRes);
-            } catch (err) {
-                console.error('Init error:', err);
-                renderMarquee([]);
-            }
-        }
-
-        // Start init immediately, don't wait for DOMContentLoaded
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', () => {
-                if (typeof injectAdminModal === 'function') injectAdminModal();
-                init();
-            });
-        } else {
-            if (typeof injectAdminModal === 'function') injectAdminModal();
-            init();
-        }
-
-        function renderMarquee(movies) {
-            const track = document.getElementById('marqueeTrack');
-            if (!track || !movies || movies.length === 0) return;
-
-            // PERF: Build all elements into a DocumentFragment first, then append once
-            const fragment = document.createDocumentFragment();
-            const totalLoops = 3;
-            for (let r = 0; r < totalLoops; r++) {
-                movies.forEach(m => {
-                    const container = document.createElement('div');
-                    container.className = 'movie-card';
-                    container.style.cssText = 'margin-right:20px;display:inline-block';
-
-                    const img = document.createElement('img');
-                    const filename = m.poster.includes('.') ? m.poster : m.poster + '.jpg';
-                    img.src = m.poster.startsWith('http') ? m.poster : '/assets/images/' + encodeURIComponent(filename);
-                    img.alt = m.title;
-                    img.className = 'marquee-img';
-                    img.loading = 'lazy';
-                    img.decoding = 'async';
-                    img.onclick = () => location.href = 'pages/movie.html?id=' + m.id;
-
-                    container.appendChild(img);
-                    fragment.appendChild(container);
-                });
-            }
-            // Single DOM append — avoids N reflows
-            track.appendChild(fragment);
-
-            startScroll(track);
-        }
-
-        function startScroll(track) {
-            let pos = 0;
-            const speed = 0.5;
-            const oneSetWidth = track.scrollWidth / 3;
-            let paused = false;
-
-            const wrapper = document.querySelector('.marquee-wrapper');
-            const images = track.querySelectorAll('.marquee-img');
-            const imgCount = images.length;
-
-            // PERF: Pre-calculate base positions into typed arrays for cache-friendly iteration
-            const baseCenters = new Float64Array(imgCount);
-            const currentScales = new Float64Array(imgCount);
-            const prevZIndex = new Array(imgCount);
-            const prevBorderColor = new Array(imgCount);
-            const prevBoxShadow = new Array(imgCount);
-
-            for (let i = 0; i < imgCount; i++) {
-                const img = images[i];
-                baseCenters[i] = img.parentElement.offsetLeft + img.parentElement.offsetWidth / 2;
-                currentScales[i] = 1;
-                prevZIndex[i] = '';
-                prevBorderColor[i] = '';
-                prevBoxShadow[i] = '';
-            }
-
-            track.onmouseenter = () => { paused = true; };
-            track.onmouseleave = () => { paused = false; };
-
-            // Cache dimensions to avoid layout thrashing inside requestAnimationFrame
-            let wrapperRect = wrapper.getBoundingClientRect();
-            let wrapperLeft = wrapperRect.left;
-            let wrapperWidth = wrapperRect.width;
-            let initialTrackLeft = track.getBoundingClientRect().left;
-
-            // PERF: Debounce resize to avoid layout thrashing during resize
-            let resizeTimer = null;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimer);
-                resizeTimer = setTimeout(() => {
-                    wrapperRect = wrapper.getBoundingClientRect();
-                    wrapperLeft = wrapperRect.left;
-                    wrapperWidth = wrapperRect.width;
-                    const oldTransform = track.style.transform;
-                    track.style.transform = 'none';
-                    initialTrackLeft = track.getBoundingClientRect().left;
-                    track.style.transform = oldTransform;
-                }, 150);
-            });
-
-            // PERF: Pre-compute constants
-            const lerpFactor = 0.15;
-            const maxDist = 300;
-            const halfPI = Math.PI / 2;
-            const DEFAULT_BORDER = 'rgba(255, 7, 58, 0.15)';
-            const DEFAULT_SHADOW = '0 8px 24px rgba(0, 0, 0, 0.4)';
-            const HOVER_BORDER = '#FF073A';
-            const HOVER_SHADOW = '0 0 35px rgba(255, 7, 58, 0.8)';
-
-            function updateZoom() {
-                const centerX = wrapperLeft + wrapperWidth / 2;
-                const trackLeft = initialTrackLeft + pos;
-
-                // === READ PHASE: Gather all hover states FIRST ===
-                const hoverStates = new Uint8Array(imgCount);
-                for (let i = 0; i < imgCount; i++) {
-                    hoverStates[i] = images[i].matches(':hover') ? 1 : 0;
-                }
-
-                // === WRITE PHASE: Apply all style changes ===
-                for (let i = 0; i < imgCount; i++) {
-                    const img = images[i];
-                    const currentCenter = trackLeft + baseCenters[i];
-                    const distance = Math.abs(centerX - currentCenter);
-
-                    let targetScale = 1;
-                    let targetBorderColor = DEFAULT_BORDER;
-                    let targetBoxShadow = DEFAULT_SHADOW;
-                    let targetZIndex = '1';
-
-                    if (hoverStates[i]) {
-                        targetScale = 1.45;
-                        targetZIndex = '100';
-                        targetBorderColor = HOVER_BORDER;
-                        targetBoxShadow = HOVER_SHADOW;
-                    } else if (distance < maxDist) {
-                        const relDist = distance / maxDist;
-                        targetScale = 1 + (0.35 * Math.cos(relDist * halfPI));
-                        targetZIndex = distance < 60 ? '50' : String(10 - (distance / 30) | 0);
-
-                        if (distance < 100) {
-                            const opacity = (0.4 * (1 - distance / 100)).toFixed(2);
-                            targetBorderColor = `rgba(255, 7, 58, ${opacity})`;
-                        }
-                    }
-
-                    // PERF: Only touch DOM when values actually changed
-                    if (prevZIndex[i] !== targetZIndex) {
-                        img.style.zIndex = targetZIndex;
-                        prevZIndex[i] = targetZIndex;
-                    }
-                    if (prevBorderColor[i] !== targetBorderColor) {
-                        img.style.borderColor = targetBorderColor;
-                        prevBorderColor[i] = targetBorderColor;
-                    }
-                    if (prevBoxShadow[i] !== targetBoxShadow) {
-                        img.style.boxShadow = targetBoxShadow;
-                        prevBoxShadow[i] = targetBoxShadow;
-                    }
-
-                    // Smoothly lerp scale on GPU
-                    currentScales[i] += (targetScale - currentScales[i]) * lerpFactor;
-                    img.style.transform = `scale3d(${currentScales[i]}, ${currentScales[i]}, 1) translateZ(0)`;
-                }
-            }
-
-            function frame() {
-                if (!paused && oneSetWidth > 0) {
-                    pos -= speed;
-                    if (Math.abs(pos) >= oneSetWidth) pos = 0;
-                    track.style.transform = 'translate3d(' + pos + 'px, 0, 0)';
-                }
-                updateZoom();
-                requestAnimationFrame(frame);
-            }
-            frame();
-        }
-    </script>
+    <script src="assets/js/ai-chat.js?v=3" defer></script>
+    <!-- Homepage controller -->
+    <script src="assets/js/home.js?v=3" defer></script>
 </body>
 
 </html>
