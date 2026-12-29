@@ -1272,6 +1272,7 @@
         setupSearch();
         setupInfoModal();
         setupRevealAnimations();
+        setupChatGptShell();
         polishChatWidgetIcon();
 
         // Inject admin modal lazily when script is ready
@@ -1298,8 +1299,133 @@
 
         renderHeroStage(allMovies);
         renderTrending(allMovies);
+        renderSidebarMovies(allMovies);
         renderCategories(allMovies);
         await renderReviews(reviewsList);
+    }
+
+    // ─── ChatGPT Left Sidebar & Prompt Composer Integration ───────────────
+    function renderSidebarMovies(movies) {
+        const section = document.getElementById('sidebarMoviesSection');
+        const listEl = document.getElementById('sidebarMovieList');
+        if (!section || !listEl || !Array.isArray(movies) || movies.length === 0) return;
+
+        listEl.replaceChildren();
+        const frag = document.createDocumentFragment();
+        movies.slice(0, 8).forEach((m) => {
+            const link = document.createElement('a');
+            link.className = 'gpt-history-item';
+            link.href = `pages/movie.html?id=${encodeURIComponent(m.id)}`;
+            link.textContent = formatTitle(m.title);
+            link.title = formatTitle(m.title);
+            frag.appendChild(link);
+        });
+        listEl.appendChild(frag);
+        section.style.display = 'flex';
+    }
+
+    function sendPromptToAiChat(text) {
+        const prompt = String(text || '').trim();
+        if (!prompt) return;
+
+        const panel = document.querySelector('.ai-chat-panel');
+        const toggle = document.querySelector('.ai-chat-toggle');
+        if (panel && !panel.classList.contains('active') && toggle) {
+            toggle.click();
+        }
+        const aiInput = document.getElementById('aiChatInput');
+        const aiSend = document.getElementById('aiChatSend');
+        if (aiInput && aiSend) {
+            aiInput.value = prompt;
+            aiSend.click();
+        }
+    }
+
+    function setupChatGptShell() {
+        const body = document.body;
+        if (!body.classList.contains('mt-chatgpt')) return;
+
+        const collapseBtn = document.getElementById('sidebarCollapseBtn');
+        const openBtn = document.getElementById('sidebarOpenBtn');
+        const backdrop = document.getElementById('sidebarBackdrop');
+        const newChatBtn = document.getElementById('sidebarNewChatBtn');
+        const promptForm = document.getElementById('gptPromptForm');
+        const promptInput = document.getElementById('gptPromptInput');
+
+        const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
+
+        function closeMobileSidebar() {
+            body.classList.remove('sidebar-mobile-open');
+            if (backdrop) backdrop.classList.remove('open');
+        }
+
+        if (collapseBtn) {
+            collapseBtn.addEventListener('click', () => {
+                if (isMobile()) {
+                    closeMobileSidebar();
+                } else {
+                    body.classList.add('sidebar-collapsed');
+                }
+            });
+        }
+
+        if (openBtn) {
+            openBtn.addEventListener('click', () => {
+                if (isMobile()) {
+                    body.classList.add('sidebar-mobile-open');
+                    if (backdrop) backdrop.classList.add('open');
+                } else {
+                    body.classList.remove('sidebar-collapsed');
+                }
+            });
+        }
+
+        if (backdrop) {
+            backdrop.addEventListener('click', closeMobileSidebar);
+        }
+
+        document.querySelectorAll('.gpt-sidebar a').forEach((a) => {
+            a.addEventListener('click', () => {
+                if (isMobile()) closeMobileSidebar();
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && body.classList.contains('sidebar-mobile-open')) {
+                closeMobileSidebar();
+            }
+        });
+
+        if (newChatBtn) {
+            newChatBtn.addEventListener('click', () => {
+                if (isMobile()) closeMobileSidebar();
+                const panel = document.querySelector('.ai-chat-panel');
+                const toggle = document.querySelector('.ai-chat-toggle');
+                const resetBtn = document.getElementById('aiChatNew');
+                if (resetBtn) resetBtn.click();
+                if (panel && !panel.classList.contains('active') && toggle) toggle.click();
+                if (promptInput) promptInput.value = '';
+            });
+        }
+
+        if (promptForm && promptInput) {
+            promptForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = promptInput.value.trim();
+                if (!val) {
+                    promptInput.focus();
+                    return;
+                }
+                sendPromptToAiChat(val);
+                promptInput.value = '';
+            });
+        }
+
+        document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
+            chip.addEventListener('click', () => {
+                sendPromptToAiChat(chip.getAttribute('data-ai-prompt'));
+            });
+        });
     }
 
     if (document.readyState === 'loading') {

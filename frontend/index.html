@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="MouthTalk — Discover films, read genuine ticket-verified word-of-mouth reviews, and connect with a community of people who love cinema.">
+    <meta name="description" content="MouthTalk — Discover films, read genuine ticket-verified word-of-mouth reviews, and ask our AI film guide.">
     <title>MouthTalk — It's All Word of Mouth</title>
 
     <!-- Fonts: Space Grotesk (geometric headings) + Inter (body) -->
@@ -18,11 +18,12 @@
     <!-- Existing shared widget styles (preserved) -->
     <link rel="stylesheet" href="assets/css/global.css">
     <link rel="stylesheet" href="assets/css/ai-chat.css?v=3">
-    <!-- Homepage Editorial Design System -->
+    <!-- Homepage Design System + ChatGPT Sidebar Shell -->
     <link rel="stylesheet" href="assets/css/home.css?v=spfy5">
+    <link rel="stylesheet" href="assets/css/home-chatgpt.css?v=spfy7">
 </head>
 
-<body class="mt-home">
+<body class="mt-home mt-chatgpt">
 
     <a href="#main-content" class="mt-skip-link">Skip to content</a>
 
@@ -32,50 +33,44 @@
         <a href="pages/login.html">Log in</a>
     </div>
 
-    <!-- ─── A. NAVIGATION BAR ─── -->
-    <header class="mt-header" id="siteHeader">
-        <div class="mt-header-inner">
-            <!-- Left: Logo -->
-            <a href="index.html" class="mt-brand" aria-label="MouthTalk Home">
-                <span class="mt-brand-mark" aria-hidden="true">
-                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect width="18" height="18" x="3" y="3" rx="3"></rect>
-                        <path d="M7 3v18"></path>
-                        <path d="M17 3v18"></path>
-                        <path d="M3 12h18"></path>
-                    </svg>
-                </span>
-                <span>MouthTalk<span class="mt-brand-dot">.</span></span>
-            </a>
+    <!-- Mobile sidebar backdrop -->
+    <div class="gpt-sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
 
-            <!-- Centre: Primary Navigation -->
-            <nav class="mt-nav" aria-label="Primary navigation">
-                <a href="index.html" class="mt-nav-link active" aria-current="page">Home</a>
-                <a href="pages/get-started.html" class="mt-nav-link">Explore</a>
-                <a href="#community-reviews" class="mt-nav-link">Reviews</a>
-                <a href="pages/location.html" class="mt-nav-link">Location</a>
-                <a href="pages/about.html" class="mt-nav-link">About</a>
-            </nav>
+    <div class="gpt-shell" id="gptShell">
 
-            <!-- Right: Search, Notifications, Auth -->
-            <div class="mt-nav-actions">
-                <button type="button" class="mt-nav-admin-btn" id="navAdminAddBtn" aria-label="Add a new movie">
-                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14"></path>
-                        <path d="M12 5v14"></path>
+        <!-- ─── LEFT SIDEBAR MENU (ChatGPT Style) ─── -->
+        <aside class="gpt-sidebar" id="gptSidebar" aria-label="Sidebar menu">
+            <div class="gpt-sidebar-top">
+                <a href="index.html" class="gpt-brand" aria-label="MouthTalk Home">
+                    <span class="gpt-brand-mark" aria-hidden="true">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                            <path d="M7 3v18"></path>
+                            <path d="M17 3v18"></path>
+                            <path d="M3 12h18"></path>
+                        </svg>
+                    </span>
+                    <span class="gpt-brand-text">MouthTalk<span class="gpt-brand-dot">.</span></span>
+                </a>
+                <button type="button" class="gpt-icon-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" title="Close sidebar">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                        <path d="M9 3v18"></path>
                     </svg>
-                    <span>Add Movie</span>
                 </button>
+            </div>
 
-                <!-- Search -->
-                <div class="mt-popover-anchor">
-                    <button type="button" class="mt-icon-btn" id="searchToggleBtn" aria-label="Search films and members" aria-expanded="false" aria-controls="searchPopover">
-                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Primary Actions: Search + Ask Film Guide -->
+            <div class="gpt-sidebar-actions">
+                <div class="mt-popover-anchor gpt-search-anchor">
+                    <button type="button" class="gpt-sidebar-search-btn" id="searchToggleBtn" aria-label="Search films and members" aria-expanded="false" aria-controls="searchPopover">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <circle cx="11" cy="11" r="8"></circle>
                             <path d="m21 21-4.3-4.3"></path>
                         </svg>
+                        <span>Search films &amp; members...</span>
                     </button>
-                    <div class="mt-popover" id="searchPopover" role="dialog" aria-label="Search films and members">
+                    <div class="mt-popover gpt-popover-side-top" id="searchPopover" role="dialog" aria-label="Search films and members">
                         <div class="mt-search-box">
                             <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <circle cx="11" cy="11" r="8"></circle>
@@ -86,17 +81,71 @@
                         <div class="mt-popover-body" id="homeSearchResults"></div>
                     </div>
                 </div>
+            </div>
 
-                <!-- Notifications -->
-                <div class="mt-popover-anchor">
-                    <button type="button" class="mt-icon-btn" id="notifToggleBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPopover">
-                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <!-- Scrollable Sidebar Navigation & History -->
+            <div class="gpt-sidebar-scroll">
+                <nav class="gpt-nav-group" aria-label="Primary navigation">
+                    <a href="index.html" class="gpt-nav-item active" aria-current="page">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                        <span>Home</span>
+                    </a>
+                    <a href="pages/get-started.html" class="gpt-nav-item">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+                        </svg>
+                        <span>Explore Movies</span>
+                    </a>
+                    <a href="#community-reviews" class="gpt-nav-item">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                        </svg>
+                        <span>Reviews</span>
+                    </a>
+                    <a href="pages/about.html" class="gpt-nav-item">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <path d="M12 16v-4"></path>
+                            <path d="M12 8h.01"></path>
+                        </svg>
+                        <span>About</span>
+                    </a>
+                </nav>
+
+                <div class="gpt-sidebar-section">
+                    <div class="gpt-section-label">Cinema</div>
+                    <a href="pages/tolly.html" class="gpt-history-item">Tollywood</a>
+                    <a href="pages/hindi.html" class="gpt-history-item">Bollywood</a>
+                    <a href="pages/kollywood.html" class="gpt-history-item">Kollywood</a>
+                    <a href="pages/mollywood.html" class="gpt-history-item">Mollywood</a>
+                    <a href="pages/sandalwood.html" class="gpt-history-item">Sandalwood</a>
+                    <a href="pages/hollywood.html" class="gpt-history-item">Hollywood</a>
+                    <a href="pages/webseries.html" class="gpt-history-item">Web Series</a>
+                </div>
+
+                <div class="gpt-sidebar-section" id="sidebarMoviesSection" style="display:none;">
+                    <div class="gpt-section-label">Trending Titles</div>
+                    <div id="sidebarMovieList"></div>
+                </div>
+            </div>
+
+            <!-- Bottom Pinned Account Bar (Notifications, Admin, Profile, Logout) -->
+            <div class="gpt-sidebar-footer">
+                <!-- Notifications row -->
+                <div class="mt-popover-anchor gpt-notif-anchor">
+                    <button type="button" class="gpt-nav-item gpt-footer-action-btn" id="notifToggleBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPopover">
+                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path>
                             <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>
                         </svg>
-                        <span class="mt-badge-count" id="notifCountBadge">0</span>
+                        <span>Notifications</span>
+                        <span class="mt-badge-count gpt-inline-badge" id="notifCountBadge">0</span>
                     </button>
-                    <div class="mt-popover" id="notifPopover" role="dialog" aria-label="Notifications">
+                    <div class="mt-popover gpt-popover-side-bottom" id="notifPopover" role="dialog" aria-label="Notifications">
                         <div class="mt-popover-head">
                             <span class="mt-popover-title">Notifications</span>
                             <button type="button" class="mt-popover-action" id="notifMarkAllBtn" style="display:none;">Mark all read</button>
@@ -105,230 +154,247 @@
                     </div>
                 </div>
 
-                <!-- Logged-out: Login button -->
-                <a href="pages/login.html" class="mt-nav-login" id="navLoginLink">Login</a>
-
-                <!-- Logged-in: Profile trigger -->
-                <div class="mt-popover-anchor" id="navProfileAnchor" style="display:none;">
-                    <button type="button" class="mt-profile-btn" id="profileToggleBtn" aria-label="Account menu" aria-expanded="false" aria-controls="profilePopover">
-                        <span class="mt-profile-avatar" id="navProfileAvatar">M</span>
-                        <span class="mt-profile-name" id="navProfileName">Profile</span>
-                    </button>
-                    <div class="mt-popover mt-popover-sm" id="profilePopover" role="menu">
-                        <a href="pages/profile.html" class="mt-menu-item" role="menuitem">My Profile</a>
-                        <button type="button" class="mt-menu-item" id="menuAdminAddBtn" role="menuitem" style="display:none;">Add Movie</button>
-                        <button type="button" class="mt-menu-item danger" id="menuLogoutBtn" role="menuitem">Sign Out</button>
-                    </div>
-                </div>
-
-                <!-- Mobile Hamburger -->
-                <button type="button" class="mt-mobile-toggle" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <line x1="4" x2="20" y1="12" y2="12"></line>
-                        <line x1="4" x2="20" y1="6" y2="6"></line>
-                        <line x1="4" x2="20" y1="18" y2="18"></line>
+                <!-- Admin Add Movie (visible only for admins) -->
+                <button type="button" class="mt-nav-admin-btn gpt-admin-btn" id="navAdminAddBtn" aria-label="Add a new movie">
+                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5v14"></path>
                     </svg>
+                    <span>Add Movie</span>
                 </button>
-            </div>
-        </div>
-    </header>
 
-    <!-- Mobile Navigation Drawer -->
-    <nav class="mt-mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
-        <a href="index.html" class="mt-mobile-link active">Home</a>
-        <a href="pages/get-started.html" class="mt-mobile-link">Explore</a>
-        <a href="#community-reviews" class="mt-mobile-link">Reviews</a>
-        <a href="pages/location.html" class="mt-mobile-link">Location</a>
-        <a href="pages/about.html" class="mt-mobile-link">About</a>
-        <div class="mt-mobile-divider"></div>
-        <a href="pages/login.html" class="mt-mobile-link" id="mobileAuthLink">Login</a>
-    </nav>
+                <!-- Logged-out: Login button -->
+                <a href="pages/login.html" class="mt-nav-login gpt-login-btn" id="navLoginLink">Login</a>
 
-    <div id="admin-modal-container"></div>
-
-    <main id="main-content">
-
-        <!-- ─── B. HERO SECTION ─── -->
-        <section class="mt-hero" aria-label="Featured cinema">
-            <div class="mt-hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
-            <div class="mt-container mt-hero-inner">
-                <div class="mt-hero-eyebrow">
-                    <span class="mt-hero-eyebrow-dot" aria-hidden="true"></span>
-                    <span>Word-of-Mouth Cinema</span>
-                </div>
-
-                <h1 class="mt-hero-title">IT'S ALL WORD OF MOUTH.</h1>
-
-                <p class="mt-hero-subtitle">
-                    Discover films. Share your perspective. Find your next favourite.
-                </p>
-
-                <div class="mt-hero-ctas">
-                    <a href="pages/get-started.html" class="mt-btn mt-btn-primary">
-                        <span>Explore Movies</span>
-                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"></path>
-                            <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                    </a>
-                    <a href="pages/login.html" class="mt-btn mt-btn-secondary" id="heroSecondaryCta">
-                        Join the Community
-                    </a>
-                </div>
-
-                <!-- Curated Poster Stage -->
-                <div class="mt-stage-wrap">
-                    <button type="button" class="mt-stage-nav prev" id="heroPrevBtn" aria-label="Previous film">
-                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m15 18-6-6 6-6"></path>
-                        </svg>
-                    </button>
-
-                    <div class="mt-stage" id="heroStage" tabindex="0" aria-roledescription="carousel" aria-label="Featured film posters">
-                        <!-- Hydrated dynamically from /api/movies -->
-                    </div>
-
-                    <button type="button" class="mt-stage-nav next" id="heroNextBtn" aria-label="Next film">
-                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="m9 18 6-6-6-6"></path>
-                        </svg>
-                    </button>
-                </div>
-
-                <div class="mt-stage-caption" id="heroCaption" aria-live="polite"></div>
-                <div class="mt-stage-dots" id="heroStageDots" aria-label="Choose featured film"></div>
-            </div>
-        </section>
-
-        <!-- ─── C. TRENDING MOVIES ─── -->
-        <section class="mt-section mt-reveal" id="trending-movies" aria-labelledby="trendingHeading">
-            <div class="mt-container">
-                <div class="mt-section-head">
-                    <div>
-                        <div class="mt-section-kicker">Curated Catalogue</div>
-                        <h2 class="mt-section-title" id="trendingHeading">Trending Now</h2>
-                        <p class="mt-section-desc">Films everyone is talking about.</p>
-                    </div>
-                    <a href="pages/get-started.html" class="mt-view-all">
-                        <span>View All</span>
-                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"></path>
-                            <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <div class="mt-movie-grid" id="trendingGrid">
-                    <!-- Skeleton placeholders while loading -->
-                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
-                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
-                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
-                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
-                    <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ─── D. COMMUNITY REVIEWS ─── -->
-        <section class="mt-section mt-section-alt mt-reveal" id="community-reviews" aria-labelledby="reviewsHeading">
-            <div class="mt-container">
-                <div class="mt-section-head">
-                    <div>
-                        <div class="mt-section-kicker">Verified Perspectives</div>
-                        <h2 class="mt-section-title" id="reviewsHeading">Straight From The Audience</h2>
-                        <p class="mt-section-desc">Real reflections from ticketed moviegoers across communities.</p>
-                    </div>
-                    <a href="pages/get-started.html" class="mt-view-all">
-                        <span>Explore Films</span>
-                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <path d="M5 12h14"></path>
-                            <path d="m12 5 7 7-7 7"></path>
-                        </svg>
-                    </a>
-                </div>
-
-                <div id="reviewsContainer">
-                    <!-- Hydrated dynamically from /api/reviews -->
-                </div>
-            </div>
-        </section>
-
-        <!-- ─── E. DISCOVER MORE ─── -->
-        <section class="mt-section mt-reveal" id="discover-more" aria-labelledby="discoverHeading">
-            <div class="mt-container">
-                <div class="mt-section-head">
-                    <div>
-                        <div class="mt-section-kicker">Browse By Cinema</div>
-                        <h2 class="mt-section-title" id="discoverHeading">Discover More</h2>
-                        <p class="mt-section-desc">Explore regional industries and series supported on MouthTalk.</p>
-                    </div>
-                </div>
-
-                <div class="mt-cat-grid" id="categoriesGrid">
-                    <!-- Hydrated dynamically with real film counts -->
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ─── F. MINIMAL EDITORIAL FOOTER ─── -->
-    <footer class="mt-footer">
-        <div class="mt-container">
-            <div class="mt-footer-grid">
-                <div>
-                    <a href="index.html" class="mt-brand">
-                        <span class="mt-brand-mark" aria-hidden="true">
-                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <rect width="18" height="18" x="3" y="3" rx="3"></rect>
-                                <path d="M7 3v18"></path>
-                                <path d="M17 3v18"></path>
-                                <path d="M3 12h18"></path>
-                            </svg>
+                <!-- Logged-in: User Profile & Direct Logout -->
+                <div class="gpt-profile-card" id="navProfileAnchor" style="display:none;">
+                    <a href="pages/profile.html" class="gpt-profile-identity" aria-label="Open My Profile">
+                        <span class="mt-profile-avatar" id="navProfileAvatar">M</span>
+                        <span class="gpt-profile-meta">
+                            <span class="mt-profile-name" id="navProfileName">Profile</span>
+                            <span class="gpt-profile-sub">View Profile</span>
                         </span>
-                        <span>MouthTalk<span class="mt-brand-dot">.</span></span>
                     </a>
-                    <p class="mt-footer-brand-desc">
-                        It's all word of mouth. An editorial home for cinema discovery and ticket-verified audience opinions.
-                    </p>
+                    <div class="gpt-profile-links">
+                        <a href="pages/profile.html" class="gpt-nav-item gpt-account-link">
+                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            <span>My Profile</span>
+                        </a>
+                        <button type="button" class="gpt-nav-item gpt-account-link danger" id="menuLogoutBtn">
+                            <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                                <polyline points="16 17 21 12 16 7"></polyline>
+                                <line x1="21" x2="9" y1="12" y2="12"></line>
+                            </svg>
+                            <span>Sign Out</span>
+                        </button>
+                    </div>
                 </div>
+            </div>
+        </aside>
 
-                <div>
-                    <h3 class="mt-footer-heading">Platform</h3>
-                    <ul class="mt-footer-links">
-                        <li><a href="pages/get-started.html">Explore Movies</a></li>
-                        <li><a href="#community-reviews">Audience Reviews</a></li>
-                        <li><a href="pages/location.html">Nearby Theatres</a></li>
-                        <li><a href="pages/about.html">About MouthTalk</a></li>
-                    </ul>
+        <!-- ─── MAIN WORKSPACE (No duplicate desktop top bar!) ─── -->
+        <div class="gpt-main">
+
+            <!-- Floating sidebar reopen button (desktop when collapsed) + mobile compact bar -->
+            <header class="mt-header gpt-topbar" id="siteHeader">
+                <div class="gpt-topbar-left">
+                    <button type="button" class="gpt-icon-btn gpt-open-btn" id="sidebarOpenBtn" aria-label="Open sidebar" title="Open sidebar">
+                        <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+                            <path d="M9 3v18"></path>
+                        </svg>
+                    </button>
+                    <a href="index.html" class="gpt-mobile-brand" aria-label="MouthTalk Home">
+                        <span>MouthTalk<span class="gpt-brand-dot">.</span></span>
+                    </a>
                 </div>
+            </header>
 
-                <div>
-                    <h3 class="mt-footer-heading">Info &amp; Connect</h3>
-                    <ul class="mt-footer-links">
-                        <li><button type="button" data-info-modal="contact">Contact</button></li>
-                        <li><button type="button" data-info-modal="privacy">Privacy Policy</button></li>
-                        <li><button type="button" data-info-modal="terms">Terms &amp; Conditions</button></li>
-                        <li>
-                            <a href="https://www.instagram.com/mr_ramaiah/" target="_blank" rel="noopener noreferrer" class="mt-social-link">
-                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
-                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            <div id="admin-modal-container"></div>
+
+            <main id="main-content" class="gpt-content">
+
+                <!-- ─── B. ORIGINAL HERO SECTION (with Left Sidebar) ─── -->
+                <section class="mt-hero" aria-label="Featured cinema">
+                    <div class="mt-hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
+                    <div class="gpt-container mt-hero-inner">
+                        <div class="mt-hero-eyebrow">
+                            <span class="mt-hero-eyebrow-dot" aria-hidden="true"></span>
+                            <span>Word-of-Mouth Cinema</span>
+                        </div>
+
+                        <h1 class="mt-hero-title">IT'S ALL WORD OF MOUTH.</h1>
+
+                        <p class="mt-hero-subtitle">
+                            Discover films. Share your perspective. Find your next favourite.
+                        </p>
+
+                        <div class="mt-hero-ctas">
+                            <a href="pages/get-started.html" class="mt-btn mt-btn-primary">
+                                <span>Explore Movies</span>
+                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
                                 </svg>
-                                <span>Instagram</span>
                             </a>
-                        </li>
-                    </ul>
-                </div>
-            </div>
+                            <a href="pages/login.html" class="mt-btn mt-btn-secondary" id="heroSecondaryCta">
+                                Join the Community
+                            </a>
+                        </div>
 
-            <div class="mt-footer-bottom">
-                <span>&copy; 2026 MouthTalk. All rights reserved.</span>
-                <span>Built for genuine film lovers.</span>
-            </div>
+                        <!-- Curated Poster Stage (Centered Emerald Spark Kept) -->
+                        <div class="mt-stage-wrap">
+                            <button type="button" class="mt-stage-nav prev" id="heroPrevBtn" aria-label="Previous film">
+                                <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m15 18-6-6 6-6"></path>
+                                </svg>
+                            </button>
+
+                            <div class="mt-stage" id="heroStage" tabindex="0" aria-roledescription="carousel" aria-label="Featured film posters">
+                                <!-- Hydrated dynamically from /api/movies -->
+                            </div>
+
+                            <button type="button" class="mt-stage-nav next" id="heroNextBtn" aria-label="Next film">
+                                <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="m9 18 6-6-6-6"></path>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="mt-stage-caption" id="heroCaption" aria-live="polite"></div>
+                        <div class="mt-stage-dots" id="heroStageDots" aria-label="Choose featured film"></div>
+                    </div>
+                </section>
+
+                <!-- ─── TRENDING MOVIES ─── -->
+                <section class="mt-section gpt-section mt-reveal" id="trending-movies" aria-labelledby="trendingHeading">
+                    <div class="gpt-container">
+                        <div class="mt-section-head">
+                            <div>
+                                <div class="mt-section-kicker">Curated Catalogue</div>
+                                <h2 class="mt-section-title" id="trendingHeading">Trending Now</h2>
+                                <p class="mt-section-desc">Films everyone is talking about.</p>
+                            </div>
+                            <a href="pages/get-started.html" class="mt-view-all">
+                                <span>View All</span>
+                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div class="mt-movie-grid" id="trendingGrid">
+                            <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                            <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                            <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                            <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ─── COMMUNITY REVIEWS ─── -->
+                <section class="mt-section gpt-section gpt-section-alt mt-reveal" id="community-reviews" aria-labelledby="reviewsHeading">
+                    <div class="gpt-container">
+                        <div class="mt-section-head">
+                            <div>
+                                <div class="mt-section-kicker">Verified Perspectives</div>
+                                <h2 class="mt-section-title" id="reviewsHeading">Straight From The Audience</h2>
+                                <p class="mt-section-desc">Real reflections from ticketed moviegoers across communities.</p>
+                            </div>
+                            <a href="pages/get-started.html" class="mt-view-all">
+                                <span>Explore Films</span>
+                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M5 12h14"></path>
+                                    <path d="m12 5 7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+
+                        <div id="reviewsContainer"></div>
+                    </div>
+                </section>
+
+                <!-- ─── DISCOVER MORE ─── -->
+                <section class="mt-section gpt-section mt-reveal" id="discover-more" aria-labelledby="discoverHeading">
+                    <div class="gpt-container">
+                        <div class="mt-section-head">
+                            <div>
+                                <div class="mt-section-kicker">Browse By Cinema</div>
+                                <h2 class="mt-section-title" id="discoverHeading">Discover More</h2>
+                                <p class="mt-section-desc">Explore regional industries and series supported on MouthTalk.</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-cat-grid" id="categoriesGrid"></div>
+                    </div>
+                </section>
+
+            </main>
+
+            <!-- ─── MINIMAL FOOTER ─── -->
+            <footer class="mt-footer gpt-footer">
+                <div class="gpt-container">
+                    <div class="mt-footer-grid">
+                        <div>
+                            <a href="index.html" class="gpt-brand">
+                                <span class="gpt-brand-mark" aria-hidden="true">
+                                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect width="18" height="18" x="3" y="3" rx="3"></rect>
+                                        <path d="M7 3v18"></path>
+                                        <path d="M17 3v18"></path>
+                                        <path d="M3 12h18"></path>
+                                    </svg>
+                                </span>
+                                <span class="gpt-brand-text">MouthTalk<span class="gpt-brand-dot">.</span></span>
+                            </a>
+                            <p class="mt-footer-brand-desc">
+                                It's all word of mouth. An editorial home for cinema discovery and ticket-verified audience opinions.
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="mt-footer-heading">Platform</h3>
+                            <ul class="mt-footer-links">
+                                <li><a href="pages/get-started.html">Explore Movies</a></li>
+                                <li><a href="#community-reviews">Audience Reviews</a></li>
+                                <li><a href="pages/location.html">Nearby Theatres</a></li>
+                                <li><a href="pages/about.html">About MouthTalk</a></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h3 class="mt-footer-heading">Info &amp; Connect</h3>
+                            <ul class="mt-footer-links">
+                                <li><button type="button" data-info-modal="contact">Contact</button></li>
+                                <li><button type="button" data-info-modal="privacy">Privacy Policy</button></li>
+                                <li><button type="button" data-info-modal="terms">Terms &amp; Conditions</button></li>
+                                <li>
+                                    <a href="https://www.instagram.com/mr_ramaiah/" target="_blank" rel="noopener noreferrer" class="mt-social-link">
+                                        <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                                        </svg>
+                                        <span>Instagram</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-footer-bottom">
+                        <span>&copy; 2026 MouthTalk. All rights reserved.</span>
+                        <span>Built for genuine film lovers.</span>
+                    </div>
+                </div>
+            </footer>
         </div>
-    </footer>
+    </div>
 
     <!-- Footer Info Modal -->
     <div class="mt-info-modal-backdrop" id="infoModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
@@ -351,7 +417,7 @@
     <script src="assets/js/admin.js" defer></script>
     <script src="assets/js/ai-chat.js?v=3" defer></script>
     <!-- Homepage controller -->
-    <script src="assets/js/home.js?v=3" defer></script>
+    <script src="assets/js/home.js?v=4" defer></script>
 </body>
 
 </html>
