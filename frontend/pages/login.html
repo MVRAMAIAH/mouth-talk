@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -147,10 +147,6 @@
       animation: spin 1s linear infinite;
     }
 
-    #recaptcha-container {
-      margin: var(--sp-4) 0;
-    }
-
     .divider {
       display: flex;
       align-items: center;
@@ -174,7 +170,7 @@
     }
   </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/spotify-legacy-override.css?v=spfy5">
+  <link rel="stylesheet" href="../assets/css/spotify-legacy-override.css?v=spfy6">
 </head>
 
 <body>
@@ -197,47 +193,16 @@
   <!-- LOGIN FORM -->
   <main id="login-form" class="site-main">
     <div class="login-container">
-      <h2>Access MTALK</h2>
+      <div class="login-kicker">Welcome to MouthTalk</div>
+      <h2>Sign in to MTALK</h2>
+      <p class="login-subtitle">Discover films, share honest word-of-mouth reviews, and connect with fellow movie lovers.</p>
 
-      <div class="tabs" role="tablist">
-        <button class="tab active" onclick="switchTab('google')" role="tab" aria-selected="true">Google</button>
-        <button class="tab" onclick="switchTab('phone')" role="tab" aria-selected="false">Phone OTP</button>
-      </div>
-
-      <!-- Google Tab Content -->
       <div id="google-tab" class="tab-content active" role="tabpanel">
-        <p style="margin-bottom: 25px; color: var(--mt-text-tertiary); font-size: var(--fs-sm);">One-click secure access</p>
         <button class="google-btn premium-btn" onclick="signInWithGoogle()">
           <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo">
-          Sign in with Google
+          <span>Continue with Google</span>
         </button>
-      </div>
-
-      <!-- Phone Tab Content -->
-      <div id="phone-tab" class="tab-content" role="tabpanel">
-        <div id="phone-step-1">
-          <div class="input-group">
-            <label for="phone-name">Full Name</label>
-            <input type="text" id="phone-name" class="premium-input" placeholder="E.g. John Doe">
-          </div>
-          <div class="input-group">
-            <label for="phoneNumber">Mobile Number</label>
-            <input type="tel" id="phoneNumber" class="premium-input" placeholder="+91 9876543210">
-          </div>
-          <div id="recaptcha-container"></div>
-          <button id="send-otp-btn" class="premium-btn" style="width:100%" onclick="sendOTP()">Send OTP</button>
-        </div>
-
-        <div id="phone-step-2" style="display: none;">
-          <div class="input-group">
-            <label for="otp-input">Enter 6-digit OTP</label>
-            <input type="text" id="otp-input" class="premium-input" maxlength="6"
-              style="letter-spacing: 5px; font-size: 20px; text-align: center; font-family: var(--font-display);">
-          </div>
-          <button class="premium-btn" style="width:100%" onclick="verifyOTP()">Verify & Login</button>
-          <p style="margin-top: 15px; font-size: var(--fs-xs); cursor: pointer; color: var(--mt-primary);" onclick="resetPhoneStep()">Change
-            Number</p>
-        </div>
+        <p class="login-note">One-click secure sign-in. No passwords required.</p>
       </div>
 
       <div class="loading-spinner" id="loader"></div>
@@ -267,23 +232,6 @@
   <script src="../assets/js/nav-search.js" defer></script>
 
   <script>
-    let confirmationResult = null;
-
-    // UI State Utils
-    function switchTab(type) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
-
-      if (type === 'google') {
-        document.querySelector('.tab:nth-child(1)').classList.add('active');
-        document.getElementById('google-tab').classList.add('active');
-      } else {
-        document.querySelector('.tab:nth-child(2)').classList.add('active');
-        document.getElementById('phone-tab').classList.add('active');
-        initRecaptcha();
-      }
-    }
-
     function showError(msg) {
       const box = document.getElementById('error-box');
       box.textContent = msg;
@@ -296,7 +244,7 @@
       document.querySelectorAll('button').forEach(b => b.disabled = show);
     }
 
-    // Auth Flows
+    // Google Auth Flow
     async function signInWithGoogle() {
       toggleLoader(true);
       const provider = new firebase.auth.GoogleAuthProvider();
@@ -332,96 +280,6 @@
       } finally {
         toggleLoader(false);
       }
-    }
-
-    function initRecaptcha() {
-      if (window.recaptchaVerifier) return;
-      window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-        'size': 'normal',
-        'callback': (response) => { }
-      });
-    }
-
-    async function sendOTP() {
-      let phone = document.getElementById('phoneNumber').value.trim();
-      const name = document.getElementById('phone-name').value.trim();
-
-      if (!name) return showError("Please enter your name");
-
-      // Clean up phone number: remove spaces, dashes, parentheses
-      phone = phone.replace(/\D/g, '');
-
-      // Auto-format for India (+91) if it's 10 digits
-      if (phone.length === 10) {
-        phone = '+91' + phone;
-      } else if (!phone.startsWith('+')) {
-        if (phone.length > 0) phone = '+' + phone;
-      }
-
-      if (phone.length < 12) {
-        return showError("Please enter a valid phone number with country code (e.g. +91...)");
-      }
-
-      toggleLoader(true);
-      try {
-        console.log('Sending OTP to:', phone);
-        const appVerifier = window.recaptchaVerifier;
-        confirmationResult = await auth.signInWithPhoneNumber(phone, appVerifier);
-        document.getElementById('phone-step-1').style.display = 'none';
-        document.getElementById('phone-step-2').style.display = 'block';
-      } catch (error) {
-        console.error('Firebase Check Satus OTP Error:', error);
-        showError(error.message);
-      } finally {
-        toggleLoader(false);
-      }
-    }
-
-    async function verifyOTP() {
-      const code = document.getElementById('otp-input').value;
-      const name = document.getElementById('phone-name').value;
-
-      if (code.length !== 6) return showError("6-digit code required");
-
-      toggleLoader(true);
-      try {
-        const result = await confirmationResult.confirm(code);
-        const idToken = await result.user.getIdToken();
-
-        const res = await fetch('/api/auth/phone', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'include',
-          body: JSON.stringify({ idToken, fullName: name })
-        });
-
-        if (res.ok) {
-          const data = await res.json();
-          // Cache user for auth-guard optimistic rendering
-          if (data.user) {
-            sessionStorage.setItem('mt_user', JSON.stringify(data.user));
-          }
-          if (data.isNewUser) {
-            window.location.href = 'onboarding.html';
-          } else {
-            window.location.href = '../index.html';
-          }
-        } else {
-          const data = await res.json();
-          showError(data.error || 'Verification failed');
-        }
-      } catch (error) {
-        console.error(error);
-        showError(error.message);
-      } finally {
-        toggleLoader(false);
-      }
-    }
-
-    function resetPhoneStep() {
-      document.getElementById('phone-step-1').style.display = 'block';
-      document.getElementById('phone-step-2').style.display = 'none';
-      confirmationResult = null;
     }
 
     // Auto-login check — disabled to prevent redirect loops
