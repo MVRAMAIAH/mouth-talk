@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Reviews — MouthTalk</title>
-    <meta name="description" content="Read your posted movie reviews with poster previews and jump straight into discussions on MouthTalk.">
+    <meta name="description" content="Explore most-reviewed movies, average ratings, top-rated and most-liked reviews, and personalized category picks on MouthTalk.">
     <link rel="icon" href="https://t3.ftcdn.net/jpg/06/76/63/78/360_F_676637882_ywOxjtsIXUK79F6lKVtXAwYiI9zZ2h3H.jpg" type="image/png">
 
     <!-- Fonts: Space Grotesk + Inter -->
@@ -28,7 +28,7 @@
         }
 
         .mt-rf-header {
-            padding: 44px 0 28px;
+            padding: 40px 0 24px;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             background: #121212;
         }
@@ -60,9 +60,17 @@
         }
 
         .mt-rf-desc {
-            font-size: 0.95rem;
+            font-size: 0.94rem;
             color: #B3B3B3;
             margin: 8px 0 0;
+            max-width: 62ch;
+        }
+
+        .mt-rf-meta-pills {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
         }
 
         .mt-rf-count {
@@ -74,45 +82,380 @@
             background: #1F1F1F;
             border: 1px solid #333333;
             color: #B3B3B3;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 600;
             font-variant-numeric: tabular-nums;
             white-space: nowrap;
         }
 
+        .mt-rf-count.accent {
+            background: rgba(30, 215, 96, 0.12);
+            border-color: rgba(30, 215, 96, 0.35);
+            color: #1ED760;
+        }
+
+        /* Tabs */
+        .mt-rf-tabs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .mt-rf-tab {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 36px;
+            padding: 0 15px;
+            border-radius: 999px;
+            border: 1px solid #333333;
+            background: #1F1F1F;
+            color: #B3B3B3;
+            font-family: var(--font-body);
+            font-size: 0.82rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+        }
+
+        .mt-rf-tab:hover {
+            background: #282828;
+            color: #FFFFFF;
+        }
+
+        .mt-rf-tab.active {
+            background: #1ED760;
+            border-color: #1ED760;
+            color: #000000;
+            font-weight: 700;
+        }
+
         .mt-rf-body {
-            padding: 36px 0 64px;
+            padding: 32px 0 68px;
             flex: 1;
         }
 
+        .mt-rf-section {
+            margin-bottom: 44px;
+        }
+
+        .mt-rf-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .mt-rf-section-head {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .mt-rf-section-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        .mt-rf-section-sub {
+            font-size: 0.84rem;
+            color: #B3B3B3;
+            margin: 4px 0 0;
+        }
+
+        /* ─── Most Reviewed Movie Cards ─── */
+        .mt-rm-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .mt-rm-card {
+            display: flex;
+            flex-direction: column;
+            background: #1F1F1F;
+            border: 1px solid #333333;
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            text-align: left;
+            padding: 0;
+            color: inherit;
+            font-family: var(--font-body);
+            transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .mt-rm-card:hover {
+            transform: translateY(-4px);
+            background: #282828;
+            border-color: rgba(30, 215, 96, 0.55);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+        }
+
+        .mt-rm-card.selected {
+            border-color: #1ED760;
+            box-shadow: 0 0 0 1px #1ED760, 0 14px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .mt-rm-poster-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            background: #282828;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6A6A6A;
+        }
+
+        .mt-rm-poster {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.38s ease;
+        }
+
+        .mt-rm-card:hover .mt-rm-poster {
+            transform: scale(1.04);
+        }
+
+        /* Avg Rating Badge (top-right) */
+        .mt-rm-rating-pill {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.88);
+            border: 1px solid rgba(230, 184, 92, 0.48);
+            color: #E6B85C;
+            font-size: 0.74rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Review Count Badge (bottom-left) */
+        .mt-rm-count-pill {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.88);
+            border: 1px solid rgba(30, 215, 96, 0.45);
+            color: #1ED760;
+            font-size: 0.72rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .mt-rm-body {
+            padding: 13px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            flex: 1;
+        }
+
+        .mt-rm-title {
+            font-family: var(--font-heading);
+            font-size: 0.96rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            line-height: 1.25;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .mt-rm-meta {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.76rem;
+            color: #B3B3B3;
+        }
+
+        .mt-rm-cta {
+            color: #1ED760;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        /* ─── Selected Movie Drill-Down Panel (Top Rated & Most Liked) ─── */
+        .mt-rm-detail {
+            background: #1A1A1A;
+            border: 1px solid #333333;
+            border-radius: 18px;
+            padding: 26px;
+            margin-bottom: 42px;
+        }
+
+        .mt-rm-detail-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #282828;
+            margin-bottom: 22px;
+        }
+
+        .mt-rm-detail-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+
+        .mt-rm-detail-poster {
+            width: 56px;
+            height: 82px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #333333;
+            background: #282828;
+            flex-shrink: 0;
+        }
+
+        .mt-rm-detail-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0 0 6px;
+        }
+
+        .mt-rm-detail-stats {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 0.82rem;
+            color: #B3B3B3;
+        }
+
+        .mt-rm-detail-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .mt-rm-split {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .mt-rm-col-title {
+            font-family: var(--font-heading);
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 0 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mt-rm-col-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            background: #1ED760;
+        }
+
+        .mt-rm-col-dot.gold {
+            background: #E6B85C;
+        }
+
+        .mt-rm-col-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* ─── Category & General Review Cards ─── */
         .mt-rf-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 18px;
         }
 
+        .mt-rf-reason {
+            display: inline-flex;
+            align-items: center;
+            height: 22px;
+            padding: 0 9px;
+            border-radius: 999px;
+            font-size: 0.68rem;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            background: #282828;
+            border: 1px solid #333333;
+            color: #B3B3B3;
+            white-space: nowrap;
+        }
+
+        .mt-rf-reason.primary {
+            background: rgba(30, 215, 96, 0.12);
+            border-color: rgba(30, 215, 96, 0.35);
+            color: #1ED760;
+        }
+
+        .mt-rf-reason.category {
+            background: rgba(230, 184, 92, 0.12);
+            border-color: rgba(230, 184, 92, 0.38);
+            color: #E6B85C;
+        }
+
+        .mt-rf-reviewer {
+            font-size: 0.76rem;
+            color: #B3B3B3;
+        }
+
         .mt-rf-empty {
             background: #1F1F1F;
             border: 1px solid #333333;
             border-radius: 18px;
-            padding: 48px 32px;
+            padding: 40px 26px;
             text-align: center;
             max-width: 560px;
-            margin: 24px auto;
+            margin: 16px auto;
         }
 
         .mt-rf-empty h2 {
             font-family: var(--font-heading);
-            font-size: 1.35rem;
+            font-size: 1.25rem;
             color: #FFFFFF;
-            margin: 14px 0 8px;
+            margin: 12px 0 8px;
         }
 
         .mt-rf-empty p {
             color: #B3B3B3;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             line-height: 1.6;
-            margin: 0 0 22px;
+            margin: 0 0 20px;
         }
 
         .mt-rf-actions {
@@ -123,13 +466,31 @@
             flex-wrap: wrap;
         }
 
-        @media (max-width: 780px) {
-            .mt-rf-grid {
+        @media (max-width: 1120px) {
+            .mt-rm-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 860px) {
+            .mt-rf-grid,
+            .mt-rm-split {
                 grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .mt-rm-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 12px;
+            }
+
+            .mt-rm-detail {
+                padding: 18px;
             }
 
             .mt-rf-header {
-                padding: 28px 0 22px;
+                padding: 28px 0 20px;
             }
         }
     </style>
@@ -142,21 +503,26 @@
             <div class="mt-container">
                 <div class="mt-rf-top">
                     <div>
-                        <div class="mt-rf-kicker" id="rfKicker">Verified Perspectives</div>
+                        <div class="mt-rf-kicker" id="rfKicker">Ranked by Community Buzz</div>
                         <h1 class="mt-rf-title" id="rfTitle">Reviews</h1>
-                        <p class="mt-rf-desc" id="rfDesc">Loading reviews...</p>
+                        <p class="mt-rf-desc" id="rfDesc">Loading most-reviewed movies and category picks...</p>
                     </div>
-                    <span class="mt-rf-count" id="rfCount" style="display:none;">0 reviews</span>
+                    <div class="mt-rf-meta-pills" id="rfMetaPills"></div>
                 </div>
+
+                <div class="mt-rf-tabs" id="rfTabs" role="tablist" aria-label="Filter reviews view"></div>
             </div>
         </section>
 
         <section class="mt-rf-body">
             <div class="mt-container">
+                <div id="rfDetailMount"></div>
                 <div id="rfContainer">
-                    <div class="mt-rf-grid">
-                        <div class="mt-skel" style="height: 180px;" aria-hidden="true"></div>
-                        <div class="mt-skel" style="height: 180px;" aria-hidden="true"></div>
+                    <div class="mt-rm-grid">
+                        <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                        <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                        <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
+                        <div class="mt-skel mt-skel-poster" aria-hidden="true"></div>
                     </div>
                 </div>
             </div>
@@ -165,7 +531,7 @@
 
     <script src="../assets/js/toast.js" defer></script>
     <script src="../assets/js/sidebar-shell.js?v=sb2" defer></script>
-    <script src="../assets/js/reviews-feed.js?v=1" defer></script>
+    <script src="../assets/js/reviews-feed.js?v=3" defer></script>
 </body>
 
 </html>
