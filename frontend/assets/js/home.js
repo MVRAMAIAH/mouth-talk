@@ -878,13 +878,30 @@
         return svg;
     }
 
-    // ─── Community Reviews Section (100% real backend data) ───────────────
+    // ─── Community / User Reviews Section (real backend data) ─────────────
     async function renderReviews(reviews) {
         const container = document.getElementById('reviewsContainer');
         if (!container) return;
         container.replaceChildren();
 
-        if (!Array.isArray(reviews) || reviews.length === 0) {
+        const movieById = new Map(allMovies.map((m) => [String(m.id), m]));
+        const headingEl = document.getElementById('reviewsHeading');
+        const descEl = headingEl ? headingEl.nextElementSibling : null;
+
+        let displayReviews = Array.isArray(reviews) ? reviews : [];
+        if (isLoggedIn && currentUser) {
+            displayReviews = displayReviews.filter((r) => {
+                if (r.uid && currentUser.uid) return r.uid === currentUser.uid;
+                return currentUser.fullName && r.userName === currentUser.fullName;
+            });
+            if (headingEl) headingEl.textContent = 'Your Reviews';
+            if (descEl) descEl.textContent = 'Reviews you have posted across MouthTalk.';
+        } else {
+            if (headingEl) headingEl.textContent = 'Straight From The Audience';
+            if (descEl) descEl.textContent = 'Real reflections from ticketed moviegoers across communities.';
+        }
+
+        if (displayReviews.length === 0) {
             // Honest editorial empty state — never fabricate fake reviews/users
             const panel = document.createElement('div');
             panel.className = 'mt-reviews-empty';
@@ -892,13 +909,17 @@
             const left = document.createElement('div');
             const kicker = document.createElement('div');
             kicker.className = 'mt-empty-kicker';
-            kicker.textContent = 'First Voices Wanted';
+            kicker.textContent = isLoggedIn ? 'Your Voice' : 'First Voices Wanted';
             const title = document.createElement('h3');
             title.className = 'mt-empty-title';
-            title.textContent = 'Every great conversation starts with the first ticketed review.';
+            title.textContent = isLoggedIn
+                ? 'You haven\'t posted any reviews yet.'
+                : 'Every great conversation starts with the first ticketed review.';
             const copy = document.createElement('p');
             copy.className = 'mt-empty-copy';
-            copy.textContent = 'Reviews on MouthTalk come strictly from verified moviegoers. Pick a film you have watched and share an honest perspective that helps the next person decide.';
+            copy.textContent = isLoggedIn
+                ? 'Pick a film you have watched and share your honest perspective—it will appear right here with its movie poster.'
+                : 'Reviews on MouthTalk come strictly from verified moviegoers. Pick a film you have watched and share an honest perspective that helps the next person decide.';
             const cta = document.createElement('a');
             cta.className = 'mt-btn mt-btn-primary';
             cta.href = 'pages/get-started.html';
@@ -940,7 +961,7 @@
         const grid = document.createElement('div');
         grid.className = 'mt-reviews-grid';
 
-        const shown = reviews.slice(0, 6);
+        const shown = displayReviews.slice(0, 6);
 
         // Fetch public avatar info for unique reviewers (non-blocking fallback to initials)
         const avatarCache = new Map();
@@ -1013,11 +1034,48 @@
 
             top.append(author, stars);
 
-            // Movie title
+            // Movie row: small poster thumbnail icon + title
+            const movieRow = document.createElement('div');
+            movieRow.className = 'mt-review-movie-row';
+            const movieObj = movieById.get(String(r.movieId || ''));
+            const posterHref = `pages/movie.html?id=${encodeURIComponent(r.movieId || '')}`;
+
+            const posterLink = document.createElement('a');
+            posterLink.className = 'mt-review-poster-link';
+            posterLink.href = posterHref;
+            posterLink.setAttribute('aria-label', formatTitle(r.movieTitle || r.movieId));
+            const pUrl = movieObj ? getPosterUrl(movieObj.poster) : '';
+            if (pUrl) {
+                const pImg = document.createElement('img');
+                pImg.className = 'mt-review-poster-thumb';
+                pImg.src = pUrl;
+                pImg.alt = '';
+                pImg.loading = 'lazy';
+                pImg.addEventListener('error', () => {
+                    pImg.remove();
+                    posterLink.appendChild(createIcon('film', 'mt-icon mt-icon-sm'));
+                }, { once: true });
+                posterLink.appendChild(pImg);
+            } else {
+                posterLink.appendChild(createIcon('film', 'mt-icon mt-icon-sm'));
+            }
+
+            const movieInfo = document.createElement('div');
+            movieInfo.className = 'mt-review-movie-info';
             const movieLink = document.createElement('a');
             movieLink.className = 'mt-review-movie';
-            movieLink.href = `pages/movie.html?id=${encodeURIComponent(r.movieId || '')}`;
-            movieLink.textContent = formatTitle(r.movieTitle || r.movieId);
+            movieLink.href = posterHref;
+            movieLink.textContent = formatTitle(r.movieTitle || (movieObj && movieObj.title) || r.movieId);
+            movieInfo.appendChild(movieLink);
+
+            if (movieObj && movieObj.category) {
+                const catTag = document.createElement('span');
+                catTag.style.fontSize = '0.72rem';
+                catTag.style.color = 'var(--text-secondary)';
+                catTag.textContent = CATEGORY_LABELS[String(movieObj.category).toLowerCase()] || movieObj.category;
+                movieInfo.appendChild(catTag);
+            }
+            movieRow.append(posterLink, movieInfo);
 
             // Excerpt
             const excerpt = document.createElement('p');
@@ -1052,7 +1110,7 @@
             readLink.textContent = 'View Discussion';
 
             foot.append(stats, readLink);
-            card.append(top, movieLink, excerpt, foot);
+            card.append(top, movieRow, excerpt, foot);
             grid.appendChild(card);
         }
 

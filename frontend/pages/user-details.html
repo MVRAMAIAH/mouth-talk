@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -253,6 +253,7 @@
     </style>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/spotify-legacy-override.css?v=spfy5">
+    <link rel="stylesheet" href="../assets/css/sidebar-shell.css?v=sb1">
 </head>
 <body>
     <div id="loading-overlay"><div class="spinner"></div></div>
@@ -348,9 +349,15 @@
                 if (!userRes.ok) throw new Error('User not found');
                 const user = await userRes.json();
                 const reviews = await reviewsRes.json();
+                let moviesList = [];
+                try {
+                    const mRes = await fetch('/api/movies');
+                    if (mRes.ok) moviesList = await mRes.json();
+                } catch {}
+                const movieMap = new Map((Array.isArray(moviesList) ? moviesList : []).map(m => [String(m.id), m]));
 
                 renderUser(user);
-                renderReviews(reviews);
+                renderReviews(reviews, user, movieMap);
 
             } catch (err) {
                 console.error(err);
@@ -551,23 +558,77 @@
             } catch (e) { return null; }
         }
 
-        function renderReviews(reviews) {
+        function getMoviePosterUrl(poster) {
+            if (!poster || typeof poster !== 'string') return '';
+            if (poster.startsWith('http://') || poster.startsWith('https://')) return poster;
+            const filename = poster.includes('.') ? poster : `${poster}.jpg`;
+            return `/assets/images/${encodeURIComponent(filename)}`;
+        }
+
+        function renderReviews(reviews, user, movieMap) {
             const list = document.getElementById('reviews-list');
-            if (!reviews || reviews.length === 0) {
-                list.innerHTML = '<p style="text-align:center; color:#555; padding:20px;">This user hasn\'t posted any reviews yet.</p>';
+            const filtered = Array.isArray(reviews)
+                ? reviews.filter(r => !r.uid || !user || !user.uid || r.uid === user.uid)
+                : [];
+            if (filtered.length === 0) {
+                list.innerHTML = '<p style="text-align:center; color:#B3B3B3; padding:20px;">This user hasn\'t posted any reviews yet.</p>';
                 return;
             }
 
-            list.innerHTML = reviews.map(r => `
-                <div class="review-card">
-                    <div class="review-header">
-                        <span class="review-movie" onclick="window.location.href='movie.html?id=${r.movieId}'">${esc(r.movieTitle)}</span>
-                        <span class="review-rating">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
-                    </div>
-                    <div class="review-text">${esc(r.text)}</div>
-                    <div class="review-date">${new Date(r.createdAt).toLocaleDateString()}</div>
-                </div>
-            `).join('');
+            list.replaceChildren();
+            for (const r of filtered) {
+                const movieObj = movieMap ? movieMap.get(String(r.movieId || '')) : null;
+                const card = document.createElement('div');
+                card.className = 'review-card';
+
+                const header = document.createElement('div');
+                header.className = 'review-header';
+                header.style.alignItems = 'center';
+
+                const movieRow = document.createElement('div');
+                movieRow.className = 'mt-review-movie-row';
+
+                const posterLink = document.createElement('a');
+                posterLink.className = 'mt-review-poster-link';
+                posterLink.href = `movie.html?id=${encodeURIComponent(r.movieId || '')}`;
+                const pUrl = movieObj ? getMoviePosterUrl(movieObj.poster) : '';
+                if (pUrl) {
+                    const img = document.createElement('img');
+                    img.className = 'mt-review-poster-thumb';
+                    img.src = pUrl;
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.addEventListener('error', () => { img.style.display = 'none'; }, { once: true });
+                    posterLink.appendChild(img);
+                }
+
+                const titleSpan = document.createElement('span');
+                titleSpan.className = 'review-movie';
+                titleSpan.textContent = r.movieTitle || (movieObj && movieObj.title) || r.movieId || 'Movie';
+                titleSpan.addEventListener('click', () => {
+                    window.location.href = `movie.html?id=${encodeURIComponent(r.movieId || '')}`;
+                });
+
+                movieRow.append(posterLink, titleSpan);
+
+                const rating = document.createElement('span');
+                rating.className = 'review-rating';
+                const rv = Math.max(0, Math.min(5, Math.round(Number(r.rating) || 0)));
+                rating.textContent = '★'.repeat(rv) + '☆'.repeat(5 - rv);
+
+                header.append(movieRow, rating);
+
+                const text = document.createElement('div');
+                text.className = 'review-text';
+                text.textContent = r.text || '';
+
+                const dt = document.createElement('div');
+                dt.className = 'review-date';
+                dt.textContent = r.createdAt ? new Date(r.createdAt).toLocaleDateString() : '';
+
+                card.append(header, text, dt);
+                list.appendChild(card);
+            }
         }
 
         function esc(str) {
@@ -578,6 +639,7 @@
 
         init();
     </script>
-<script src="../assets/js/responsive.js"></script>`n</body>
+<script src="../assets/js/responsive.js"></script>`n    <script src="../assets/js/sidebar-shell.js?v=sb1" defer></script>
+</body>
 </html>
 

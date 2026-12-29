@@ -515,18 +515,58 @@
 
         const list = document.createElement('div');
         list.className = 'mt-prof-reviews';
+        const movieById = new Map(allMovies.map((m) => [String(m.id), m]));
 
         for (const r of reviews) {
+            if (currentUser && r.uid && currentUser.uid && r.uid !== currentUser.uid) continue;
+
             const card = document.createElement('article');
             card.className = 'mt-hist-card';
 
             const head = document.createElement('div');
             head.className = 'mt-hist-head';
 
+            const movieRow = document.createElement('div');
+            movieRow.className = 'mt-review-movie-row';
+            const movieObj = movieById.get(String(r.movieId || ''));
+            const posterHref = `movie.html?id=${encodeURIComponent(r.movieId || '')}`;
+
+            const posterLink = document.createElement('a');
+            posterLink.className = 'mt-review-poster-link';
+            posterLink.href = posterHref;
+            posterLink.setAttribute('aria-label', formatTitle(r.movieTitle || r.movieId));
+            const pUrl = movieObj ? getPosterUrl(movieObj.poster) : '';
+            if (pUrl) {
+                const pImg = document.createElement('img');
+                pImg.className = 'mt-review-poster-thumb';
+                pImg.src = pUrl;
+                pImg.alt = '';
+                pImg.loading = 'lazy';
+                pImg.addEventListener('error', () => {
+                    pImg.remove();
+                    posterLink.appendChild(createIcon('film', 'mt-icon mt-icon-sm'));
+                }, { once: true });
+                posterLink.appendChild(pImg);
+            } else {
+                posterLink.appendChild(createIcon('film', 'mt-icon mt-icon-sm'));
+            }
+
+            const movieInfo = document.createElement('div');
+            movieInfo.className = 'mt-review-movie-info';
             const mLink = document.createElement('a');
             mLink.className = 'mt-hist-movie';
-            mLink.href = `movie.html?id=${encodeURIComponent(r.movieId || '')}`;
-            mLink.textContent = formatTitle(r.movieTitle || r.movieId);
+            mLink.href = posterHref;
+            mLink.textContent = formatTitle(r.movieTitle || (movieObj && movieObj.title) || r.movieId);
+            movieInfo.appendChild(mLink);
+
+            if (movieObj && movieObj.category) {
+                const catLbl = document.createElement('span');
+                catLbl.style.fontSize = '0.72rem';
+                catLbl.style.color = 'var(--text-secondary)';
+                catLbl.textContent = CATEGORY_LABELS[String(movieObj.category).toLowerCase()] || movieObj.category;
+                movieInfo.appendChild(catLbl);
+            }
+            movieRow.append(posterLink, movieInfo);
 
             const stars = document.createElement('span');
             stars.className = 'mt-hist-stars';
@@ -535,7 +575,7 @@
             for (let s = 1; s <= 5; s++) {
                 stars.appendChild(createIcon('star', 'mt-icon mt-icon-sm', s <= rv ? 'currentColor' : 'none'));
             }
-            head.append(mLink, stars);
+            head.append(movieRow, stars);
 
             const text = document.createElement('p');
             text.className = 'mt-hist-text';
