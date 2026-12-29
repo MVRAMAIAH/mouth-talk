@@ -174,7 +174,7 @@
         const navItems = [
             { href: '../index.html', icon: 'home', label: 'Home', active: file === 'index.html' },
             { href: 'get-started.html', icon: 'compass', label: 'Explore Movies', active: file === 'get-started.html' },
-            { href: '../index.html#community-reviews', icon: 'message', label: 'Reviews', active: file === 'review.html' },
+            { href: 'reviews.html', icon: 'message', label: 'Reviews', active: file === 'reviews.html' || file === 'review.html' },
             { href: 'about.html', icon: 'info', label: 'About', active: file === 'about.html' },
         ];
         for (const it of navItems) {

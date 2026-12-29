@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews — MouthTalk</title>
+    <meta name="description" content="Read your posted movie reviews with poster previews and jump straight into discussions on MouthTalk.">
+    <link rel="icon" href="https://t3.ftcdn.net/jpg/06/76/63/78/360_F_676637882_ywOxjtsIXUK79F6lKVtXAwYiI9zZ2h3H.jpg" type="image/png">
+
+    <!-- Fonts: Space Grotesk + Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="../manifest.json">
+
+    <link rel="stylesheet" href="../assets/css/global.css">
+    <link rel="stylesheet" href="../assets/css/home.css?v=spfy5">
+    <link rel="stylesheet" href="../assets/css/sidebar-shell.css?v=sb2">
+
+    <style>
+        body.mt-reviews-page {
+            background: #121212;
+            color: #FFFFFF;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .mt-rf-header {
+            padding: 44px 0 28px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: #121212;
+        }
+
+        .mt-rf-top {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .mt-rf-kicker {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #1ED760;
+            margin-bottom: 8px;
+        }
+
+        .mt-rf-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: #FFFFFF;
+            margin: 0;
+        }
+
+        .mt-rf-desc {
+            font-size: 0.95rem;
+            color: #B3B3B3;
+            margin: 8px 0 0;
+        }
+
+        .mt-rf-count {
+            display: inline-flex;
+            align-items: center;
+            height: 32px;
+            padding: 0 13px;
+            border-radius: 999px;
+            background: #1F1F1F;
+            border: 1px solid #333333;
+            color: #B3B3B3;
+            font-size: 0.8rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .mt-rf-body {
+            padding: 36px 0 64px;
+            flex: 1;
+        }
+
+        .mt-rf-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .mt-rf-empty {
+            background: #1F1F1F;
+            border: 1px solid #333333;
+            border-radius: 18px;
+            padding: 48px 32px;
+            text-align: center;
+            max-width: 560px;
+            margin: 24px auto;
+        }
+
+        .mt-rf-empty h2 {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            color: #FFFFFF;
+            margin: 14px 0 8px;
+        }
+
+        .mt-rf-empty p {
+            color: #B3B3B3;
+            font-size: 0.92rem;
+            line-height: 1.6;
+            margin: 0 0 22px;
+        }
+
+        .mt-rf-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 780px) {
+            .mt-rf-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mt-rf-header {
+                padding: 28px 0 22px;
+            }
+        }
+    </style>
+</head>
+
+<body class="mt-home mt-reviews-page">
+
+    <main id="main-content" style="flex:1; display:flex; flex-direction:column;">
+        <section class="mt-rf-header">
+            <div class="mt-container">
+                <div class="mt-rf-top">
+                    <div>
+                        <div class="mt-rf-kicker" id="rfKicker">Verified Perspectives</div>
+                        <h1 class="mt-rf-title" id="rfTitle">Reviews</h1>
+                        <p class="mt-rf-desc" id="rfDesc">Loading reviews...</p>
+                    </div>
+                    <span class="mt-rf-count" id="rfCount" style="display:none;">0 reviews</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-rf-body">
+            <div class="mt-container">
+                <div id="rfContainer">
+                    <div class="mt-rf-grid">
+                        <div class="mt-skel" style="height: 180px;" aria-hidden="true"></div>
+                        <div class="mt-skel" style="height: 180px;" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="../assets/js/toast.js" defer></script>
+    <script src="../assets/js/sidebar-shell.js?v=sb2" defer></script>
+    <script src="../assets/js/reviews-feed.js?v=1" defer></script>
+</body>
+
+</html>
