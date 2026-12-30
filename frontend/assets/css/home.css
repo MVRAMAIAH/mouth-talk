@@ -1732,9 +1732,9 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 .mt-footer {
     position: relative;
     margin-top: auto;
-    padding: 64px 0 28px;
+    padding: 34px 0 18px;
     background:
-        radial-gradient(65% 220px at 50% 0%, rgba(30, 215, 96, 0.06), transparent 72%),
+        radial-gradient(60% 140px at 50% 0%, rgba(30, 215, 96, 0.055), transparent 72%),
         #000000;
     color: #B3B3B3;
     border-top: 1px solid #262626;
@@ -1749,11 +1749,11 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 /* Upper Editorial CTA Strip */
 .mt-footer-cta {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
-    gap: 28px;
-    padding-bottom: 44px;
-    margin-bottom: 44px;
+    gap: 20px;
+    padding-bottom: 24px;
+    margin-bottom: 24px;
     border-bottom: 1px solid #1F1F1F;
     flex-wrap: wrap;
 }
@@ -1765,45 +1765,45 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 .mt-footer-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 7px;
     font-family: var(--font-heading);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #1ED760;
-    margin-bottom: 12px;
+    margin-bottom: 6px;
 }
 
 .mt-footer-eyebrow-dot {
-    width: 6px;
-    height: 6px;
+    width: 5px;
+    height: 5px;
     border-radius: 999px;
     background: #1ED760;
-    box-shadow: 0 0 10px rgba(30, 215, 96, 0.6);
+    box-shadow: 0 0 8px rgba(30, 215, 96, 0.55);
 }
 
 .mt-footer-cta-title {
     font-family: var(--font-heading);
-    font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+    font-size: clamp(1.2rem, 2.1vw, 1.5rem);
     font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -0.03em;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     color: #FFFFFF;
     margin: 0;
 }
 
 .mt-footer-cta-sub {
-    margin: 10px 0 0;
-    font-size: 0.92rem;
-    line-height: 1.55;
+    margin: 5px 0 0;
+    font-size: 0.84rem;
+    line-height: 1.45;
     color: #B3B3B3;
 }
 
 .mt-footer-cta-actions {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     flex-shrink: 0;
 }
@@ -1812,12 +1812,12 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    height: 44px;
-    padding: 0 22px;
+    gap: 7px;
+    height: 36px;
+    padding: 0 18px;
     border-radius: 999px;
     font-family: var(--font-body);
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 600;
     text-decoration: none;
     white-space: nowrap;
@@ -1863,36 +1863,36 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 .mt-footer-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.9fr) minmax(0, 1.25fr) minmax(0, 0.95fr);
-    gap: 40px;
-    padding-bottom: 48px;
+    gap: 28px;
+    padding-bottom: 24px;
 }
 
 .mt-footer-brand-desc {
-    margin: 14px 0 0;
-    font-size: 0.88rem;
+    margin: 10px 0 0;
+    font-size: 0.82rem;
     color: #9A9A9A;
     max-width: 34ch;
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 .mt-footer-socials {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 20px;
+    gap: 8px;
+    margin-top: 12px;
     flex-wrap: wrap;
 }
 
 .mt-social-pill {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 14px;
+    gap: 7px;
+    padding: 6px 12px;
     border-radius: 999px;
     border: 1px solid #2A2A2A;
     background: #121212;
     color: #E0E0E0;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     font-weight: 500;
     text-decoration: none;
     transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
@@ -1913,12 +1913,12 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 
 .mt-footer-heading {
     font-family: var(--font-heading);
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 600;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: #6A6A6A;
-    margin: 0 0 16px;
+    margin: 0 0 11px;
 }
 
 .mt-footer-links {
@@ -1927,13 +1927,13 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 7px;
 }
 
 .mt-footer-links-split {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 11px 20px;
+    gap: 7px 16px;
 }
 
 .mt-footer-links a,
@@ -1945,7 +1945,7 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
     border: none;
     padding: 0;
     font-family: var(--font-body);
-    font-size: 0.88rem;
+    font-size: 0.83rem;
     font-weight: 500;
     color: #B3B3B3;
     text-decoration: none;
@@ -1962,15 +1962,15 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 }
 
 .mt-footer-meta-note {
-    margin: 16px 0 0;
-    font-size: 0.78rem;
+    margin: 10px 0 0;
+    font-size: 0.74rem;
     color: #6A6A6A;
-    line-height: 1.5;
+    line-height: 1.45;
 }
 
 /* Signature Oversized Editorial Wordmark */
 .mt-footer-wordmark-wrap {
-    padding: 8px 0 22px;
+    padding: 2px 0 12px;
     border-bottom: 1px solid #1F1F1F;
     overflow: hidden;
     user-select: none;
@@ -1980,10 +1980,10 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 .mt-footer-wordmark {
     display: block;
     font-family: var(--font-heading);
-    font-size: clamp(2.9rem, 11vw, 8.6rem);
+    font-size: clamp(2rem, 6vw, 4.2rem);
     font-weight: 700;
-    line-height: 0.88;
-    letter-spacing: -0.055em;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
     text-transform: uppercase;
     white-space: nowrap;
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.025) 100%);
@@ -1999,13 +1999,13 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 
 /* Minimal Grounding Bottom Bar */
 .mt-footer-bottom {
-    padding-top: 22px;
+    padding-top: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
     flex-wrap: wrap;
-    font-size: 0.8rem;
+    font-size: 0.76rem;
     color: #6A6A6A;
 }
 
@@ -2516,7 +2516,7 @@ body.mt-home .premium-btn {
     }
 
     .mt-footer-wordmark {
-        font-size: clamp(2.4rem, 13.5vw, 4.2rem);
+        font-size: clamp(1.75rem, 9.5vw, 2.8rem);
     }
 
     .mt-footer-bottom {

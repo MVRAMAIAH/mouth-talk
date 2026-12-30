@@ -431,18 +431,8 @@
         actions.append(fullDisc, movieLink, closeBtn);
         head.append(info, actions);
 
-        // Single deduplicated review list with sort switcher (zero duplicate copies side-by-side)
+        // Single deduplicated review list with sort switcher (Most Liked & Most Replied)
         const sorters = {
-            topRated: {
-                label: 'Top Rated',
-                dotClass: 'mt-rm-col-dot gold',
-                desc: 'Sorted by highest star rating, then likes.',
-                fn: (a, b) =>
-                    (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
-                    (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
-                    (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
-                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
-            },
             mostLiked: {
                 label: 'Most Liked',
                 dotClass: 'mt-rm-col-dot',
@@ -465,7 +455,7 @@
             },
         };
 
-        let sortMode = 'topRated';
+        let sortMode = 'mostLiked';
 
         const toolbar = document.createElement('div');
         toolbar.className = 'mt-rm-detail-toolbar';
