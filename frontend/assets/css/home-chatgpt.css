@@ -633,9 +633,15 @@ body.mt-chatgpt .gpt-section-alt {
 }
 
 body.mt-chatgpt .gpt-footer {
-    background: #000000;
-    border-top: 1px solid #282828;
-    padding: 44px 0 30px;
+    background:
+        radial-gradient(65% 220px at 50% 0%, rgba(30, 215, 96, 0.06), transparent 72%),
+        #000000;
+    border-top: 1px solid #262626;
+    padding: 60px 0 28px;
+}
+
+body.mt-chatgpt .mt-footer-wordmark {
+    font-size: clamp(2.6rem, 8.8vw, 7.6rem);
 }
 
 /* ─── RAY Split-Screen Chat Mode (Movie Grid Moves Left, Big Chat Opens Right) ─── */

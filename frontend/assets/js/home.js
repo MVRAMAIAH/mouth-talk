@@ -1330,6 +1330,15 @@
                 closeAllPopovers();
             }
         });
+
+        document.querySelectorAll('[data-mt-back-top]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: prefersReducedMotion ? 'auto' : 'smooth',
+                });
+            });
+        });
     }
 
     // ─── Replace Emoji on AI Chat Toggle with Lucide Icon ─────────────────
