@@ -22,6 +22,9 @@
         user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
         login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line>',
         logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line>',
+        sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"></path>',
+        close: '<path d="M18 6 6 18"></path><path d="m6 6 12 12"></path>',
+        arrowUp: '<path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path>',
     };
 
     const CATEGORY_LABELS = {
@@ -171,7 +174,21 @@
         const searchLbl = document.createElement('span');
         searchLbl.textContent = 'Search films & members...';
         searchBtn.appendChild(searchLbl);
-        actions.appendChild(searchBtn);
+
+        // Ask RAY Button (opens ChatGPT-style split-screen right panel on all subpages)
+        const askRayBtn = document.createElement('button');
+        askRayBtn.type = 'button';
+        askRayBtn.className = 'mt-sb-ray-btn';
+        askRayBtn.id = 'mtSbAskRayBtn';
+        askRayBtn.title = 'Ask RAY — AI Film Guide';
+        askRayBtn.setAttribute('aria-expanded', 'false');
+        askRayBtn.setAttribute('aria-controls', 'mtSbRayPanel');
+        askRayBtn.append(icon('sparkles', 'mt-sb-sm-svg'));
+        const rayLbl = document.createElement('span');
+        rayLbl.textContent = 'Ask RAY';
+        askRayBtn.appendChild(rayLbl);
+
+        actions.append(searchBtn, askRayBtn);
 
         // Scrollable Nav Area
         const scroll = document.createElement('div');
@@ -350,6 +367,246 @@
         notifPop.append(nHead, nBody);
 
         document.body.prepend(backdrop, mobileBar, aside, searchPop, notifPop);
+
+        // ─── Ask RAY Split-Screen Chat Panel (mirrors homepage RAY experience) ───
+        const rayPanel = document.createElement('aside');
+        rayPanel.className = 'mt-sb-ray-panel';
+        rayPanel.id = 'mtSbRayPanel';
+        rayPanel.setAttribute('aria-label', 'RAY AI Film Guide');
+        rayPanel.setAttribute('aria-hidden', 'true');
+
+        const rayHead = document.createElement('div');
+        rayHead.className = 'mt-sb-ray-header';
+
+        const rayTitleGrp = document.createElement('div');
+        rayTitleGrp.className = 'mt-sb-ray-title-group';
+        const rayDot = document.createElement('span');
+        rayDot.className = 'mt-sb-ray-dot';
+        rayDot.setAttribute('aria-hidden', 'true');
+        const rayTitle = document.createElement('span');
+        rayTitle.className = 'mt-sb-ray-title';
+        rayTitle.textContent = 'RAY';
+        const rayBadge = document.createElement('span');
+        rayBadge.className = 'mt-sb-ray-badge';
+        rayBadge.textContent = 'AI Film Guide';
+        rayTitleGrp.append(rayDot, rayTitle, rayBadge);
+
+        const rayHeadActions = document.createElement('div');
+        rayHeadActions.className = 'mt-sb-ray-header-actions';
+        const rayNewBtn = document.createElement('button');
+        rayNewBtn.type = 'button';
+        rayNewBtn.className = 'mt-sb-ray-text-btn';
+        rayNewBtn.textContent = 'New chat';
+        const rayCloseBtn = document.createElement('button');
+        rayCloseBtn.type = 'button';
+        rayCloseBtn.className = 'mt-sb-ray-icon-btn';
+        rayCloseBtn.setAttribute('aria-label', 'Close RAY and restore page');
+        rayCloseBtn.title = 'Close (Esc)';
+        rayCloseBtn.appendChild(icon('close', 'mt-sb-sm-svg'));
+        rayHeadActions.append(rayNewBtn, rayCloseBtn);
+        rayHead.append(rayTitleGrp, rayHeadActions);
+
+        const rayMessages = document.createElement('div');
+        rayMessages.className = 'mt-sb-ray-messages';
+        rayMessages.setAttribute('role', 'log');
+        rayMessages.setAttribute('aria-live', 'polite');
+
+        const rayForm = document.createElement('form');
+        rayForm.className = 'mt-sb-ray-composer-wrap';
+        rayForm.setAttribute('autocomplete', 'off');
+        const rayComposer = document.createElement('div');
+        rayComposer.className = 'mt-sb-ray-composer';
+        const rayInput = document.createElement('textarea');
+        rayInput.className = 'mt-sb-ray-input';
+        rayInput.rows = 1;
+        rayInput.placeholder = 'Message RAY...';
+        rayInput.setAttribute('aria-label', 'Message RAY');
+        const raySendBtn = document.createElement('button');
+        raySendBtn.type = 'submit';
+        raySendBtn.className = 'mt-sb-ray-send-btn';
+        raySendBtn.setAttribute('aria-label', 'Send message to RAY');
+        raySendBtn.appendChild(icon('arrowUp', 'mt-sb-sm-svg'));
+        rayComposer.append(rayInput, raySendBtn);
+        const rayHint = document.createElement('div');
+        rayHint.className = 'mt-sb-ray-hint';
+        rayHint.textContent = 'Press Enter to send · Shift+Enter for newline · Esc to close';
+        rayForm.append(rayComposer, rayHint);
+
+        rayPanel.append(rayHead, rayMessages, rayForm);
+        document.body.appendChild(rayPanel);
+
+        let rayHistory = [];
+        let raySending = false;
+
+        const rayAutoResize = () => {
+            rayInput.style.height = 'auto';
+            rayInput.style.height = `${Math.min(rayInput.scrollHeight, 180)}px`;
+        };
+
+        const renderRayWelcome = () => {
+            rayMessages.replaceChildren();
+            const welcome = document.createElement('div');
+            welcome.className = 'mt-sb-ray-welcome';
+
+            const mark = document.createElement('div');
+            mark.className = 'mt-sb-ray-welcome-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = 'R';
+
+            const h = document.createElement('h2');
+            h.className = 'mt-sb-ray-welcome-title';
+            h.textContent = "Hey, I'm RAY.";
+
+            const sub = document.createElement('p');
+            sub.className = 'mt-sb-ray-welcome-sub';
+            sub.textContent = 'Ask for movie recommendations, hidden gems, genres, or what to watch tonight.';
+
+            const starters = document.createElement('div');
+            starters.className = 'mt-sb-ray-starter-list';
+            const prompts = [
+                { label: 'Best suspense thrillers', text: 'Recommend the best suspense thrillers to watch tonight' },
+                { label: 'Top Telugu picks', text: 'Suggest top-rated Telugu movies worth watching' },
+                { label: 'Feel-good movie night', text: 'I want a feel-good movie to watch with friends tonight' },
+            ];
+            for (const p of prompts) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'mt-sb-ray-starter';
+                b.textContent = p.label;
+                b.addEventListener('click', () => sendRayMessage(p.text));
+                starters.appendChild(b);
+            }
+
+            welcome.append(mark, h, sub, starters);
+            rayMessages.appendChild(welcome);
+        };
+
+        const appendRayMsg = (role, text) => {
+            rayMessages.querySelector('.mt-sb-ray-welcome')?.remove();
+            const row = document.createElement('div');
+            row.className = `mt-sb-ray-msg ${role}`;
+            if (role === 'assistant') {
+                const av = document.createElement('div');
+                av.className = 'mt-sb-ray-msg-av';
+                av.setAttribute('aria-hidden', 'true');
+                av.textContent = 'R';
+                row.appendChild(av);
+            }
+            const bubble = document.createElement('div');
+            bubble.className = 'mt-sb-ray-msg-bubble';
+            bubble.textContent = text;
+            row.appendChild(bubble);
+            rayMessages.appendChild(row);
+            rayMessages.scrollTop = rayMessages.scrollHeight;
+            return row;
+        };
+
+        const showRayTyping = () => {
+            rayMessages.querySelector('.mt-sb-ray-welcome')?.remove();
+            const row = document.createElement('div');
+            row.className = 'mt-sb-ray-msg assistant';
+            const av = document.createElement('div');
+            av.className = 'mt-sb-ray-msg-av';
+            av.setAttribute('aria-hidden', 'true');
+            av.textContent = 'R';
+            const dots = document.createElement('div');
+            dots.className = 'mt-sb-ray-typing';
+            dots.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
+            row.append(av, dots);
+            rayMessages.appendChild(row);
+            rayMessages.scrollTop = rayMessages.scrollHeight;
+            return row;
+        };
+
+        const openRay = () => {
+            closePops();
+            closeMobile();
+            if (document.body.classList.contains('mt-sb-ray-open')) {
+                rayInput.focus();
+                return;
+            }
+            document.body.classList.add('mt-sb-ray-open');
+            askRayBtn.setAttribute('aria-expanded', 'true');
+            rayPanel.setAttribute('aria-hidden', 'false');
+            setTimeout(() => rayInput.focus(), 180);
+        };
+
+        const closeRay = () => {
+            if (!document.body.classList.contains('mt-sb-ray-open')) return;
+            document.body.classList.remove('mt-sb-ray-open');
+            askRayBtn.setAttribute('aria-expanded', 'false');
+            rayPanel.setAttribute('aria-hidden', 'true');
+            askRayBtn.focus();
+        };
+
+        const resetRayChat = () => {
+            rayHistory = [];
+            renderRayWelcome();
+            rayInput.value = '';
+            rayAutoResize();
+            rayInput.focus();
+        };
+
+        const sendRayMessage = async (rawText) => {
+            if (raySending) return;
+            const text = String(rawText || '').trim();
+            if (!text) return;
+
+            openRay();
+            rayHistory.push({ role: 'user', content: text });
+            appendRayMsg('user', text);
+            rayInput.value = '';
+            rayAutoResize();
+
+            const typingEl = showRayTyping();
+            raySending = true;
+            raySendBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ messages: rayHistory }),
+                });
+                const data = await res.json();
+                typingEl.remove();
+
+                if (!res.ok || data.error) {
+                    appendRayMsg('error', data.error || 'Something went wrong. Please try again.');
+                } else {
+                    rayHistory.push({ role: 'assistant', content: data.reply });
+                    appendRayMsg('assistant', data.reply);
+                }
+            } catch {
+                typingEl.remove();
+                appendRayMsg('error', 'Network error. Please check your connection and try again.');
+            } finally {
+                raySending = false;
+                raySendBtn.disabled = false;
+                rayInput.focus();
+            }
+        };
+
+        renderRayWelcome();
+        askRayBtn.addEventListener('click', openRay);
+        rayCloseBtn.addEventListener('click', closeRay);
+        rayNewBtn.addEventListener('click', resetRayChat);
+        rayInput.addEventListener('input', rayAutoResize);
+        rayInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendRayMessage(rayInput.value);
+            }
+        });
+        rayForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendRayMessage(rayInput.value);
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('mt-sb-ray-open')) {
+                closeRay();
+            }
+        });
 
         // Toggle Helpers
         const closeMobile = () => {
