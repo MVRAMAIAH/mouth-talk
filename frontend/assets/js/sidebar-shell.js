@@ -367,8 +367,8 @@
         const isMobileQuery = window.matchMedia('(max-width: 960px)');
         const isMobileNow = () => isMobileQuery.matches;
         const MIN_W = 160;
-        const MAX_W = 380;
-        const DEFAULT_W = 210;
+        const MAX_W = 270;
+        const DEFAULT_W = 270;
 
         const clearWidth = () => {
             document.body.style.removeProperty('--mt-sb-width');

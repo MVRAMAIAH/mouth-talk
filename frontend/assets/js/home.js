@@ -1435,8 +1435,8 @@
         const isMobileQuery = window.matchMedia('(max-width: 960px)');
         const isMobile = () => isMobileQuery.matches;
         const MIN_WIDTH = 160;
-        const MAX_WIDTH = 380;
-        const DEFAULT_WIDTH = 210;
+        const MAX_WIDTH = 270;
+        const DEFAULT_WIDTH = 270;
 
         function clearInlineWidth() {
             document.documentElement.style.removeProperty('--sidebar-width');

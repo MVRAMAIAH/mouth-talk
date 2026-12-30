@@ -6,7 +6,7 @@
 
 body.mt-chatgpt {
     --sidebar-bg: #000000;
-    --sidebar-width: 210px;
+    --sidebar-width: 270px;
     --ray-width: clamp(400px, 44vw, 600px);
 
     background-color: #121212;
@@ -1069,7 +1069,7 @@ body.mt-chatgpt.ray-open .ray-panel {
     }
 
     body.mt-chatgpt.sidebar-mini {
-        --sidebar-width: 210px;
+        --sidebar-width: 270px;
     }
 
     body.mt-chatgpt.ray-open .gpt-main {
@@ -1439,7 +1439,7 @@ body.mt-chatgpt.sidebar-mini .gpt-sidebar-scroll {
 /* Guarantee full readable 260px drawer on mobile even if desktop was minimized */
 @media (max-width: 960px) {
     body.mt-chatgpt.sidebar-mini {
-        --sidebar-width: 210px !important;
+        --sidebar-width: 270px !important;
     }
 
     body.mt-chatgpt.sidebar-mini .gpt-sidebar-top {
