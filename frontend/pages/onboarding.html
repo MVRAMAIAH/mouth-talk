@@ -39,7 +39,7 @@
         <div class="step active" id="step-1">
             <div class="step-label">Let's get to know you</div>
             <h2>What should we <span>call you</span>?</h2>
-            <input type="text" class="onboard-input" id="input-name" placeholder="Full Name (Min 6 chars)"
+            <input type="text" class="onboard-input" id="input-name" placeholder="Full Name"
                 autocomplete="off">
             <br>
             <button class="btn-next" onclick="nextStep(1)">NEXT →</button>
@@ -49,7 +49,7 @@
         <div class="step" id="step-2">
             <div class="step-label">Language</div>
             <h2>What is your <span>mother tongue</span>?</h2>
-            <input type="text" class="onboard-input" id="input-tongue" placeholder="e.g. Telugu, Hindi (Min 6 chars)"
+            <input type="text" class="onboard-input" id="input-tongue" placeholder="e.g. Telugu, Hindi"
                 autocomplete="off">
             <br>
             <button class="btn-next" onclick="nextStep(2)">NEXT →</button>
@@ -59,7 +59,7 @@
         <div class="step" id="step-3">
             <div class="step-label">Favourites</div>
             <h2>Who is your favourite <span>actor</span>?</h2>
-            <input type="text" class="onboard-input" id="input-actor" placeholder="e.g. Shah Rukh Khan (Min 6 chars)"
+            <input type="text" class="onboard-input" id="input-actor" placeholder="e.g. Shah Rukh Khan"
                 autocomplete="off">
             <br>
             <button class="btn-next" onclick="nextStep(3)">NEXT →</button>
@@ -70,7 +70,7 @@
             <div class="step-label">Favourites</div>
             <h2>Who is your favourite <span>actress</span>?</h2>
             <input type="text" class="onboard-input" id="input-actress"
-                placeholder="e.g. Deepika Padukone (Min 6 chars)" autocomplete="off">
+                placeholder="e.g. Deepika Padukone" autocomplete="off">
             <br>
             <button class="btn-next" onclick="nextStep(4)">NEXT →</button>
         </div>
@@ -79,7 +79,7 @@
         <div class="step" id="step-5">
             <div class="step-label">Favourites</div>
             <h2>Who is your favourite <span>director</span>?</h2>
-            <input type="text" class="onboard-input" id="input-director" placeholder="e.g. S.S. Rajamouli (Min 6 chars)"
+            <input type="text" class="onboard-input" id="input-director" placeholder="e.g. S.S. Rajamouli"
                 autocomplete="off">
             <br>
             <button class="btn-next" onclick="nextStep(5)">NEXT →</button>
@@ -89,7 +89,7 @@
         <div class="step" id="step-6">
             <div class="step-label">Favourites</div>
             <h2>Who is your favourite <span>music composer</span>?</h2>
-            <input type="text" class="onboard-input" id="input-composer" placeholder="e.g. A.R. Rahman (Min 6 chars)"
+            <input type="text" class="onboard-input" id="input-composer" placeholder="e.g. A.R. Rahman"
                 autocomplete="off">
             <br>
             <button class="btn-next" onclick="nextStep(6)">NEXT →</button>
@@ -381,7 +381,7 @@
             if (inputMap[fromStep]) {
                 const el = document.getElementById(inputMap[fromStep]);
                 const val = el.value.trim();
-                if (val.length < 6) {
+                if (val.length < 1) {
                     el.classList.add('shake');
                     el.style.borderColor = '#ff4444';
                     setTimeout(() => {
@@ -589,7 +589,8 @@
         setTimeout(() => document.getElementById('input-name').focus(), 300);
     </script>
 
-<script src="../assets/js/responsive.js"></script>`n</body>
+<script src="../assets/js/responsive.js"></script>
+</body>
 
 </html>
 
