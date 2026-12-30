@@ -1,4 +1,4 @@
-﻿/* ═══════════════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════
    MouthTalk — About Page Editorial Styles (Companion to home.css)
    Scoped to body.mt-about. Uses exact official palette tokens from home.css.
    ═══════════════════════════════════════════════════════════════════════════ */
@@ -242,6 +242,18 @@ body.mt-home .mt-founder-social:hover,
     flex-shrink: 0;
 }
 
+.mt-member-role-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 3px;
+}
+
+.mt-member-role-row .mt-member-role {
+    margin-bottom: 0;
+}
+
 .mt-member-role {
     font-size: 0.7rem;
     font-weight: 600;
@@ -249,6 +261,31 @@ body.mt-home .mt-founder-social:hover,
     text-transform: uppercase;
     color: var(--accent);
     margin-bottom: 3px;
+}
+
+.mt-member-tag {
+    display: inline-flex;
+    align-items: center;
+    height: 19px;
+    padding: 0 8px;
+    border-radius: 999px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.mt-member-tag.ceo {
+    background: #1ED760;
+    color: #000000;
+}
+
+.mt-member-tag.pioneer {
+    background: #282828;
+    border: 1px solid rgba(30, 215, 96, 0.5);
+    color: #FFFFFF;
 }
 
 .mt-member-name {
