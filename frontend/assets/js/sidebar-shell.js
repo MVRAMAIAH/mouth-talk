@@ -22,7 +22,6 @@
         user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
         login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line>',
         logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line>',
-        chevron: '<path d="m9 18 6-6-6-6"></path>',
     };
 
     const CATEGORY_LABELS = {
@@ -148,7 +147,6 @@
         collapseBtn.type = 'button';
         collapseBtn.className = 'mt-sb-icon-btn';
         collapseBtn.setAttribute('aria-label', 'Minimize or expand sidebar');
-        collapseBtn.setAttribute('data-tooltip', 'Toggle sidebar');
         collapseBtn.title = 'Toggle sidebar';
         collapseBtn.appendChild(icon('sidebar'));
         top.append(brand, collapseBtn);
@@ -169,16 +167,10 @@
         searchBtn.className = 'mt-sb-search-btn';
         searchBtn.setAttribute('aria-expanded', 'false');
         searchBtn.setAttribute('aria-label', 'Search films and members');
-        searchBtn.setAttribute('data-tooltip', 'Search (Ctrl+K)');
         searchBtn.append(icon('search', 'mt-sb-sm-svg'));
         const searchLbl = document.createElement('span');
-        searchLbl.className = 'mt-sb-search-lbl';
-        searchLbl.textContent = 'Search...';
-        const kbd = document.createElement('kbd');
-        kbd.className = 'mt-sb-kbd';
-        kbd.setAttribute('aria-hidden', 'true');
-        kbd.textContent = 'Ctrl K';
-        searchBtn.append(searchLbl, kbd);
+        searchLbl.textContent = 'Search films & members...';
+        searchBtn.appendChild(searchLbl);
         actions.appendChild(searchBtn);
 
         // Scrollable Nav Area
@@ -199,7 +191,6 @@
             const a = document.createElement('a');
             a.href = it.href;
             a.className = `mt-sb-item${it.active ? ' active' : ''}`;
-            a.setAttribute('data-tooltip', it.label);
             a.title = it.label;
             if (it.active) a.setAttribute('aria-current', 'page');
             a.append(icon(it.icon, 'mt-sb-sm-svg'));
@@ -245,7 +236,6 @@
         notifBtn.type = 'button';
         notifBtn.className = 'mt-sb-item';
         notifBtn.title = 'Notifications';
-        notifBtn.setAttribute('data-tooltip', 'Notifications');
         notifBtn.setAttribute('aria-expanded', 'false');
         notifBtn.append(icon('bell', 'mt-sb-sm-svg'));
         const notifLbl = document.createElement('span');
@@ -271,7 +261,6 @@
         loginBtn.href = 'login.html';
         loginBtn.className = 'mt-sb-login-btn';
         loginBtn.title = 'Login';
-        loginBtn.setAttribute('data-tooltip', 'Login');
         const loginIcon = icon('login', 'mt-sb-sm-svg mt-sb-login-icon');
         const loginLbl = document.createElement('span');
         loginLbl.className = 'mt-sb-login-label';
@@ -284,16 +273,9 @@
         profId.href = 'profile.html';
         profId.className = 'mt-sb-profile-identity';
         profId.title = 'Open Profile';
-        profId.setAttribute('data-tooltip', 'Profile');
-        const profAvWrap = document.createElement('span');
-        profAvWrap.className = 'mt-sb-avatar-wrap';
         const profAv = document.createElement('span');
         profAv.className = 'mt-sb-avatar';
         profAv.textContent = 'M';
-        const onlineDot = document.createElement('span');
-        onlineDot.className = 'mt-sb-online-dot';
-        onlineDot.setAttribute('aria-hidden', 'true');
-        profAvWrap.append(profAv, onlineDot);
         const profMeta = document.createElement('span');
         profMeta.className = 'mt-sb-profile-meta';
         const profName = document.createElement('span');
@@ -303,7 +285,7 @@
         profSub.className = 'mt-sb-profile-sub';
         profSub.textContent = 'Account';
         profMeta.append(profName, profSub);
-        profId.append(profAvWrap, profMeta, icon('chevron', 'mt-sb-sm-svg mt-sb-chevron'));
+        profId.append(profAv, profMeta);
 
         const profLinks = document.createElement('div');
         profLinks.className = 'mt-sb-profile-links';
@@ -312,7 +294,6 @@
         logoutBtn.type = 'button';
         logoutBtn.className = 'mt-sb-item danger';
         logoutBtn.title = 'Sign Out';
-        logoutBtn.setAttribute('data-tooltip', 'Sign Out');
         logoutBtn.style.height = '34px';
         logoutBtn.append(icon('logout', 'mt-sb-sm-svg'));
         const loLbl = document.createElement('span');
@@ -384,13 +365,13 @@
 
         // Width Persistence & Minimized Icon-Rail Mode
         const MIN_W = 160;
-        const MAX_W = 360;
-        const DEFAULT_W = 232;
+        const MAX_W = 380;
+        const DEFAULT_W = 260;
 
         const applyWidth = (px) => {
             const clamped = Math.max(MIN_W, Math.min(MAX_W, Math.round(px)));
             document.body.style.setProperty('--mt-sb-width', `${clamped}px`);
-            try { localStorage.setItem('mt_sidebar_width_v2', String(clamped)); } catch { /* ignore */ }
+            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
         };
 
         const setMini = (on) => {
@@ -400,7 +381,7 @@
             if (on) {
                 document.body.style.setProperty('--mt-sb-width', '72px');
             } else {
-                const sw = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
+                const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
                 applyWidth(Number.isFinite(sw) ? sw : DEFAULT_W);
             }
         };
@@ -410,7 +391,7 @@
                 if (localStorage.getItem('mt_sidebar_mini') === '1') {
                     setMini(true);
                 } else {
-                    const sw = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
+                    const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
                     if (Number.isFinite(sw) && sw >= MIN_W && sw <= MAX_W) applyWidth(sw);
                 }
             } catch { /* ignore */ }
@@ -467,45 +448,7 @@
         aside.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (isMobile()) closeMobile(); }));
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') { closeMobile(); closePops(); }
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                if (isMobile() && !document.body.classList.contains('mt-sb-mobile-open')) {
-                    document.body.classList.add('mt-sb-mobile-open');
-                    backdrop.classList.add('open');
-                }
-                if (!searchPop.classList.contains('open')) {
-                    searchBtn.click();
-                } else {
-                    sInput.focus();
-                }
-            }
         });
-
-        // Pixel-centered floating tooltip in 72px minimized rail (no double native tooltip)
-        const tip = document.createElement('div');
-        tip.className = 'mt-floating-tooltip';
-        tip.setAttribute('role', 'tooltip');
-        document.body.appendChild(tip);
-
-        aside.querySelectorAll('[data-tooltip]').forEach((el) => {
-            if (el.hasAttribute('title')) el.removeAttribute('title');
-            const showTip = () => {
-                if (!document.body.classList.contains('mt-sb-mini') || isMobile()) return;
-                const label = el.getAttribute('data-tooltip');
-                if (!label) return;
-                const rect = el.getBoundingClientRect();
-                tip.textContent = label;
-                tip.style.top = `${rect.top + rect.height / 2}px`;
-                tip.classList.add('visible');
-            };
-            const hideTip = () => tip.classList.remove('visible');
-            el.addEventListener('pointerenter', showTip);
-            el.addEventListener('pointerleave', hideTip);
-            el.addEventListener('focus', showTip);
-            el.addEventListener('blur', hideTip);
-            el.addEventListener('click', hideTip);
-        });
-        scroll.addEventListener('scroll', () => tip.classList.remove('visible'), { passive: true });
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.mt-sb-popover') && !e.target.closest('.mt-sb-search-btn') && !e.target.closest('.mt-sb-item')) {
                 closePops();

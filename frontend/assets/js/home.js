@@ -1419,14 +1419,14 @@
 
         const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
         const MIN_WIDTH = 160;
-        const MAX_WIDTH = 360;
-        const DEFAULT_WIDTH = 232;
+        const MAX_WIDTH = 380;
+        const DEFAULT_WIDTH = 260;
 
         function applyDesktopWidth(px) {
             const clamped = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.round(px)));
             document.documentElement.style.setProperty('--sidebar-width', `${clamped}px`);
             body.style.setProperty('--sidebar-width', `${clamped}px`);
-            try { localStorage.setItem('mt_sidebar_width_v2', String(clamped)); } catch { /* ignore */ }
+            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
         }
 
         function setMiniMode(on) {
@@ -1436,7 +1436,7 @@
             if (on) {
                 body.style.setProperty('--sidebar-width', '72px');
             } else {
-                const savedW = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
+                const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
                 applyDesktopWidth(Number.isFinite(savedW) ? savedW : DEFAULT_WIDTH);
             }
         }
@@ -1447,7 +1447,7 @@
                 if (localStorage.getItem('mt_sidebar_mini') === '1') {
                     setMiniMode(true);
                 } else {
-                    const savedW = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
+                    const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
                     if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
                         applyDesktopWidth(savedW);
                     }
@@ -1536,54 +1536,7 @@
             if (e.key === 'Escape' && body.classList.contains('sidebar-mobile-open')) {
                 closeMobileSidebar();
             }
-            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-                e.preventDefault();
-                if (isMobile() && !body.classList.contains('sidebar-mobile-open')) {
-                    body.classList.add('sidebar-mobile-open');
-                    if (backdrop) backdrop.classList.add('open');
-                }
-                const searchBtn = document.getElementById('searchToggleBtn');
-                const pop = document.getElementById('searchPopover');
-                const input = document.getElementById('homeSearchInput');
-                if (searchBtn && pop && !pop.classList.contains('open')) {
-                    searchBtn.click();
-                } else if (input) {
-                    input.focus();
-                }
-            }
         });
-
-        // Pixel-centered floating tooltip in 72px minimized rail (no double native tooltip)
-        const tip = document.createElement('div');
-        tip.className = 'mt-floating-tooltip';
-        tip.setAttribute('role', 'tooltip');
-        document.body.appendChild(tip);
-
-        const sidebar = document.getElementById('gptSidebar');
-        if (sidebar) {
-            sidebar.querySelectorAll('[data-tooltip]').forEach((el) => {
-                // Remove native title so it never doubles over our custom tooltip
-                if (el.hasAttribute('title')) el.removeAttribute('title');
-
-                const showTip = () => {
-                    if (!body.classList.contains('sidebar-mini') || isMobile()) return;
-                    const label = el.getAttribute('data-tooltip');
-                    if (!label) return;
-                    const rect = el.getBoundingClientRect();
-                    tip.textContent = label;
-                    tip.style.top = `${rect.top + rect.height / 2}px`;
-                    tip.classList.add('visible');
-                };
-                const hideTip = () => tip.classList.remove('visible');
-
-                el.addEventListener('pointerenter', showTip);
-                el.addEventListener('pointerleave', hideTip);
-                el.addEventListener('focus', showTip);
-                el.addEventListener('blur', hideTip);
-                el.addEventListener('click', hideTip);
-            });
-            sidebar.addEventListener('scroll', () => tip.classList.remove('visible'), { passive: true });
-        }
     }
 
     // ─── RAY Split-Screen Chat (Movie Grid Shifts Left, Big Chat Opens Right) ──
