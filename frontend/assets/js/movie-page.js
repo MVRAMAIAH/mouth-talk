@@ -1111,6 +1111,10 @@
                 t.textContent = formatTitle(rm.title);
                 const meta = document.createElement('div');
                 meta.className = 'mt-movie-meta';
+                const mc = document.createElement('span');
+                mc.className = 'mt-movie-cat';
+                mc.textContent = CATEGORY_META[String(rm.category || '').toLowerCase()]?.pill || 'Film';
+                meta.appendChild(mc);
                 const yr = extractReleaseYear(rm);
                 if (yr) {
                     const yEl = document.createElement('span');
