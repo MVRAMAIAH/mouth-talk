@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -361,26 +361,67 @@
             flex-wrap: wrap;
         }
 
-        .mt-rm-split {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 22px;
-        }
-
-        .mt-rm-col-title {
-            font-family: var(--font-heading);
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #FFFFFF;
-            margin: 0 0 12px;
+        .mt-rm-detail-toolbar {
             display: flex;
             align-items: center;
-            gap: 8px;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 16px;
+        }
+
+        .mt-rm-sort-tabs {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px;
+            border-radius: 999px;
+            background: #121212;
+            border: 1px solid #2A2A2A;
+        }
+
+        .mt-rm-sort-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            height: 30px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: none;
+            background: transparent;
+            color: #B3B3B3;
+            font-family: var(--font-body);
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.18s ease, color 0.18s ease;
+        }
+
+        .mt-rm-sort-btn:hover {
+            color: #FFFFFF;
+        }
+
+        .mt-rm-sort-btn.active {
+            background: #282828;
+            color: #FFFFFF;
+        }
+
+        .mt-rm-sort-btn.active .mt-rm-col-dot.gold {
+            background: #E6B85C;
+        }
+
+        .mt-rm-sort-btn.active .mt-rm-col-dot {
+            background: #1ED760;
+        }
+
+        .mt-rm-sort-label {
+            font-size: 0.8rem;
+            color: #8A8A8A;
         }
 
         .mt-rm-col-dot {
-            width: 8px;
-            height: 8px;
+            width: 7px;
+            height: 7px;
             border-radius: 999px;
             background: #1ED760;
         }
@@ -390,9 +431,9 @@
         }
 
         .mt-rm-col-list {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
         }
 
         /* ─── Category & General Review Cards ─── */
@@ -405,27 +446,26 @@
         .mt-rf-reason {
             display: inline-flex;
             align-items: center;
-            height: 22px;
-            padding: 0 9px;
-            border-radius: 999px;
-            font-size: 0.68rem;
-            font-weight: 600;
-            letter-spacing: 0.04em;
-            background: #282828;
-            border: 1px solid #333333;
-            color: #B3B3B3;
+            font-size: 0.76rem;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            color: #9A9A9A;
+            background: transparent;
+            border: none;
+            padding: 0;
+            height: auto;
             white-space: nowrap;
         }
 
         .mt-rf-reason.primary {
-            background: rgba(30, 215, 96, 0.12);
-            border-color: rgba(30, 215, 96, 0.35);
-            color: #1ED760;
+            background: transparent;
+            border: none;
+            color: #9A9A9A;
         }
 
         .mt-rf-reason.category {
-            background: rgba(230, 184, 92, 0.12);
-            border-color: rgba(230, 184, 92, 0.38);
+            background: transparent;
+            border: none;
             color: #E6B85C;
         }
 
@@ -474,7 +514,7 @@
 
         @media (max-width: 860px) {
             .mt-rf-grid,
-            .mt-rm-split {
+            .mt-rm-col-list {
                 grid-template-columns: 1fr;
             }
         }
@@ -531,7 +571,7 @@
 
     <script src="../assets/js/toast.js" defer></script>
     <script src="../assets/js/sidebar-shell.js?v=sb13" defer></script>
-    <script src="../assets/js/reviews-feed.js?v=4" defer></script>
+    <script src="../assets/js/reviews-feed.js?v=5" defer></script>
 </body>
 
 </html>

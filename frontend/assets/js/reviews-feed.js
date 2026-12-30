@@ -431,46 +431,100 @@
         actions.append(fullDisc, movieLink, closeBtn);
         head.append(info, actions);
 
-        // Split: Top Rated Reviews & Most Liked Reviews
-        const split = document.createElement('div');
-        split.className = 'mt-rm-split';
+        // Single deduplicated review list with sort switcher (zero duplicate copies side-by-side)
+        const sorters = {
+            topRated: {
+                label: 'Top Rated',
+                dotClass: 'mt-rm-col-dot gold',
+                desc: 'Sorted by highest star rating, then likes.',
+                fn: (a, b) =>
+                    (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
+                    (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
+                    (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
+                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
+            },
+            mostLiked: {
+                label: 'Most Liked',
+                dotClass: 'mt-rm-col-dot',
+                desc: 'Sorted by most likes, then replies & rating.',
+                fn: (a, b) =>
+                    (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
+                    (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
+                    (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
+                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
+            },
+            mostReplied: {
+                label: 'Most Replied',
+                dotClass: 'mt-rm-col-dot gold',
+                desc: 'Sorted by most replies, then likes & rating.',
+                fn: (a, b) =>
+                    (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
+                    (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
+                    (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
+                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
+            },
+        };
 
-        const topRated = [...bucket.reviews].sort((a, b) =>
-            (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
-            (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
-            new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-        );
+        let sortMode = 'topRated';
 
-        const mostLiked = [...bucket.reviews].sort((a, b) =>
-            (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
-            (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
-            new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
-        );
+        const toolbar = document.createElement('div');
+        toolbar.className = 'mt-rm-detail-toolbar';
 
-        const colA = document.createElement('div');
-        const tA = document.createElement('h3');
-        tA.className = 'mt-rm-col-title';
-        const dA = document.createElement('span');
-        dA.className = 'mt-rm-col-dot gold';
-        tA.append(dA, document.createTextNode('Top Rated Reviews'));
-        const listA = document.createElement('div');
-        listA.className = 'mt-rm-col-list';
-        topRated.forEach((r) => listA.appendChild(buildCompactReviewCard(r, bucket.movie, { showMovieRow: false })));
-        colA.append(tA, listA);
+        const sortTabs = document.createElement('div');
+        sortTabs.className = 'mt-rm-sort-tabs';
+        sortTabs.setAttribute('role', 'tablist');
+        sortTabs.setAttribute('aria-label', 'Sort movie reviews');
 
-        const colB = document.createElement('div');
-        const tB = document.createElement('h3');
-        tB.className = 'mt-rm-col-title';
-        const dB = document.createElement('span');
-        dB.className = 'mt-rm-col-dot';
-        tB.append(dB, document.createTextNode('Most Liked Reviews'));
-        const listB = document.createElement('div');
-        listB.className = 'mt-rm-col-list';
-        mostLiked.forEach((r) => listB.appendChild(buildCompactReviewCard(r, bucket.movie, { showMovieRow: false })));
-        colB.append(tB, listB);
+        const sortNote = document.createElement('span');
+        sortNote.className = 'mt-rm-sort-label';
 
-        split.append(colA, colB);
-        panel.append(head, split);
+        const listEl = document.createElement('div');
+        listEl.className = 'mt-rm-col-list';
+
+        const renderSortedList = () => {
+            const cfg = sorters[sortMode];
+            sortNote.textContent = `${bucket.reviews.length} unique ${bucket.reviews.length === 1 ? 'review' : 'reviews'} · ${cfg.desc}`;
+            sortTabs.querySelectorAll('.mt-rm-sort-btn').forEach((btn) => {
+                const active = btn.dataset.sort === sortMode;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-selected', String(active));
+            });
+
+            const seen = new Set();
+            const unique = bucket.reviews.filter((r, idx) => {
+                const key = r._id || r.id || `${r.uid || r.userName || 'u'}:${r.text || ''}:${idx}`;
+                if (seen.has(key)) return false;
+                seen.add(key);
+                return true;
+            });
+
+            const sorted = unique.sort(cfg.fn);
+            listEl.replaceChildren();
+            sorted.forEach((r) => listEl.appendChild(buildCompactReviewCard(r, bucket.movie, { showMovieRow: false })));
+        };
+
+        Object.entries(sorters).forEach(([key, cfg]) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `mt-rm-sort-btn${key === sortMode ? ' active' : ''}`;
+            btn.dataset.sort = key;
+            btn.setAttribute('role', 'tab');
+            btn.setAttribute('aria-selected', String(key === sortMode));
+            const dot = document.createElement('span');
+            dot.className = cfg.dotClass;
+            btn.append(dot, document.createTextNode(cfg.label));
+            btn.addEventListener('click', () => {
+                if (sortMode === key) return;
+                sortMode = key;
+                renderSortedList();
+            });
+            sortTabs.appendChild(btn);
+        });
+
+        toolbar.append(sortTabs, sortNote);
+        renderSortedList();
+
+        panel.append(head, toolbar, listEl);
         mount.appendChild(panel);
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
