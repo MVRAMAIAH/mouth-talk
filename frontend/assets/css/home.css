@@ -133,12 +133,12 @@ body.mt-home h4 {
     margin: 0;
 }
 
-body.mt-home a {
+:where(body.mt-home a) {
     color: inherit;
     text-decoration: none;
 }
 
-body.mt-home a:hover {
+:where(body.mt-home a:hover) {
     color: var(--accent);
 }
 
@@ -869,6 +869,7 @@ body.mt-home :focus-visible {
     transform: translateY(0);
 }
 
+body.mt-home .mt-btn-primary,
 .mt-btn-primary {
     background: var(--cta);
     border-color: var(--cta-border);
@@ -876,6 +877,7 @@ body.mt-home :focus-visible {
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
 }
 
+body.mt-home .mt-btn-primary:hover,
 .mt-btn-primary:hover {
     background: var(--cta-hover);
     border-color: #1DB954;
@@ -883,12 +885,14 @@ body.mt-home :focus-visible {
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
 }
 
+body.mt-home .mt-btn-secondary,
 .mt-btn-secondary {
     background: var(--surface);
     color: var(--text);
     border-color: var(--border);
 }
 
+body.mt-home .mt-btn-secondary:hover,
 .mt-btn-secondary:hover {
     background: var(--surface-elevated);
     border-color: var(--accent-border);
@@ -1829,12 +1833,14 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
     transition: transform 0.2s ease;
 }
 
+body.mt-home .mt-footer-pill-primary,
 .mt-footer-pill-primary {
     background: #1ED760;
     color: #000000;
     border: 1px solid #1ED760;
 }
 
+body.mt-home .mt-footer-pill-primary:hover,
 .mt-footer-pill-primary:hover {
     background: #1DB954;
     border-color: #1DB954;
@@ -1846,12 +1852,14 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
     transform: translateX(3px);
 }
 
+body.mt-home .mt-footer-pill-secondary,
 .mt-footer-pill-secondary {
     background: transparent;
     color: #FFFFFF;
     border: 1px solid #333333;
 }
 
+body.mt-home .mt-footer-pill-secondary:hover,
 .mt-footer-pill-secondary:hover {
     background: #1F1F1F;
     border-color: #555555;
@@ -2229,6 +2237,7 @@ body.mt-home .ai-chat-send {
 
 body.mt-home .ai-chat-send:hover {
     background: var(--accent-bright);
+    color: #000000;
 }
 
 body.mt-home .modal-content {
@@ -2258,6 +2267,12 @@ body.mt-home .premium-btn {
     color: #000000;
     border: 1px solid var(--cta-border);
     box-shadow: none;
+}
+
+body.mt-home .premium-btn:hover {
+    background: var(--cta-hover);
+    border-color: var(--cta-hover);
+    color: #000000;
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════

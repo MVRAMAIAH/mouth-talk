@@ -480,6 +480,7 @@ body.mt-has-sidebar.theater-mode .mt-sb-mobile-bar {
 
 .mt-sb-login-btn:hover {
     background: #1DB954 !important;
+    color: #000000 !important;
 }
 
 .mt-sb-profile-card {
@@ -777,7 +778,7 @@ body.mt-has-sidebar.mt-sb-collapsed .mt-sb-mobile-bar {
     height: 54px;
     align-items: center;
     justify-content: center;
-    color: #6A6A6A;
+    color: #9A9A9A;
 }
 
 .mt-review-poster-thumb {

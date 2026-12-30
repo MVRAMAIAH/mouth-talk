@@ -2,9 +2,8 @@
    MouthTalk — Reviews Page Algorithm & Controller (v3)
    1. Ranks movies strictly by MOST REVIEWS (reviewCount DESC, avgRating & likes tiebreak).
       Every movie card displays its poster, review count pill, and average rating pill.
-   2. Clicking any movie card opens an inline panel showing that film's:
+   2. Clicking any movie card opens an inline panel showing only that film's:
       - Most Liked Reviews (likes DESC, replies DESC, rating DESC)
-      - Most Replied Reviews (replies DESC, likes DESC, rating DESC)
    3. Also recommends reviews from movies in the user's category
       (user.motherTongue cinema industry, user.badge tribe, favourite actors/directors,
       and categories of films he has previously reviewed), with small movie poster icons.
@@ -431,89 +430,41 @@
         actions.append(fullDisc, movieLink, closeBtn);
         head.append(info, actions);
 
-        // Single deduplicated review list with sort switcher (Most Liked & Most Replied)
-        const sorters = {
-            mostLiked: {
-                label: 'Most Liked',
-                dotClass: 'mt-rm-col-dot',
-                desc: 'Sorted by most likes, then replies & rating.',
-                fn: (a, b) =>
-                    (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
-                    (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
-                    (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
-                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
-            },
-            mostReplied: {
-                label: 'Most Replied',
-                dotClass: 'mt-rm-col-dot gold',
-                desc: 'Sorted by most replies, then likes & rating.',
-                fn: (a, b) =>
-                    (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
-                    (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
-                    (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
-                    new Date(b.createdAt || 0) - new Date(a.createdAt || 0),
-            },
-        };
-
-        let sortMode = 'mostLiked';
-
+        // Single deduplicated list showing ONLY Most Liked reviews (no sort toggle buttons)
         const toolbar = document.createElement('div');
         toolbar.className = 'mt-rm-detail-toolbar';
 
-        const sortTabs = document.createElement('div');
-        sortTabs.className = 'mt-rm-sort-tabs';
-        sortTabs.setAttribute('role', 'tablist');
-        sortTabs.setAttribute('aria-label', 'Sort movie reviews');
+        const heading = document.createElement('h3');
+        heading.className = 'mt-rm-detail-heading';
+        const dot = document.createElement('span');
+        dot.className = 'mt-rm-col-dot';
+        heading.append(dot, document.createTextNode('Most Liked Reviews'));
 
-        const sortNote = document.createElement('span');
-        sortNote.className = 'mt-rm-sort-label';
+        const countNote = document.createElement('span');
+        countNote.className = 'mt-rm-sort-label';
 
         const listEl = document.createElement('div');
         listEl.className = 'mt-rm-col-list';
 
-        const renderSortedList = () => {
-            const cfg = sorters[sortMode];
-            sortNote.textContent = `${bucket.reviews.length} unique ${bucket.reviews.length === 1 ? 'review' : 'reviews'} · ${cfg.desc}`;
-            sortTabs.querySelectorAll('.mt-rm-sort-btn').forEach((btn) => {
-                const active = btn.dataset.sort === sortMode;
-                btn.classList.toggle('active', active);
-                btn.setAttribute('aria-selected', String(active));
-            });
-
-            const seen = new Set();
-            const unique = bucket.reviews.filter((r, idx) => {
-                const key = r._id || r.id || `${r.uid || r.userName || 'u'}:${r.text || ''}:${idx}`;
-                if (seen.has(key)) return false;
-                seen.add(key);
-                return true;
-            });
-
-            const sorted = unique.sort(cfg.fn);
-            listEl.replaceChildren();
-            sorted.forEach((r) => listEl.appendChild(buildCompactReviewCard(r, bucket.movie, { showMovieRow: false })));
-        };
-
-        Object.entries(sorters).forEach(([key, cfg]) => {
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.className = `mt-rm-sort-btn${key === sortMode ? ' active' : ''}`;
-            btn.dataset.sort = key;
-            btn.setAttribute('role', 'tab');
-            btn.setAttribute('aria-selected', String(key === sortMode));
-            const dot = document.createElement('span');
-            dot.className = cfg.dotClass;
-            btn.append(dot, document.createTextNode(cfg.label));
-            btn.addEventListener('click', () => {
-                if (sortMode === key) return;
-                sortMode = key;
-                renderSortedList();
-            });
-            sortTabs.appendChild(btn);
+        const seen = new Set();
+        const unique = bucket.reviews.filter((r, idx) => {
+            const key = r._id || r.id || `${r.uid || r.userName || 'u'}:${r.text || ''}:${idx}`;
+            if (seen.has(key)) return false;
+            seen.add(key);
+            return true;
         });
 
-        toolbar.append(sortTabs, sortNote);
-        renderSortedList();
+        const mostLiked = unique.sort((a, b) =>
+            (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
+            (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0) ||
+            (Number(b.rating) || 0) - (Number(a.rating) || 0) ||
+            new Date(b.createdAt || 0) - new Date(a.createdAt || 0)
+        );
 
+        countNote.textContent = `${mostLiked.length} ${mostLiked.length === 1 ? 'review' : 'reviews'} · ranked by likes`;
+        mostLiked.forEach((r) => listEl.appendChild(buildCompactReviewCard(r, bucket.movie, { showMovieRow: false })));
+
+        toolbar.append(heading, countNote);
         panel.append(head, toolbar, listEl);
         mount.appendChild(panel);
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -571,7 +522,7 @@
 
             kicker.textContent = isLoggedIn ? 'Most Reviewed & Your Category' : 'Most Reviewed Movies';
             title.textContent = 'Reviews';
-            desc.textContent = 'Movies ranked by review count with average rating. Click any movie card to view its Most Liked and Most Replied reviews.';
+            desc.textContent = 'Movies ranked by review count with average rating. Click any movie card to read its Most Liked reviews.';
 
             metaPills.replaceChildren();
             if (langLabel) {
@@ -628,7 +579,7 @@
                 h2.textContent = 'Most Reviewed Movies';
                 const sub = document.createElement('p');
                 sub.className = 'mt-rf-section-sub';
-                sub.textContent = 'Ordered by number of reviews. Click any movie card to read its Most Liked and Most Replied reviews.';
+                sub.textContent = 'Ordered by number of reviews. Click any movie card to read its Most Liked reviews.';
                 left.append(h2, sub);
                 head.appendChild(left);
                 sec.appendChild(head);

@@ -141,11 +141,19 @@ body.mt-category {
     color: var(--text);
 }
 
+body.mt-home .mt-switch-pill.active,
 .mt-switch-pill.active {
-    background: var(--nav-dark);
-    border-color: var(--nav-dark);
-    color: #FFFFFF;
-    font-weight: 600;
+    background: var(--cta);
+    border-color: var(--cta);
+    color: #000000;
+    font-weight: 700;
+}
+
+body.mt-home .mt-switch-pill.active:hover,
+.mt-switch-pill.active:hover {
+    background: var(--cta-hover);
+    border-color: var(--cta-hover);
+    color: #000000;
 }
 
 /* ─── Library Toolbar & Section ─── */

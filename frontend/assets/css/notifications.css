@@ -31,8 +31,8 @@
     position: absolute;
     top: -5px;
     right: -5px;
-    background: var(--mt-primary, #FF073A);
-    color: white;
+    background: #CC0C39;
+    color: #FFFFFF;
     font-size: 10px;
     font-family: var(--font-body, 'Inter', sans-serif);
     min-width: 15px;

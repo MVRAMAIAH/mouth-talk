@@ -135,10 +135,10 @@
 }
 
 .premium-btn-outline:hover {
-    border-color: var(--mt-primary, #FF073A);
-    color: white;
-    background: var(--mt-primary, #FF073A);
-    box-shadow: 0 0 20px rgba(255, 7, 58, 0.3);
+    border-color: #CC0C39;
+    color: #FFFFFF;
+    background: #CC0C39;
+    box-shadow: 0 0 20px rgba(204, 12, 57, 0.3);
 }
 
 /* ─── Ghost Button ─── */

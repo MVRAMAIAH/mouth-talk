@@ -673,6 +673,8 @@ body.mt-review {
 
 .mt-comment-submit:hover {
     background: var(--cta-hover);
+    border-color: var(--cta-hover);
+    color: #000000;
 }
 
 .mt-comment-submit:disabled {

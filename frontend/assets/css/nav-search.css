@@ -199,9 +199,9 @@
 }
 
 .follow-btn.follow {
-    background: #FF073A;
-    color: white;
-    box-shadow: 0 0 15px rgba(255, 7, 58, 0.4);
+    background: #CC0C39;
+    color: #FFFFFF;
+    box-shadow: 0 0 15px rgba(204, 12, 57, 0.4);
 }
 
 .follow-btn.unfollow {

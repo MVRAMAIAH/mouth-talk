@@ -447,6 +447,7 @@ body.mt-chatgpt.sidebar-collapsed .gpt-sidebar {
 .gpt-login-btn:hover {
     background: #1DB954 !important;
     border-color: #1DB954 !important;
+    color: #000000 !important;
 }
 
 .gpt-profile-card {
@@ -1040,6 +1041,7 @@ body.mt-chatgpt.ray-open .ray-panel {
 
 .ray-send-btn:hover {
     background: #1DB954;
+    color: #000000;
     transform: scale(1.04);
 }
 

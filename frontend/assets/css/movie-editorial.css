@@ -65,8 +65,10 @@ body.mt-movie.theater-mode .mt-theater-exit {
     transition: opacity 0.25s ease, transform 0.25s var(--ease), background-color 0.2s ease;
 }
 
+body.mt-home .mt-theater-exit:hover,
 .mt-theater-exit:hover {
     background: var(--cta);
+    border-color: var(--cta-border);
     color: #000000;
 }
 
