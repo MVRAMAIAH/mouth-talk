@@ -800,66 +800,145 @@
         restartAutoplay();
     }
 
-    // ─── Trending Movies Grid ─────────────────────────────────────────────
-    function renderTrending(movies) {
-        const grid = document.getElementById('trendingGrid');
-        if (!grid) return;
-        grid.replaceChildren();
+    // ─── Curated Catalogue 3×4 Algorithm (Language / Country / World) ─────
+    const INDIAN_CATS = new Set(['tollywood', 'bollywood', 'kollywood', 'mollywood', 'sandalwood']);
+    const LANG_MAP = [
+        { keys: ['telugu', 'tollywood'], cat: 'tollywood', label: 'Telugu Cinema', isIndia: true },
+        { keys: ['hindi', 'bollywood', 'urdu', 'hindustani'], cat: 'bollywood', label: 'Bollywood', isIndia: true },
+        { keys: ['tamil', 'kollywood'], cat: 'kollywood', label: 'Kollywood', isIndia: true },
+        { keys: ['malayalam', 'mollywood'], cat: 'mollywood', label: 'Mollywood', isIndia: true },
+        { keys: ['kannada', 'sandalwood'], cat: 'sandalwood', label: 'Sandalwood', isIndia: true },
+        { keys: ['english', 'hollywood'], cat: 'hollywood', label: 'Hollywood', isIndia: false },
+    ];
 
-        const list = deduplicateMovies(movies)
-            .sort((a, b) => {
-                // Prioritize films with real ratings, then most recently updated
-                const ra = movieRatings.get(a.id)?.count || 0;
-                const rb = movieRatings.get(b.id)?.count || 0;
-                if (rb !== ra) return rb - ra;
-                return new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0);
-            })
-            .slice(0, 10);
+    function resolveUserScope(uniqueMovies, user) {
+        const tongue = String((user && user.motherTongue) || '').trim().toLowerCase();
+        if (tongue) {
+            for (const entry of LANG_MAP) {
+                if (entry.keys.some((k) => tongue.includes(k))) {
+                    return {
+                        langCat: entry.cat,
+                        langLabel: entry.label,
+                        isIndia: entry.isIndia,
+                        countryLabel: entry.isIndia ? 'Indian Cinema' : 'International',
+                    };
+                }
+            }
+        }
+        // Smart default when guest or motherTongue unset: largest/most-reviewed industry
+        const catCounts = new Map();
+        for (const m of uniqueMovies) {
+            const c = String(m.category || '').toLowerCase();
+            if (!c) continue;
+            const bonus = (movieRatings.get(m.id)?.count || 0) * 3;
+            catCounts.set(c, (catCounts.get(c) || 0) + 1 + bonus);
+        }
+        const topCat = [...catCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || 'tollywood';
+        const match = LANG_MAP.find((e) => e.cat === topCat) || LANG_MAP[0];
+        return {
+            langCat: match.cat,
+            langLabel: match.label,
+            isIndia: match.isIndia,
+            countryLabel: match.isIndia ? 'Indian Cinema' : 'International',
+        };
+    }
 
-        if (list.length === 0) {
-            const empty = document.createElement('p');
-            empty.className = 'mt-section-desc';
-            empty.textContent = 'Films are being updated. Check back shortly.';
-            grid.appendChild(empty);
-            return;
+    function pickFourForColumn(pool, fallbackPool, usedIds) {
+        const getStats = (m) => movieRatings.get(m.id) || { avg: 0, count: 0 };
+        const byRecency = (a, b) => new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0);
+
+        const byAvgRating = [...pool].sort((a, b) => {
+            const sa = getStats(a);
+            const sb = getStats(b);
+            if (sb.avg !== sa.avg) return sb.avg - sa.avg;
+            if (sb.count !== sa.count) return sb.count - sa.count;
+            return byRecency(a, b);
+        });
+
+        const byReviewCount = [...pool].sort((a, b) => {
+            const sa = getStats(a);
+            const sb = getStats(b);
+            if (sb.count !== sa.count) return sb.count - sa.count;
+            if (sb.avg !== sa.avg) return sb.avg - sa.avg;
+            return byRecency(a, b);
+        });
+
+        const picked = [];
+
+        // 1) 2 movies with highest average rating
+        for (const m of byAvgRating) {
+            if (picked.length >= 2) break;
+            if (usedIds.has(m.id)) continue;
+            picked.push({ movie: m, slot: 'top-rated' });
+            usedIds.add(m.id);
         }
 
-        const frag = document.createDocumentFragment();
-        for (const m of list) {
-            const card = document.createElement('a');
-            card.className = 'mt-movie-card';
-            card.href = `pages/movie.html?id=${encodeURIComponent(m.id)}`;
+        // 2) 2 movies with most reviews
+        for (const m of byReviewCount) {
+            if (picked.length >= 4) break;
+            if (usedIds.has(m.id)) continue;
+            picked.push({ movie: m, slot: 'most-reviewed' });
+            usedIds.add(m.id);
+        }
 
-            const posterWrap = document.createElement('div');
-            posterWrap.className = 'mt-movie-poster-wrap';
-            attachPosterWithFallback(posterWrap, m, 'mt-movie-poster', true);
-
-            const ratingInfo = movieRatings.get(m.id);
-            if (ratingInfo && ratingInfo.count > 0) {
-                const pill = document.createElement('span');
-                pill.className = 'mt-movie-rating-pill';
-                pill.appendChild(createIcon('star', 'mt-icon mt-icon-sm', 'currentColor'));
-                const val = document.createElement('span');
-                val.textContent = ratingInfo.avg.toFixed(1);
-                pill.appendChild(val);
-                posterWrap.appendChild(pill);
+        // 3) Backfill from remaining pool, then fallbackPool so every column hits 4 real movies
+        for (const src of [byAvgRating, fallbackPool]) {
+            for (const m of src) {
+                if (picked.length >= 4) break;
+                if (usedIds.has(m.id)) continue;
+                picked.push({ movie: m, slot: picked.length >= 2 ? 'most-reviewed' : 'top-rated' });
+                usedIds.add(m.id);
             }
+            if (picked.length >= 4) break;
+        }
 
-            const body = document.createElement('div');
-            body.className = 'mt-movie-body';
+        return picked;
+    }
 
-            const title = document.createElement('h3');
-            title.className = 'mt-movie-title';
-            title.textContent = formatTitle(m.title);
+    function buildCuratedMovieCard(entry) {
+        const { movie: m, slot } = entry;
+        const card = document.createElement('a');
+        card.className = 'mt-movie-card';
+        card.href = `pages/movie.html?id=${encodeURIComponent(m.id)}`;
 
-            const meta = document.createElement('div');
-            meta.className = 'mt-movie-meta';
+        const posterWrap = document.createElement('div');
+        posterWrap.className = 'mt-movie-poster-wrap';
+        attachPosterWithFallback(posterWrap, m, 'mt-movie-poster', true);
 
-            const cat = document.createElement('span');
-            cat.className = 'mt-movie-cat';
-            cat.textContent = CATEGORY_LABELS[String(m.category || '').toLowerCase()] || m.category || 'Film';
-            meta.appendChild(cat);
+        const ratingInfo = movieRatings.get(m.id);
+        if (ratingInfo && ratingInfo.count > 0) {
+            const pill = document.createElement('span');
+            pill.className = 'mt-movie-rating-pill';
+            pill.appendChild(createIcon('star', 'mt-icon mt-icon-sm', 'currentColor'));
+            const val = document.createElement('span');
+            val.textContent = ratingInfo.avg.toFixed(1);
+            pill.appendChild(val);
+            posterWrap.appendChild(pill);
+        }
 
+        const body = document.createElement('div');
+        body.className = 'mt-movie-body';
+
+        const title = document.createElement('h3');
+        title.className = 'mt-movie-title';
+        title.textContent = formatTitle(m.title);
+
+        const meta = document.createElement('div');
+        meta.className = 'mt-movie-meta';
+
+        const cat = document.createElement('span');
+        cat.className = 'mt-movie-cat';
+        cat.textContent = CATEGORY_LABELS[String(m.category || '').toLowerCase()] || m.category || 'Film';
+        meta.appendChild(cat);
+
+        // For most-reviewed movies, show review count at the right-most bottom
+        if (slot === 'most-reviewed') {
+            const rc = ratingInfo ? ratingInfo.count : 0;
+            const revBadge = document.createElement('span');
+            revBadge.className = 'mt-movie-review-count';
+            revBadge.textContent = `${rc} ${rc === 1 ? 'review' : 'reviews'}`;
+            meta.appendChild(revBadge);
+        } else {
             const yearStr = extractReleaseYear(m);
             if (yearStr) {
                 const yr = document.createElement('span');
@@ -867,10 +946,83 @@
                 yr.textContent = yearStr;
                 meta.appendChild(yr);
             }
+        }
 
-            body.append(title, meta);
-            card.append(posterWrap, body, createBorderSpark());
-            frag.appendChild(card);
+        body.append(title, meta);
+        card.append(posterWrap, body, createBorderSpark());
+        return card;
+    }
+
+    function renderTrending(movies) {
+        const grid = document.getElementById('trendingGrid');
+        if (!grid) return;
+        grid.replaceChildren();
+
+        const allUnique = deduplicateMovies(movies);
+        if (allUnique.length === 0) {
+            const empty = document.createElement('p');
+            empty.className = 'mt-section-desc';
+            empty.textContent = 'Films are being updated. Check back shortly.';
+            grid.appendChild(empty);
+            return;
+        }
+
+        const scope = resolveUserScope(allUnique, currentUser);
+        const langPool = allUnique.filter((m) => String(m.category || '').toLowerCase() === scope.langCat);
+        const countryPool = allUnique.filter((m) => {
+            const c = String(m.category || '').toLowerCase();
+            return scope.isIndia ? INDIAN_CATS.has(c) : !INDIAN_CATS.has(c);
+        });
+        const worldPool = allUnique;
+
+        const usedIds = new Set();
+        const columns = [
+            {
+                kicker: 'Your Language',
+                title: scope.langLabel,
+                items: pickFourForColumn(langPool, allUnique, usedIds),
+            },
+            {
+                kicker: 'Your Country',
+                title: scope.countryLabel,
+                items: pickFourForColumn(countryPool, allUnique, usedIds),
+            },
+            {
+                kicker: 'All Over the World',
+                title: 'Global Cinema',
+                items: pickFourForColumn(worldPool, allUnique, usedIds),
+            },
+        ];
+
+        grid.className = 'mt-curated-3col';
+        const frag = document.createDocumentFragment();
+
+        for (const col of columns) {
+            if (col.items.length === 0) continue;
+            const colEl = document.createElement('div');
+            colEl.className = 'mt-curated-col';
+
+            const head = document.createElement('div');
+            head.className = 'mt-curated-col-head';
+            const k = document.createElement('span');
+            k.className = 'mt-curated-kicker';
+            k.textContent = col.kicker;
+            const h = document.createElement('h3');
+            h.className = 'mt-curated-col-title';
+            h.textContent = col.title;
+            const sub = document.createElement('span');
+            sub.className = 'mt-curated-col-sub';
+            sub.textContent = '2 Top Rated · 2 Most Reviewed';
+            head.append(k, h, sub);
+
+            const subGrid = document.createElement('div');
+            subGrid.className = 'mt-curated-col-grid';
+            for (const entry of col.items) {
+                subGrid.appendChild(buildCuratedMovieCard(entry));
+            }
+
+            colEl.append(head, subGrid);
+            frag.appendChild(colEl);
         }
 
         grid.appendChild(frag);
