@@ -1187,3 +1187,83 @@ body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon {
     width: 22px !important;
     height: 22px !important;
 }
+
+/* ─── Final Left Menu Craft Refinement (232px balance, hover scrollbar, exact tooltips) ─── */
+.mt-sb-top {
+    padding: 0 10px 0 14px !important;
+}
+
+.mt-sb-kbd {
+    font-size: 0.6rem !important;
+    padding: 2px 5px !important;
+    border-radius: 5px !important;
+    white-space: nowrap;
+}
+
+.mt-sb-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.mt-sb:hover .mt-sb-scroll {
+    scrollbar-color: #3A3A3A transparent;
+}
+
+.mt-sb-scroll::-webkit-scrollbar {
+    width: 4px;
+}
+
+.mt-sb-scroll::-webkit-scrollbar-thumb {
+    background: transparent;
+    border-radius: 999px;
+}
+
+.mt-sb:hover .mt-sb-scroll::-webkit-scrollbar-thumb {
+    background: #3A3A3A;
+}
+
+.mt-sb-profile-identity {
+    gap: 9px !important;
+    padding: 5px 6px !important;
+}
+
+.mt-sb-profile-card {
+    padding: 7px !important;
+}
+
+.mt-sb-link.active {
+    background: rgba(30, 215, 96, 0.1) !important;
+    color: #1ED760 !important;
+    font-weight: 600;
+}
+
+/* Replace CSS ::after tooltip with pixel-centered JS floating tooltip in mini mode */
+body.mt-has-sidebar.mt-sb-mini [data-tooltip]::after {
+    display: none !important;
+}
+
+.mt-floating-tooltip {
+    position: fixed;
+    left: 84px;
+    top: 0;
+    transform: translateY(-50%) translateX(-6px);
+    padding: 7px 12px;
+    border-radius: 8px;
+    background: #1B1B1B;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.62);
+    color: #FFFFFF;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.14s ease, transform 0.14s ease;
+    z-index: 1800;
+}
+
+.mt-floating-tooltip.visible {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+}

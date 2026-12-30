@@ -1552,6 +1552,38 @@
                 }
             }
         });
+
+        // Pixel-centered floating tooltip in 72px minimized rail (no double native tooltip)
+        const tip = document.createElement('div');
+        tip.className = 'mt-floating-tooltip';
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+
+        const sidebar = document.getElementById('gptSidebar');
+        if (sidebar) {
+            sidebar.querySelectorAll('[data-tooltip]').forEach((el) => {
+                // Remove native title so it never doubles over our custom tooltip
+                if (el.hasAttribute('title')) el.removeAttribute('title');
+
+                const showTip = () => {
+                    if (!body.classList.contains('sidebar-mini') || isMobile()) return;
+                    const label = el.getAttribute('data-tooltip');
+                    if (!label) return;
+                    const rect = el.getBoundingClientRect();
+                    tip.textContent = label;
+                    tip.style.top = `${rect.top + rect.height / 2}px`;
+                    tip.classList.add('visible');
+                };
+                const hideTip = () => tip.classList.remove('visible');
+
+                el.addEventListener('pointerenter', showTip);
+                el.addEventListener('pointerleave', hideTip);
+                el.addEventListener('focus', showTip);
+                el.addEventListener('blur', hideTip);
+                el.addEventListener('click', hideTip);
+            });
+            sidebar.addEventListener('scroll', () => tip.classList.remove('visible'), { passive: true });
+        }
     }
 
     // ─── RAY Split-Screen Chat (Movie Grid Shifts Left, Big Chat Opens Right) ──

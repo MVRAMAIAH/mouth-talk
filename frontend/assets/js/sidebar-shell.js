@@ -480,6 +480,32 @@
                 }
             }
         });
+
+        // Pixel-centered floating tooltip in 72px minimized rail (no double native tooltip)
+        const tip = document.createElement('div');
+        tip.className = 'mt-floating-tooltip';
+        tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+
+        aside.querySelectorAll('[data-tooltip]').forEach((el) => {
+            if (el.hasAttribute('title')) el.removeAttribute('title');
+            const showTip = () => {
+                if (!document.body.classList.contains('mt-sb-mini') || isMobile()) return;
+                const label = el.getAttribute('data-tooltip');
+                if (!label) return;
+                const rect = el.getBoundingClientRect();
+                tip.textContent = label;
+                tip.style.top = `${rect.top + rect.height / 2}px`;
+                tip.classList.add('visible');
+            };
+            const hideTip = () => tip.classList.remove('visible');
+            el.addEventListener('pointerenter', showTip);
+            el.addEventListener('pointerleave', hideTip);
+            el.addEventListener('focus', showTip);
+            el.addEventListener('blur', hideTip);
+            el.addEventListener('click', hideTip);
+        });
+        scroll.addEventListener('scroll', () => tip.classList.remove('visible'), { passive: true });
         document.addEventListener('click', (e) => {
             if (!e.target.closest('.mt-sb-popover') && !e.target.closest('.mt-sb-search-btn') && !e.target.closest('.mt-sb-item')) {
                 closePops();
