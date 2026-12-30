@@ -51,13 +51,40 @@ router.get('/', async (req, res) => {
             reviews = reviews.slice(skip, skip + limit);
         }
 
+        // Attach real replyCount from comments collection (single batch query)
+        const reviewIds = reviews.map(r => r._id.toString());
+        const replyMap = {};
+        if (reviewIds.length > 0) {
+            const commentsCollection = getCollection('comments');
+            if (commentsCollection) {
+                const counts = await commentsCollection.aggregate([
+                    { $match: { reviewId: { $in: reviewIds } } },
+                    { $group: { _id: '$reviewId', count: { $sum: 1 } } },
+                ]).toArray();
+                counts.forEach(c => { replyMap[c._id] = c.count; });
+            } else {
+                try {
+                    const allComments = await readJSON('comments.json');
+                    allComments.forEach(c => {
+                        if (reviewIds.includes(c.reviewId)) {
+                            replyMap[c.reviewId] = (replyMap[c.reviewId] || 0) + 1;
+                        }
+                    });
+                } catch (e) { /* no comments yet */ }
+            }
+        }
+        reviews = reviews.map(r => ({
+            ...r,
+            replyCount: replyMap[r._id.toString()] || 0,
+        }));
+
         // Attach user reaction if logged in
         if (uid) {
             let reactions;
             if (reactionsCollection) {
                 reactions = await reactionsCollection.find({
                     uid,
-                    reviewId: { $in: reviews.map(r => r._id.toString()) }
+                    reviewId: { $in: reviewIds }
                 }).toArray();
             } else {
                 const allReactions = await readJSON('reactions.json');

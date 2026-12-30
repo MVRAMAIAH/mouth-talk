@@ -1053,30 +1053,45 @@
         return svg;
     }
 
-    // ─── Community / User Reviews Section (real backend data) ─────────────
+    // ─── Reviews Section: Most Likes & Replies of User's Language ONLY ───
+    function computeEngagementScore(review) {
+        const likes = Math.max(0, Number(review.likes) || 0);
+        const replies = Math.max(0, Number(review.replyCount) || 0);
+        const rating = Math.max(0, Number(review.rating) || 0);
+        const ageDays = review.createdAt
+            ? Math.max(0, (Date.now() - new Date(review.createdAt).getTime()) / 86400000)
+            : 365;
+        const recencyTieBreak = Math.max(0, 2 * Math.exp(-ageDays / 30));
+        return likes * 10 + replies * 12 + rating + recencyTieBreak;
+    }
+
     async function renderReviews(reviews) {
         const container = document.getElementById('reviewsContainer');
         if (!container) return;
         container.replaceChildren();
 
+        const allUnique = deduplicateMovies(allMovies);
         const movieById = new Map(allMovies.map((m) => [String(m.id), m]));
+        const scope = resolveUserScope(allUnique, currentUser);
         const headingEl = document.getElementById('reviewsHeading');
         const descEl = headingEl ? headingEl.nextElementSibling : null;
 
-        let displayReviews = Array.isArray(reviews) ? reviews : [];
-        if (isLoggedIn && currentUser) {
-            displayReviews = displayReviews.filter((r) => {
-                if (r.uid && currentUser.uid) return r.uid === currentUser.uid;
-                return currentUser.fullName && r.userName === currentUser.fullName;
-            });
-            if (headingEl) headingEl.textContent = 'Your Reviews';
-            if (descEl) descEl.textContent = 'Reviews you have posted across MouthTalk.';
-        } else {
-            if (headingEl) headingEl.textContent = 'Straight From The Audience';
-            if (descEl) descEl.textContent = 'Real reflections from ticketed moviegoers across communities.';
-        }
+        // Strictly filter to reviews of movies matching the user's language ONLY
+        const languageReviews = (Array.isArray(reviews) ? reviews : [])
+            .filter((r) => {
+                const mv = movieById.get(String(r.movieId || ''));
+                return mv && String(mv.category || '').toLowerCase() === scope.langCat;
+            })
+            .sort((a, b) =>
+                computeEngagementScore(b) - computeEngagementScore(a) ||
+                (Number(b.likes) || 0) - (Number(a.likes) || 0) ||
+                (Number(b.replyCount) || 0) - (Number(a.replyCount) || 0)
+            );
 
-        if (displayReviews.length === 0) {
+        if (headingEl) headingEl.textContent = `Top ${scope.langLabel} Reviews`;
+        if (descEl) descEl.textContent = `Most liked and most replied reviews in ${scope.langLabel} only.`;
+
+        if (languageReviews.length === 0) {
             // Honest editorial empty state — never fabricate fake reviews/users
             const panel = document.createElement('div');
             panel.className = 'mt-reviews-empty';
@@ -1084,17 +1099,13 @@
             const left = document.createElement('div');
             const kicker = document.createElement('div');
             kicker.className = 'mt-empty-kicker';
-            kicker.textContent = isLoggedIn ? 'Your Voice' : 'First Voices Wanted';
+            kicker.textContent = scope.langLabel;
             const title = document.createElement('h3');
             title.className = 'mt-empty-title';
-            title.textContent = isLoggedIn
-                ? 'You haven\'t posted any reviews yet.'
-                : 'Every great conversation starts with the first ticketed review.';
+            title.textContent = `No ${scope.langLabel} reviews yet.`;
             const copy = document.createElement('p');
             copy.className = 'mt-empty-copy';
-            copy.textContent = isLoggedIn
-                ? 'Pick a film you have watched and share your honest perspective—it will appear right here with its movie poster.'
-                : 'Reviews on MouthTalk come strictly from verified moviegoers. Pick a film you have watched and share an honest perspective that helps the next person decide.';
+            copy.textContent = `Be the first moviegoer to review a ${scope.langLabel} film. Reviews with the most likes and replies will rise right here.`;
             const cta = document.createElement('a');
             cta.className = 'mt-btn mt-btn-primary';
             cta.href = 'pages/get-started.html';
@@ -1106,8 +1117,8 @@
             right.className = 'mt-empty-pillars';
 
             const pillars = [
-                { icon: 'ticket', title: 'Ticket-Verified Reviews', text: 'Each review is backed by a unique booking code to prevent spam and paid noise.' },
-                { icon: 'users', title: 'Taste-Based Tribes', text: 'Filter audience reactions by viewers who share your sensibility and favourite genres.' },
+                { icon: 'ticket', title: 'Language-Only Feed', text: `Shows strictly ${scope.langLabel} reviews matched to your profile language.` },
+                { icon: 'users', title: 'Ranked by Likes & Replies', text: 'The most liked and discussed perspectives appear first automatically.' },
                 { icon: 'sparkles', title: 'Real Community Signals', text: 'Likes, replies, and ratings update live from real viewers—never seeded or faked.' },
             ];
             for (const p of pillars) {
@@ -1136,7 +1147,7 @@
         const grid = document.createElement('div');
         grid.className = 'mt-reviews-grid';
 
-        const shown = displayReviews.slice(0, 6);
+        const shown = languageReviews.slice(0, 6);
 
         // Fetch public avatar info for unique reviewers (non-blocking fallback to initials)
         const avatarCache = new Map();
@@ -1271,6 +1282,14 @@
             likeCount.textContent = String(Number(r.likes) || 0);
             likesWrap.appendChild(likeCount);
             stats.appendChild(likesWrap);
+
+            const repliesWrap = document.createElement('span');
+            repliesWrap.className = 'mt-review-stat';
+            repliesWrap.appendChild(createIcon('message', 'mt-icon mt-icon-sm'));
+            const replyCount = document.createElement('span');
+            replyCount.textContent = String(Number(r.replyCount) || 0);
+            repliesWrap.appendChild(replyCount);
+            stats.appendChild(repliesWrap);
 
             if (r.createdAt) {
                 const dateEl = document.createElement('span');

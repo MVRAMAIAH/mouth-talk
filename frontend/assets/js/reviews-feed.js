@@ -158,77 +158,65 @@
                 b.totalLikes - a.totalLikes
             );
 
-        // User category signals (mother tongue + tribe badge + history + favourites)
+        // Language-only reviews ranked strictly by most likes & replies
+        function computeEngagement(r) {
+            const likes = Math.max(0, Number(r.likes) || 0);
+            const replies = Math.max(0, Number(r.replyCount) || 0);
+            const rating = Math.max(0, Number(r.rating) || 0);
+            const ageDays = r.createdAt
+                ? Math.max(0, (Date.now() - new Date(r.createdAt).getTime()) / 86400000)
+                : 365;
+            return likes * 10 + replies * 12 + rating + Math.max(0, 2 * Math.exp(-ageDays / 30));
+        }
+
         const primaryCategory = user ? mapMotherTongueToCategory(user.motherTongue) : null;
         const userBadge = user && user.badge ? String(user.badge).toLowerCase() : null;
-        const historyCats = new Set();
         const myReviews = [];
 
         if (user && user.uid) {
             for (const r of allReviews) {
                 const isMine = (r.uid && r.uid === user.uid) || (!r.uid && user.fullName && r.userName === user.fullName);
-                if (isMine) {
-                    myReviews.push(r);
-                    const mv = movieById.get(String(r.movieId || ''));
-                    if (mv && mv.category) historyCats.add(String(mv.category).toLowerCase());
-                }
+                if (isMine) myReviews.push(r);
             }
         }
 
-        const favTokens = user
-            ? new Set([
-                ...tokenize(user.actor),
-                ...tokenize(user.favouriteActress),
-                ...tokenize(user.favouriteDirector),
-                ...tokenize(user.favouriteComposer),
-            ])
-            : new Set();
-
-        const categoryReviews = [];
-        for (const r of allReviews) {
-            const mv = movieById.get(String(r.movieId || '')) || null;
-            const mvCat = mv && mv.category ? String(mv.category).toLowerCase() : '';
-            const matchesLang = Boolean(primaryCategory && mvCat === primaryCategory);
-            const matchesBadge = Boolean(userBadge && r.userBadge && String(r.userBadge).toLowerCase() === userBadge);
-            const matchesHist = Boolean(mvCat && historyCats.has(mvCat));
-            let matchesFav = false;
-            if (mv && favTokens.size > 0) {
-                const hay = [mv.title, mv.director, Array.isArray(mv.cast) ? mv.cast.join(' ') : mv.cast, mv.synopsis].join(' ').toLowerCase();
-                for (const t of favTokens) {
-                    if (hay.includes(t)) { matchesFav = true; break; }
-                }
+        // Strict filter: ONLY reviews of movies in user's language
+        // (if user has no motherTongue set or is logged out, fall back to top active language)
+        let effectiveLang = primaryCategory;
+        if (!effectiveLang) {
+            const counts = new Map();
+            for (const r of allReviews) {
+                const mv = movieById.get(String(r.movieId || ''));
+                const c = mv && mv.category ? String(mv.category).toLowerCase() : '';
+                if (c) counts.set(c, (counts.get(c) || 0) + 1);
             }
+            effectiveLang = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || 'tollywood';
+        }
 
-            if (matchesLang || matchesBadge || matchesHist || matchesFav) {
-                const reasons = [];
-                if (matchesLang) reasons.push(CATEGORY_LABELS[mvCat] || mvCat);
-                if (matchesBadge) reasons.push(`${BADGE_LABELS[userBadge] || userBadge} Category`);
-                if (matchesFav) reasons.push('Favourite Match');
-                if (!matchesLang && matchesHist) reasons.push(`Watched ${CATEGORY_LABELS[mvCat] || mvCat}`);
-
-                const score =
-                    (matchesLang ? 50 : 0) +
-                    (matchesBadge ? 35 : 0) +
-                    (matchesFav ? 25 : 0) +
-                    (matchesHist ? 18 : 0) +
-                    (Number(r.likes) || 0) * 10 +
-                    (Number(r.rating) || 0) * 2;
-
-                categoryReviews.push({
+        const categoryReviews = allReviews
+            .map((r) => {
+                const mv = movieById.get(String(r.movieId || '')) || null;
+                const mvCat = mv && mv.category ? String(mv.category).toLowerCase() : '';
+                return {
                     review: r,
                     movie: mv,
-                    reason: reasons[0] || 'Category Match',
-                    kind: matchesLang ? 'primary' : 'category',
-                    score,
-                });
-            }
-        }
-
-        categoryReviews.sort((a, b) =>
-            b.score - a.score ||
-            (Number(b.review.likes) || 0) - (Number(a.review.likes) || 0) ||
-            (Number(b.review.rating) || 0) - (Number(a.review.rating) || 0)
-        );
+                    mvCat,
+                    score: computeEngagement(r),
+                };
+            })
+            .filter((item) => item.mvCat === effectiveLang)
+            .sort((a, b) =>
+                b.score - a.score ||
+                (Number(b.review.likes) || 0) - (Number(a.review.likes) || 0) ||
+                (Number(b.review.replyCount) || 0) - (Number(a.review.replyCount) || 0)
+            )
+            .map((item) => ({
+                review: item.review,
+                movie: item.movie,
+                reason: CATEGORY_LABELS[effectiveLang] || effectiveLang,
+                kind: 'primary',
+                score: item.score,
+            }));
 
         const myItems = myReviews
             .map((r) => ({
@@ -244,7 +232,7 @@
             mostReviewedMovies,
             categoryReviews,
             myItems,
-            primaryCategory,
+            primaryCategory: effectiveLang,
             userBadge,
         };
     }
@@ -337,6 +325,17 @@
         lc.textContent = String(likeNum);
         likes.appendChild(lc);
         stats.appendChild(likes);
+
+        const replies = document.createElement('span');
+        replies.className = 'mt-review-stat';
+        const replyNum = Number(r.replyCount) || 0;
+        replies.style.color = replyNum > 0 ? '#E6B85C' : '#B3B3B3';
+        replies.style.fontWeight = replyNum > 0 ? '600' : '400';
+        replies.append(createIcon('message', 'mt-icon mt-icon-sm'));
+        const rpc = document.createElement('span');
+        rpc.textContent = String(replyNum);
+        replies.appendChild(rpc);
+        stats.appendChild(replies);
 
         if (opts.showMovieRow !== false && r.userName) {
             const uEl = document.createElement('span');
@@ -669,12 +668,14 @@
                 const left = document.createElement('div');
                 const h2 = document.createElement('h2');
                 h2.className = 'mt-rf-section-title';
-                h2.textContent = langLabel && badgeLabel
-                    ? `Reviews for ${langLabel} & ${badgeLabel} Category`
-                    : (langLabel ? `Popular ${langLabel} Reviews` : 'Reviews from Your Category');
+                h2.textContent = langLabel
+                    ? `Top ${langLabel} Reviews`
+                    : 'Top Language Reviews';
                 const sub = document.createElement('p');
                 sub.className = 'mt-rf-section-sub';
-                sub.textContent = 'Matched to your mother tongue, tribe category, favourites, and review history.';
+                sub.textContent = langLabel
+                    ? `Most liked and most replied reviews in ${langLabel} only.`
+                    : 'Most liked and most replied reviews of your language only.';
                 left.append(h2, sub);
                 head.appendChild(left);
                 sec.appendChild(head);
