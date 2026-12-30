@@ -857,3 +857,79 @@ body.mt-has-sidebar.mt-sb-collapsed .mt-sb-mobile-bar {
         padding-right: 16px;
     }
 }
+
+/* ─── Slight Element Size Bump (keeps 260px width & clean styling) ─── */
+.mt-sb-brand {
+    font-size: 1.14rem !important;
+}
+
+.mt-sb-brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.mt-sb-brand-mark svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.mt-sb-icon-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.mt-sb-search-btn {
+    height: 42px !important;
+    font-size: 0.88rem !important;
+}
+
+.mt-sb-search-btn svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+.mt-sb-item {
+    height: 42px !important;
+    font-size: 0.94rem !important;
+    gap: 12px !important;
+}
+
+.mt-sb-item svg {
+    width: 19px !important;
+    height: 19px !important;
+}
+
+.mt-sb-label {
+    font-size: 0.72rem !important;
+}
+
+.mt-sb-link {
+    height: 37px !important;
+    font-size: 0.9rem !important;
+}
+
+.mt-sb-profile-name {
+    font-size: 0.93rem !important;
+}
+
+.mt-sb-profile-sub {
+    font-size: 0.76rem !important;
+}
+
+.mt-sb-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.86rem !important;
+}
+
+.mt-sb-login-btn {
+    height: 43px !important;
+    font-size: 0.94rem !important;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-item svg,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-search-btn svg,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon {
+    width: 21px !important;
+    height: 21px !important;
+}

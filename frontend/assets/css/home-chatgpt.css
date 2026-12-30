@@ -1151,3 +1151,90 @@ body.mt-chatgpt.ray-open .ray-panel {
         width: 176px;
     }
 }
+
+/* ─── Slight Element Size Bump (keeps 260px width & clean styling) ─── */
+body.mt-chatgpt .gpt-brand {
+    font-size: 1.14rem;
+}
+
+body.mt-chatgpt .gpt-brand-mark {
+    width: 32px;
+    height: 32px;
+}
+
+body.mt-chatgpt .gpt-brand-mark .mt-icon {
+    width: 18px;
+    height: 18px;
+}
+
+body.mt-chatgpt .gpt-icon-btn .mt-icon {
+    width: 20px;
+    height: 20px;
+}
+
+body.mt-chatgpt .gpt-sidebar-search-btn {
+    height: 42px;
+    font-size: 0.88rem;
+}
+
+body.mt-chatgpt .gpt-sidebar-search-btn .mt-icon {
+    width: 18px;
+    height: 18px;
+}
+
+body.mt-chatgpt .gpt-nav-item {
+    height: 42px;
+    font-size: 0.94rem;
+    gap: 12px;
+}
+
+body.mt-chatgpt .gpt-nav-item .mt-icon {
+    width: 19px;
+    height: 19px;
+}
+
+body.mt-chatgpt .gpt-section-label {
+    font-size: 0.72rem;
+}
+
+body.mt-chatgpt .gpt-history-item {
+    height: 37px;
+    font-size: 0.9rem;
+}
+
+body.mt-chatgpt .gpt-profile-meta .mt-profile-name {
+    font-size: 0.93rem;
+}
+
+body.mt-chatgpt .gpt-profile-sub {
+    font-size: 0.76rem;
+}
+
+body.mt-chatgpt .gpt-profile-card .mt-profile-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.86rem;
+}
+
+body.mt-chatgpt .gpt-account-link {
+    height: 39px;
+    font-size: 0.9rem;
+}
+
+body.mt-chatgpt .gpt-account-link .mt-icon {
+    width: 19px;
+    height: 19px;
+}
+
+body.mt-chatgpt .gpt-login-btn {
+    height: 43px;
+    font-size: 0.94rem;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-nav-item .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-search-btn .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-account-link .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-login-icon {
+    width: 21px;
+    height: 21px;
+}
