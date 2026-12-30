@@ -379,7 +379,7 @@
             document.body.classList.toggle('mt-sb-mini', Boolean(on));
             try { localStorage.setItem('mt_sidebar_mini', on ? '1' : '0'); } catch { /* ignore */ }
             if (on) {
-                document.body.style.setProperty('--mt-sb-width', '72px');
+                document.body.style.setProperty('--mt-sb-width', '84px');
             } else {
                 const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
                 applyWidth(Number.isFinite(sw) ? sw : DEFAULT_W);
@@ -423,7 +423,7 @@
             if (!dragging) return;
             if (e.clientX < 130) {
                 document.body.classList.add('mt-sb-mini');
-                document.body.style.setProperty('--mt-sb-width', '72px');
+                document.body.style.setProperty('--mt-sb-width', '84px');
             } else {
                 document.body.classList.remove('mt-sb-mini');
                 applyWidth(e.clientX);

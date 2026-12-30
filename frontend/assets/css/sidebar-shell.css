@@ -970,3 +970,98 @@ body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon {
     height: 45px !important;
     font-size: 1rem !important;
 }
+
+/* ─── Slightly Larger Sidebar Font + Bigger Buttons When Minimized/Closed ─── */
+.mt-sb-brand {
+    font-size: 1.28rem !important;
+}
+
+.mt-sb-search-btn {
+    height: 46px !important;
+    font-size: 1rem !important;
+}
+
+.mt-sb-item {
+    height: 46px !important;
+    font-size: 1.08rem !important;
+}
+
+.mt-sb-label {
+    font-size: 0.82rem !important;
+}
+
+.mt-sb-link {
+    height: 40px !important;
+    font-size: 1.03rem !important;
+}
+
+.mt-sb-profile-name {
+    font-size: 1.06rem !important;
+}
+
+.mt-sb-profile-sub {
+    font-size: 0.86rem !important;
+}
+
+.mt-sb-login-btn {
+    height: 47px !important;
+    font-size: 1.06rem !important;
+}
+
+/* Bigger Buttons & Icons When Minimized / Closed (84px rail) */
+body.mt-has-sidebar.mt-sb-mini {
+    --mt-sb-width: 84px;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-popover {
+    left: 96px;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-icon-btn {
+    width: 48px;
+    height: 48px;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-icon-btn svg {
+    width: 26px !important;
+    height: 26px !important;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-search-btn,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-item,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-login-btn,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-admin-btn {
+    width: 52px;
+    height: 50px !important;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-item svg,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-search-btn svg,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-admin-btn svg {
+    width: 26px !important;
+    height: 26px !important;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-avatar {
+    width: 40px !important;
+    height: 40px !important;
+    font-size: 1rem !important;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-badge.active {
+    top: 6px;
+    right: 6px;
+}
+
+.mt-sb-open-btn {
+    width: 48px;
+    height: 48px;
+}
+
+.mt-sb-open-btn svg {
+    width: 24px;
+    height: 24px;
+}

@@ -1317,3 +1317,107 @@ body.mt-chatgpt #heroCaption {
 body.mt-home .mt-stage-card[data-offset="0"] .mt-stage-rating-pill {
     opacity: 1;
 }
+
+/* ─── Slightly Larger Sidebar Font + Bigger Buttons When Minimized/Closed ─── */
+body.mt-chatgpt .gpt-brand {
+    font-size: 1.28rem;
+}
+
+body.mt-chatgpt .gpt-sidebar-search-btn {
+    height: 46px;
+    font-size: 1rem;
+}
+
+body.mt-chatgpt .gpt-nav-item {
+    height: 46px;
+    font-size: 1.08rem;
+}
+
+body.mt-chatgpt .gpt-section-label {
+    font-size: 0.82rem;
+}
+
+body.mt-chatgpt .gpt-history-item {
+    height: 40px;
+    font-size: 1.03rem;
+}
+
+body.mt-chatgpt .gpt-profile-meta .mt-profile-name {
+    font-size: 1.06rem;
+}
+
+body.mt-chatgpt .gpt-profile-sub {
+    font-size: 0.86rem;
+}
+
+body.mt-chatgpt .gpt-account-link {
+    height: 43px;
+    font-size: 1.04rem;
+}
+
+body.mt-chatgpt .gpt-login-btn {
+    height: 47px;
+    font-size: 1.06rem;
+}
+
+/* Bigger Buttons & Icons When Minimized / Closed (84px rail) */
+body.mt-chatgpt.sidebar-mini {
+    --sidebar-width: 84px;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-popover-side-top,
+body.mt-chatgpt.sidebar-mini .gpt-popover-side-bottom {
+    left: 96px;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-icon-btn {
+    width: 48px;
+    height: 48px;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-icon-btn .mt-icon {
+    width: 26px;
+    height: 26px;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-search-btn,
+body.mt-chatgpt.sidebar-mini .gpt-nav-item,
+body.mt-chatgpt.sidebar-mini .gpt-footer-action-btn,
+body.mt-chatgpt.sidebar-mini .gpt-account-link,
+body.mt-chatgpt.sidebar-mini .gpt-login-btn,
+body.mt-chatgpt.sidebar-mini .gpt-admin-btn {
+    width: 52px;
+    height: 50px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-nav-item .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-search-btn .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-account-link .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-login-icon,
+body.mt-chatgpt.sidebar-mini .gpt-admin-btn .mt-icon {
+    width: 26px;
+    height: 26px;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-profile-card .mt-profile-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-inline-badge.active {
+    top: 6px;
+    right: 6px;
+}
+
+body.mt-chatgpt .gpt-topbar .gpt-open-btn {
+    width: 48px;
+    height: 48px;
+}
+
+body.mt-chatgpt .gpt-topbar .gpt-open-btn .mt-icon {
+    width: 24px;
+    height: 24px;
+}
