@@ -1432,42 +1432,91 @@
         const backdrop = document.getElementById('sidebarBackdrop');
         const resizer = document.getElementById('sidebarResizer');
 
-        const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
+        const isMobileQuery = window.matchMedia('(max-width: 960px)');
+        const isMobile = () => isMobileQuery.matches;
         const MIN_WIDTH = 160;
         const MAX_WIDTH = 380;
         const DEFAULT_WIDTH = 260;
 
-        function applyDesktopWidth(px) {
+        function clearInlineWidth() {
+            document.documentElement.style.removeProperty('--sidebar-width');
+            body.style.removeProperty('--sidebar-width');
+        }
+
+        function applyDesktopWidth(px, persist = true) {
+            if (isMobile()) {
+                clearInlineWidth();
+                return;
+            }
             const clamped = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.round(px)));
             document.documentElement.style.setProperty('--sidebar-width', `${clamped}px`);
             body.style.setProperty('--sidebar-width', `${clamped}px`);
-            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
+            if (persist) {
+                try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
+            }
+        }
+
+        function syncToggleAttrs(isMini) {
+            if (!collapseBtn) return;
+            collapseBtn.setAttribute('aria-expanded', String(!isMini));
+            collapseBtn.setAttribute('aria-label', isMini ? 'Expand sidebar' : 'Minimize sidebar');
+            collapseBtn.title = isMini ? 'Expand sidebar' : 'Minimize sidebar';
         }
 
         function setMiniMode(on) {
             body.classList.remove('sidebar-collapsed');
-            body.classList.toggle('sidebar-mini', Boolean(on));
-            try { localStorage.setItem('mt_sidebar_mini', on ? '1' : '0'); } catch { /* ignore */ }
-            if (on) {
-                body.style.setProperty('--sidebar-width', '84px');
+            const mini = Boolean(on);
+            body.classList.toggle('sidebar-mini', mini);
+            try { localStorage.setItem('mt_sidebar_mini', mini ? '1' : '0'); } catch { /* ignore */ }
+            syncToggleAttrs(mini);
+
+            if (isMobile()) {
+                clearInlineWidth();
+                return;
+            }
+
+            if (mini) {
+                // Remove inline override so CSS @media (min-width: 961px) 84px rule controls cleanly
+                clearInlineWidth();
             } else {
                 const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
-                applyDesktopWidth(Number.isFinite(savedW) ? savedW : DEFAULT_WIDTH);
+                if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
+                    applyDesktopWidth(savedW, false);
+                } else {
+                    clearInlineWidth();
+                }
             }
         }
 
-        // Restore persisted sidebar width / mini icon-rail state on desktop
-        if (!isMobile()) {
+        function restoreDesktopLayout() {
+            if (isMobile()) {
+                clearInlineWidth();
+                body.classList.remove('sidebar-collapsed');
+                return;
+            }
             try {
                 if (localStorage.getItem('mt_sidebar_mini') === '1') {
                     setMiniMode(true);
                 } else {
+                    body.classList.remove('sidebar-mini', 'sidebar-collapsed');
+                    syncToggleAttrs(false);
                     const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
                     if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
-                        applyDesktopWidth(savedW);
+                        applyDesktopWidth(savedW, false);
+                    } else {
+                        clearInlineWidth();
                     }
                 }
             } catch { /* ignore */ }
+        }
+
+        // Restore persisted sidebar width / mini icon-rail state on load & viewport switch
+        restoreDesktopLayout();
+        if (typeof isMobileQuery.addEventListener === 'function') {
+            isMobileQuery.addEventListener('change', () => {
+                closeMobileSidebar();
+                restoreDesktopLayout();
+            });
         }
 
         function closeMobileSidebar() {
@@ -1476,7 +1525,8 @@
         }
 
         if (collapseBtn) {
-            collapseBtn.addEventListener('click', () => {
+            collapseBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 closeAllPopovers();
                 if (isMobile()) {
                     closeMobileSidebar();
@@ -1487,10 +1537,12 @@
         }
 
         if (openBtn) {
-            openBtn.addEventListener('click', () => {
+            openBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
                 if (isMobile()) {
-                    body.classList.add('sidebar-mobile-open');
-                    if (backdrop) backdrop.classList.add('open');
+                    const willOpen = !body.classList.contains('sidebar-mobile-open');
+                    body.classList.toggle('sidebar-mobile-open', willOpen);
+                    if (backdrop) backdrop.classList.toggle('open', willOpen);
                 } else {
                     setMiniMode(false);
                 }
@@ -1513,10 +1565,12 @@
                 if (!dragging) return;
                 if (e.clientX < 130) {
                     body.classList.add('sidebar-mini');
-                    body.style.setProperty('--sidebar-width', '84px');
+                    clearInlineWidth();
+                    syncToggleAttrs(true);
                 } else {
                     body.classList.remove('sidebar-mini');
-                    applyDesktopWidth(e.clientX);
+                    syncToggleAttrs(false);
+                    applyDesktopWidth(e.clientX, true);
                 }
             });
 
@@ -1533,7 +1587,7 @@
             resizer.addEventListener('dblclick', () => {
                 if (isMobile()) return;
                 setMiniMode(false);
-                applyDesktopWidth(DEFAULT_WIDTH);
+                applyDesktopWidth(DEFAULT_WIDTH, true);
             });
         }
 

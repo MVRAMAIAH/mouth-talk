@@ -1065,3 +1065,60 @@ body.mt-has-sidebar.mt-sb-mini .mt-sb-badge.active {
     width: 24px;
     height: 24px;
 }
+
+/* ─── Smooth Width Animation + Mobile Drawer Guarantee (Never Stuck Mini) ─── */
+body.mt-has-sidebar .mt-sb {
+    transition:
+        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Guarantee full readable 260px drawer on mobile even if desktop was minimized */
+@media (max-width: 960px) {
+    body.mt-has-sidebar.mt-sb-mini {
+        --mt-sb-width: 260px !important;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-top {
+        justify-content: space-between;
+        padding: 0 12px 0 16px;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-brand,
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-search-btn span,
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-item span:not(.mt-sb-badge),
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-profile-meta,
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-admin-btn span,
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-login-label {
+        display: revert !important;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-section {
+        display: flex !important;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-search-btn,
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-item,
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-login-btn {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0 12px;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-login-btn {
+        justify-content: center;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon {
+        display: none;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-profile-card {
+        align-items: stretch;
+        padding: 8px;
+    }
+
+    body.mt-has-sidebar.mt-sb-mini .mt-sb-profile-identity {
+        justify-content: flex-start;
+    }
+}

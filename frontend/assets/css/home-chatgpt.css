@@ -1421,3 +1421,71 @@ body.mt-chatgpt .gpt-topbar .gpt-open-btn .mt-icon {
     width: 24px;
     height: 24px;
 }
+
+/* ─── Smooth Width Animation + Mobile Drawer Guarantee (Never Stuck Mini) ─── */
+body.mt-chatgpt .gpt-sidebar {
+    transition:
+        width 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-actions,
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-footer,
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-scroll {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Guarantee full readable 260px drawer on mobile even if desktop was minimized */
+@media (max-width: 960px) {
+    body.mt-chatgpt.sidebar-mini {
+        --sidebar-width: 260px !important;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-sidebar-top {
+        justify-content: space-between;
+        padding: 0 12px 0 16px;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-brand,
+    body.mt-chatgpt.sidebar-mini .gpt-sidebar-search-btn span,
+    body.mt-chatgpt.sidebar-mini .gpt-nav-item span,
+    body.mt-chatgpt.sidebar-mini .gpt-sidebar-section,
+    body.mt-chatgpt.sidebar-mini .gpt-profile-meta,
+    body.mt-chatgpt.sidebar-mini .gpt-admin-btn span,
+    body.mt-chatgpt.sidebar-mini .gpt-login-label,
+    body.mt-chatgpt.sidebar-mini .gpt-profile-sub {
+        display: revert !important;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-sidebar-section {
+        display: flex !important;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-sidebar-search-btn,
+    body.mt-chatgpt.sidebar-mini .gpt-nav-item,
+    body.mt-chatgpt.sidebar-mini .gpt-footer-action-btn,
+    body.mt-chatgpt.sidebar-mini .gpt-account-link,
+    body.mt-chatgpt.sidebar-mini .gpt-login-btn {
+        width: 100%;
+        justify-content: flex-start;
+        padding: 0 12px;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-login-btn {
+        justify-content: center;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-login-icon {
+        display: none;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-profile-card {
+        align-items: stretch;
+        padding: 8px;
+    }
+
+    body.mt-chatgpt.sidebar-mini .gpt-profile-identity {
+        justify-content: flex-start;
+    }
+}
