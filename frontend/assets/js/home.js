@@ -1536,6 +1536,21 @@
             if (e.key === 'Escape' && body.classList.contains('sidebar-mobile-open')) {
                 closeMobileSidebar();
             }
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                e.preventDefault();
+                if (isMobile() && !body.classList.contains('sidebar-mobile-open')) {
+                    body.classList.add('sidebar-mobile-open');
+                    if (backdrop) backdrop.classList.add('open');
+                }
+                const searchBtn = document.getElementById('searchToggleBtn');
+                const pop = document.getElementById('searchPopover');
+                const input = document.getElementById('homeSearchInput');
+                if (searchBtn && pop && !pop.classList.contains('open')) {
+                    searchBtn.click();
+                } else if (input) {
+                    input.focus();
+                }
+            }
         });
     }
 
