@@ -384,13 +384,13 @@
 
         // Width Persistence & Minimized Icon-Rail Mode
         const MIN_W = 160;
-        const MAX_W = 380;
-        const DEFAULT_W = 260;
+        const MAX_W = 360;
+        const DEFAULT_W = 232;
 
         const applyWidth = (px) => {
             const clamped = Math.max(MIN_W, Math.min(MAX_W, Math.round(px)));
             document.body.style.setProperty('--mt-sb-width', `${clamped}px`);
-            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
+            try { localStorage.setItem('mt_sidebar_width_v2', String(clamped)); } catch { /* ignore */ }
         };
 
         const setMini = (on) => {
@@ -400,7 +400,7 @@
             if (on) {
                 document.body.style.setProperty('--mt-sb-width', '72px');
             } else {
-                const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                const sw = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
                 applyWidth(Number.isFinite(sw) ? sw : DEFAULT_W);
             }
         };
@@ -410,7 +410,7 @@
                 if (localStorage.getItem('mt_sidebar_mini') === '1') {
                     setMini(true);
                 } else {
-                    const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                    const sw = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
                     if (Number.isFinite(sw) && sw >= MIN_W && sw <= MAX_W) applyWidth(sw);
                 }
             } catch { /* ignore */ }

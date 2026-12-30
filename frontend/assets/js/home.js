@@ -1419,14 +1419,14 @@
 
         const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
         const MIN_WIDTH = 160;
-        const MAX_WIDTH = 380;
-        const DEFAULT_WIDTH = 260;
+        const MAX_WIDTH = 360;
+        const DEFAULT_WIDTH = 232;
 
         function applyDesktopWidth(px) {
             const clamped = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.round(px)));
             document.documentElement.style.setProperty('--sidebar-width', `${clamped}px`);
             body.style.setProperty('--sidebar-width', `${clamped}px`);
-            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
+            try { localStorage.setItem('mt_sidebar_width_v2', String(clamped)); } catch { /* ignore */ }
         }
 
         function setMiniMode(on) {
@@ -1436,7 +1436,7 @@
             if (on) {
                 body.style.setProperty('--sidebar-width', '72px');
             } else {
-                const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                const savedW = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
                 applyDesktopWidth(Number.isFinite(savedW) ? savedW : DEFAULT_WIDTH);
             }
         }
@@ -1447,7 +1447,7 @@
                 if (localStorage.getItem('mt_sidebar_mini') === '1') {
                     setMiniMode(true);
                 } else {
-                    const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                    const savedW = parseInt(localStorage.getItem('mt_sidebar_width_v2') || '', 10);
                     if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
                         applyDesktopWidth(savedW);
                     }

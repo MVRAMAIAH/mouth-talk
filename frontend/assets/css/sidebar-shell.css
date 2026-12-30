@@ -5,7 +5,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 body.mt-has-sidebar {
-    --mt-sb-width: 260px;
+    --mt-sb-width: 232px;
     padding-left: var(--mt-sb-width) !important;
     transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     overflow-x: hidden;
@@ -1108,4 +1108,82 @@ body.mt-has-sidebar.mt-sb-mini [data-tooltip]:focus-visible::after {
     body.mt-has-sidebar.mt-sb-mini [data-tooltip]::after {
         transition: none !important;
     }
+}
+
+/* ─── Slimmer Width (232px) + Larger Fonts & Icons ─── */
+.mt-sb-brand {
+    font-size: 1.14rem !important;
+}
+
+.mt-sb-brand-mark {
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.mt-sb-brand-mark svg {
+    width: 19px !important;
+    height: 19px !important;
+}
+
+.mt-sb-icon-btn svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.mt-sb-search-btn {
+    height: 42px !important;
+    font-size: 0.9rem !important;
+    gap: 10px !important;
+}
+
+.mt-sb-search-btn svg {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.mt-sb-item {
+    height: 42px !important;
+    font-size: 0.95rem !important;
+    gap: 12px !important;
+}
+
+.mt-sb-item svg,
+.mt-sb-login-icon {
+    width: 20px !important;
+    height: 20px !important;
+}
+
+.mt-sb-link {
+    height: 36px !important;
+    font-size: 0.9rem !important;
+}
+
+.mt-sb-label {
+    font-size: 0.7rem !important;
+}
+
+.mt-sb-profile-name {
+    font-size: 0.94rem !important;
+}
+
+.mt-sb-profile-sub {
+    font-size: 0.75rem !important;
+}
+
+.mt-sb-avatar {
+    width: 34px !important;
+    height: 34px !important;
+    font-size: 0.86rem !important;
+}
+
+.mt-sb-login-btn {
+    height: 42px !important;
+    font-size: 0.94rem !important;
+}
+
+body.mt-has-sidebar.mt-sb-mini .mt-sb-item svg,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-search-btn svg,
+body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon {
+    width: 22px !important;
+    height: 22px !important;
 }

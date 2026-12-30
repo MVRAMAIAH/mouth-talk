@@ -5,8 +5,8 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 body.mt-chatgpt {
-    --sidebar-bg: #000000;
-    --sidebar-width: 260px;
+    --sidebar-bg: #090909;
+    --sidebar-width: 232px;
     --ray-width: clamp(400px, 44vw, 600px);
 
     background-color: #121212;
@@ -201,8 +201,8 @@ body.mt-chatgpt.sidebar-collapsed .gpt-sidebar {
 }
 
 .gpt-brand-mark {
-    width: 28px;
-    height: 28px;
+    width: 32px;
+    height: 32px;
     border-radius: 8px;
     background: #1F1F1F;
     border: 1px solid rgba(30, 215, 96, 0.35);
@@ -211,6 +211,14 @@ body.mt-chatgpt.sidebar-collapsed .gpt-sidebar {
     place-items: center;
     flex-shrink: 0;
 }
+
+.gpt-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #FFFFFF;
+    font-family: var(--font-heading);
+    font-size: 1.14rem;
 
 .gpt-brand-dot {
     color: #1ED760;
@@ -1429,4 +1437,88 @@ body.mt-chatgpt .mt-popover {
     body.mt-chatgpt.sidebar-mini [data-tooltip]::after {
         transition: none !important;
     }
+}
+
+/* ─── Slimmer Width (232px) + Larger Fonts & Icons ─── */
+body.mt-chatgpt .gpt-brand {
+    font-size: 1.14rem;
+}
+
+body.mt-chatgpt .gpt-brand-mark .mt-icon {
+    width: 19px;
+    height: 19px;
+}
+
+body.mt-chatgpt .gpt-icon-btn .mt-icon {
+    width: 21px;
+    height: 21px;
+}
+
+body.mt-chatgpt .gpt-sidebar-search-btn {
+    height: 42px;
+    font-size: 0.9rem;
+    gap: 10px;
+}
+
+body.mt-chatgpt .gpt-sidebar-search-btn .mt-icon {
+    width: 20px;
+    height: 20px;
+}
+
+body.mt-chatgpt .gpt-nav-item {
+    height: 42px;
+    font-size: 0.95rem;
+    gap: 12px;
+}
+
+body.mt-chatgpt .gpt-nav-item .mt-icon,
+body.mt-chatgpt .gpt-login-icon {
+    width: 20px;
+    height: 20px;
+}
+
+body.mt-chatgpt .gpt-history-item {
+    height: 36px;
+    font-size: 0.9rem;
+}
+
+body.mt-chatgpt .gpt-section-label {
+    font-size: 0.7rem;
+}
+
+body.mt-chatgpt .gpt-profile-meta .mt-profile-name {
+    font-size: 0.94rem;
+}
+
+body.mt-chatgpt .gpt-profile-sub {
+    font-size: 0.75rem;
+}
+
+body.mt-chatgpt .gpt-avatar-wrap .mt-profile-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 0.86rem;
+}
+
+body.mt-chatgpt .gpt-account-link {
+    height: 39px;
+    font-size: 0.92rem;
+}
+
+body.mt-chatgpt .gpt-account-link .mt-icon {
+    width: 20px;
+    height: 20px;
+}
+
+body.mt-chatgpt .gpt-login-btn {
+    height: 42px;
+    font-size: 0.94rem;
+}
+
+body.mt-chatgpt.sidebar-mini .gpt-nav-item .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-sidebar-search-btn .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-account-link .mt-icon,
+body.mt-chatgpt.sidebar-mini .gpt-login-icon {
+    width: 22px;
+    height: 22px;
 }
