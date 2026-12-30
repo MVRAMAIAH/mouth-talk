@@ -20,6 +20,7 @@
         bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path>',
         plus: '<path d="M5 12h14"></path><path d="M12 5v14"></path>',
         user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle>',
+        login: '<path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" x2="3" y1="12" y2="12"></line>',
         logout: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" x2="9" y1="12" y2="12"></line>',
     };
 
@@ -145,9 +146,18 @@
         const collapseBtn = document.createElement('button');
         collapseBtn.type = 'button';
         collapseBtn.className = 'mt-sb-icon-btn';
-        collapseBtn.setAttribute('aria-label', 'Collapse sidebar');
+        collapseBtn.setAttribute('aria-label', 'Minimize or expand sidebar');
+        collapseBtn.title = 'Toggle sidebar';
         collapseBtn.appendChild(icon('sidebar'));
         top.append(brand, collapseBtn);
+
+        // Drag-to-resize width adjuster
+        const resizer = document.createElement('div');
+        resizer.className = 'mt-sb-resizer';
+        resizer.setAttribute('role', 'separator');
+        resizer.setAttribute('aria-orientation', 'vertical');
+        resizer.setAttribute('aria-label', 'Resize navigation bar');
+        resizer.title = 'Drag to resize (double-click to reset)';
 
         // Search Button
         const actions = document.createElement('div');
@@ -181,6 +191,7 @@
             const a = document.createElement('a');
             a.href = it.href;
             a.className = `mt-sb-item${it.active ? ' active' : ''}`;
+            a.title = it.label;
             if (it.active) a.setAttribute('aria-current', 'page');
             a.append(icon(it.icon, 'mt-sb-sm-svg'));
             const sp = document.createElement('span');
@@ -224,6 +235,7 @@
         const notifBtn = document.createElement('button');
         notifBtn.type = 'button';
         notifBtn.className = 'mt-sb-item';
+        notifBtn.title = 'Notifications';
         notifBtn.setAttribute('aria-expanded', 'false');
         notifBtn.append(icon('bell', 'mt-sb-sm-svg'));
         const notifLbl = document.createElement('span');
@@ -236,6 +248,7 @@
         const adminBtn = document.createElement('button');
         adminBtn.type = 'button';
         adminBtn.className = 'mt-sb-admin-btn';
+        adminBtn.title = 'Add Movie';
         adminBtn.append(icon('plus', 'mt-sb-sm-svg'));
         const adminLbl = document.createElement('span');
         adminLbl.textContent = 'Add Movie';
@@ -247,13 +260,19 @@
         const loginBtn = document.createElement('a');
         loginBtn.href = 'login.html';
         loginBtn.className = 'mt-sb-login-btn';
-        loginBtn.textContent = 'Login';
+        loginBtn.title = 'Login';
+        const loginIcon = icon('login', 'mt-sb-sm-svg mt-sb-login-icon');
+        const loginLbl = document.createElement('span');
+        loginLbl.className = 'mt-sb-login-label';
+        loginLbl.textContent = 'Login';
+        loginBtn.append(loginIcon, loginLbl);
 
         const profCard = document.createElement('div');
         profCard.className = 'mt-sb-profile-card';
         const profId = document.createElement('a');
         profId.href = 'profile.html';
         profId.className = 'mt-sb-profile-identity';
+        profId.title = 'Open Profile';
         const profAv = document.createElement('span');
         profAv.className = 'mt-sb-avatar';
         profAv.textContent = 'M';
@@ -264,24 +283,17 @@
         profName.textContent = 'Profile';
         const profSub = document.createElement('span');
         profSub.className = 'mt-sb-profile-sub';
-        profSub.textContent = 'View Profile';
+        profSub.textContent = 'Account';
         profMeta.append(profName, profSub);
         profId.append(profAv, profMeta);
 
         const profLinks = document.createElement('div');
         profLinks.className = 'mt-sb-profile-links';
-        const myProfLink = document.createElement('a');
-        myProfLink.href = 'profile.html';
-        myProfLink.className = `mt-sb-item${file === 'profile.html' ? ' active' : ''}`;
-        myProfLink.style.height = '34px';
-        myProfLink.append(icon('user', 'mt-sb-sm-svg'));
-        const mpLbl = document.createElement('span');
-        mpLbl.textContent = 'My Profile';
-        myProfLink.appendChild(mpLbl);
 
         const logoutBtn = document.createElement('button');
         logoutBtn.type = 'button';
         logoutBtn.className = 'mt-sb-item danger';
+        logoutBtn.title = 'Sign Out';
         logoutBtn.style.height = '34px';
         logoutBtn.append(icon('logout', 'mt-sb-sm-svg'));
         const loLbl = document.createElement('span');
@@ -298,11 +310,11 @@
             window.location.href = 'login.html';
         });
 
-        profLinks.append(myProfLink, logoutBtn);
+        profLinks.appendChild(logoutBtn);
         profCard.append(profId, profLinks);
         footer.append(notifBtn, adminBtn, loginBtn, profCard);
 
-        aside.append(top, actions, scroll, footer);
+        aside.append(top, resizer, actions, scroll, footer);
 
         // Search Popover
         const searchPop = document.createElement('div');
@@ -351,18 +363,86 @@
             notifBtn.setAttribute('aria-expanded', 'false');
         };
 
+        // Width Persistence & Minimized Icon-Rail Mode
+        const MIN_W = 160;
+        const MAX_W = 380;
+        const DEFAULT_W = 260;
+
+        const applyWidth = (px) => {
+            const clamped = Math.max(MIN_W, Math.min(MAX_W, Math.round(px)));
+            document.body.style.setProperty('--mt-sb-width', `${clamped}px`);
+            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
+        };
+
+        const setMini = (on) => {
+            document.body.classList.remove('mt-sb-collapsed');
+            document.body.classList.toggle('mt-sb-mini', Boolean(on));
+            try { localStorage.setItem('mt_sidebar_mini', on ? '1' : '0'); } catch { /* ignore */ }
+            if (on) {
+                document.body.style.setProperty('--mt-sb-width', '72px');
+            } else {
+                const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                applyWidth(Number.isFinite(sw) ? sw : DEFAULT_W);
+            }
+        };
+
+        if (!isMobile()) {
+            try {
+                if (localStorage.getItem('mt_sidebar_mini') === '1') {
+                    setMini(true);
+                } else {
+                    const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                    if (Number.isFinite(sw) && sw >= MIN_W && sw <= MAX_W) applyWidth(sw);
+                }
+            } catch { /* ignore */ }
+        }
+
         collapseBtn.addEventListener('click', () => {
             closePops();
             if (isMobile()) closeMobile();
-            else document.body.classList.add('mt-sb-collapsed');
+            else setMini(!document.body.classList.contains('mt-sb-mini'));
         });
         openBtn.addEventListener('click', () => {
             if (isMobile()) {
                 document.body.classList.add('mt-sb-mobile-open');
                 backdrop.classList.add('open');
             } else {
-                document.body.classList.remove('mt-sb-collapsed');
+                setMini(false);
             }
+        });
+
+        let dragging = false;
+        resizer.addEventListener('pointerdown', (e) => {
+            if (isMobile()) return;
+            dragging = true;
+            document.body.classList.add('mt-sb-resizing');
+            resizer.setPointerCapture(e.pointerId);
+            e.preventDefault();
+        });
+        resizer.addEventListener('pointermove', (e) => {
+            if (!dragging) return;
+            if (e.clientX < 130) {
+                document.body.classList.add('mt-sb-mini');
+                document.body.style.setProperty('--mt-sb-width', '72px');
+            } else {
+                document.body.classList.remove('mt-sb-mini');
+                applyWidth(e.clientX);
+            }
+        });
+        const stopDrag = () => {
+            if (!dragging) return;
+            dragging = false;
+            document.body.classList.remove('mt-sb-resizing');
+            try {
+                localStorage.setItem('mt_sidebar_mini', document.body.classList.contains('mt-sb-mini') ? '1' : '0');
+            } catch { /* ignore */ }
+        };
+        resizer.addEventListener('pointerup', stopDrag);
+        resizer.addEventListener('pointercancel', stopDrag);
+        resizer.addEventListener('dblclick', () => {
+            if (isMobile()) return;
+            setMini(false);
+            applyWidth(DEFAULT_W);
         });
         backdrop.addEventListener('click', () => { closeMobile(); closePops(); });
         aside.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => { if (isMobile()) closeMobile(); }));
@@ -571,6 +651,8 @@
                 profCard.style.display = 'flex';
                 const first = String(user.fullName || 'Member').trim().split(' ')[0];
                 profName.textContent = first;
+                profSub.textContent = user.email || user.phone || 'Open profile';
+                profId.title = user.email ? `${user.fullName || first} (${user.email})` : 'Open Profile';
                 profAv.replaceChildren();
                 const pic = safeUrl(user.picture);
                 if (pic) {

@@ -245,6 +245,14 @@
 
         const firstName = (user.fullName || 'Member').split(' ')[0];
         if (profileName) profileName.textContent = firstName;
+        const profileEmailEl = document.getElementById('navProfileEmail');
+        if (profileEmailEl) {
+            profileEmailEl.textContent = user.email || user.phone || 'Open profile';
+        }
+        const profileCardLink = document.getElementById('navProfileCardLink');
+        if (profileCardLink) {
+            profileCardLink.title = user.email ? `${user.fullName || firstName} (${user.email})` : 'Open Profile';
+        }
 
         if (profileAvatar) {
             profileAvatar.replaceChildren();
@@ -1407,11 +1415,45 @@
         const collapseBtn = document.getElementById('sidebarCollapseBtn');
         const openBtn = document.getElementById('sidebarOpenBtn');
         const backdrop = document.getElementById('sidebarBackdrop');
-        const newChatBtn = document.getElementById('sidebarNewChatBtn');
-        const promptForm = document.getElementById('gptPromptForm');
-        const promptInput = document.getElementById('gptPromptInput');
+        const resizer = document.getElementById('sidebarResizer');
 
         const isMobile = () => window.matchMedia('(max-width: 960px)').matches;
+        const MIN_WIDTH = 160;
+        const MAX_WIDTH = 380;
+        const DEFAULT_WIDTH = 260;
+
+        function applyDesktopWidth(px) {
+            const clamped = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, Math.round(px)));
+            document.documentElement.style.setProperty('--sidebar-width', `${clamped}px`);
+            body.style.setProperty('--sidebar-width', `${clamped}px`);
+            try { localStorage.setItem('mt_sidebar_width', String(clamped)); } catch { /* ignore */ }
+        }
+
+        function setMiniMode(on) {
+            body.classList.remove('sidebar-collapsed');
+            body.classList.toggle('sidebar-mini', Boolean(on));
+            try { localStorage.setItem('mt_sidebar_mini', on ? '1' : '0'); } catch { /* ignore */ }
+            if (on) {
+                body.style.setProperty('--sidebar-width', '72px');
+            } else {
+                const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                applyDesktopWidth(Number.isFinite(savedW) ? savedW : DEFAULT_WIDTH);
+            }
+        }
+
+        // Restore persisted sidebar width / mini icon-rail state on desktop
+        if (!isMobile()) {
+            try {
+                if (localStorage.getItem('mt_sidebar_mini') === '1') {
+                    setMiniMode(true);
+                } else {
+                    const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
+                    if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
+                        applyDesktopWidth(savedW);
+                    }
+                }
+            } catch { /* ignore */ }
+        }
 
         function closeMobileSidebar() {
             body.classList.remove('sidebar-mobile-open');
@@ -1420,10 +1462,11 @@
 
         if (collapseBtn) {
             collapseBtn.addEventListener('click', () => {
+                closeAllPopovers();
                 if (isMobile()) {
                     closeMobileSidebar();
                 } else {
-                    body.classList.add('sidebar-collapsed');
+                    setMiniMode(!body.classList.contains('sidebar-mini'));
                 }
             });
         }
@@ -1434,8 +1477,48 @@
                     body.classList.add('sidebar-mobile-open');
                     if (backdrop) backdrop.classList.add('open');
                 } else {
-                    body.classList.remove('sidebar-collapsed');
+                    setMiniMode(false);
                 }
+            });
+        }
+
+        // Drag-to-resize adjuster
+        if (resizer) {
+            let dragging = false;
+
+            resizer.addEventListener('pointerdown', (e) => {
+                if (isMobile() || body.classList.contains('ray-open')) return;
+                dragging = true;
+                body.classList.add('sidebar-resizing');
+                resizer.setPointerCapture(e.pointerId);
+                e.preventDefault();
+            });
+
+            resizer.addEventListener('pointermove', (e) => {
+                if (!dragging) return;
+                if (e.clientX < 130) {
+                    body.classList.add('sidebar-mini');
+                    body.style.setProperty('--sidebar-width', '72px');
+                } else {
+                    body.classList.remove('sidebar-mini');
+                    applyDesktopWidth(e.clientX);
+                }
+            });
+
+            const endDrag = () => {
+                if (!dragging) return;
+                dragging = false;
+                body.classList.remove('sidebar-resizing');
+                try {
+                    localStorage.setItem('mt_sidebar_mini', body.classList.contains('sidebar-mini') ? '1' : '0');
+                } catch { /* ignore */ }
+            };
+            resizer.addEventListener('pointerup', endDrag);
+            resizer.addEventListener('pointercancel', endDrag);
+            resizer.addEventListener('dblclick', () => {
+                if (isMobile()) return;
+                setMiniMode(false);
+                applyDesktopWidth(DEFAULT_WIDTH);
             });
         }
 
@@ -1453,37 +1536,6 @@
             if (e.key === 'Escape' && body.classList.contains('sidebar-mobile-open')) {
                 closeMobileSidebar();
             }
-        });
-
-        if (newChatBtn) {
-            newChatBtn.addEventListener('click', () => {
-                if (isMobile()) closeMobileSidebar();
-                const panel = document.querySelector('.ai-chat-panel');
-                const toggle = document.querySelector('.ai-chat-toggle');
-                const resetBtn = document.getElementById('aiChatNew');
-                if (resetBtn) resetBtn.click();
-                if (panel && !panel.classList.contains('active') && toggle) toggle.click();
-                if (promptInput) promptInput.value = '';
-            });
-        }
-
-        if (promptForm && promptInput) {
-            promptForm.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const val = promptInput.value.trim();
-                if (!val) {
-                    promptInput.focus();
-                    return;
-                }
-                sendPromptToAiChat(val);
-                promptInput.value = '';
-            });
-        }
-
-        document.querySelectorAll('[data-ai-prompt]').forEach((chip) => {
-            chip.addEventListener('click', () => {
-                sendPromptToAiChat(chip.getAttribute('data-ai-prompt'));
-            });
         });
     }
 
