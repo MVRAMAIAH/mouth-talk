@@ -5,7 +5,7 @@
    ═══════════════════════════════════════════════════════════════════════════ */
 
 body.mt-has-sidebar {
-    --mt-sb-width: 260px;
+    --mt-sb-width: 210px;
     padding-left: var(--mt-sb-width) !important;
     transition: padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     overflow-x: hidden;
@@ -801,7 +801,7 @@ body.mt-has-sidebar.mt-sb-collapsed .mt-sb-mobile-bar {
     }
 
     body.mt-has-sidebar.mt-sb-mini {
-        --mt-sb-width: 260px;
+        --mt-sb-width: 210px;
     }
 
     body.mt-has-sidebar {
@@ -1076,7 +1076,7 @@ body.mt-has-sidebar .mt-sb {
 /* Guarantee full readable 260px drawer on mobile even if desktop was minimized */
 @media (max-width: 960px) {
     body.mt-has-sidebar.mt-sb-mini {
-        --mt-sb-width: 260px !important;
+        --mt-sb-width: 210px !important;
     }
 
     body.mt-has-sidebar.mt-sb-mini .mt-sb-top {

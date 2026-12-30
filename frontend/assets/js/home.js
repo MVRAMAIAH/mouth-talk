@@ -1436,7 +1436,7 @@
         const isMobile = () => isMobileQuery.matches;
         const MIN_WIDTH = 160;
         const MAX_WIDTH = 380;
-        const DEFAULT_WIDTH = 260;
+        const DEFAULT_WIDTH = 210;
 
         function clearInlineWidth() {
             document.documentElement.style.removeProperty('--sidebar-width');
@@ -1479,12 +1479,9 @@
                 // Remove inline override so CSS @media (min-width: 961px) 84px rule controls cleanly
                 clearInlineWidth();
             } else {
-                const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
-                if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
-                    applyDesktopWidth(savedW, false);
-                } else {
-                    clearInlineWidth();
-                }
+                // Toggle always sticks cleanly to 210px expanded width
+                clearInlineWidth();
+                try { localStorage.removeItem('mt_sidebar_width'); } catch { /* ignore */ }
             }
         }
 
@@ -1500,12 +1497,8 @@
                 } else {
                     body.classList.remove('sidebar-mini', 'sidebar-collapsed');
                     syncToggleAttrs(false);
-                    const savedW = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
-                    if (Number.isFinite(savedW) && savedW >= MIN_WIDTH && savedW <= MAX_WIDTH) {
-                        applyDesktopWidth(savedW, false);
-                    } else {
-                        clearInlineWidth();
-                    }
+                    clearInlineWidth();
+                    localStorage.removeItem('mt_sidebar_width');
                 }
             } catch { /* ignore */ }
         }

@@ -368,7 +368,7 @@
         const isMobileNow = () => isMobileQuery.matches;
         const MIN_W = 160;
         const MAX_W = 380;
-        const DEFAULT_W = 260;
+        const DEFAULT_W = 210;
 
         const clearWidth = () => {
             document.body.style.removeProperty('--mt-sb-width');
@@ -404,12 +404,9 @@
             if (mini) {
                 clearWidth();
             } else {
-                const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
-                if (Number.isFinite(sw) && sw >= MIN_W && sw <= MAX_W) {
-                    applyWidth(sw, false);
-                } else {
-                    clearWidth();
-                }
+                // Toggle always sticks cleanly to 210px expanded width
+                clearWidth();
+                try { localStorage.removeItem('mt_sidebar_width'); } catch { /* ignore */ }
             }
         };
 
@@ -425,9 +422,8 @@
                 } else {
                     document.body.classList.remove('mt-sb-mini', 'mt-sb-collapsed');
                     syncToggle(false);
-                    const sw = parseInt(localStorage.getItem('mt_sidebar_width') || '', 10);
-                    if (Number.isFinite(sw) && sw >= MIN_W && sw <= MAX_W) applyWidth(sw, false);
-                    else clearWidth();
+                    clearWidth();
+                    localStorage.removeItem('mt_sidebar_width');
                 }
             } catch { /* ignore */ }
         };
