@@ -17,11 +17,10 @@
 
     <!-- Existing shared widget styles (preserved) -->
     <link rel="stylesheet" href="assets/css/global.css">
-    <link rel="stylesheet" href="assets/css/ai-chat.css?v=3">
-    <!-- Homepage Design System + ChatGPT Sidebar Shell -->
+    <!-- Homepage Design System + Left Sidebar + RAY Split Chat -->
     <link rel="stylesheet" href="assets/css/home.css?v=spfy5">
-    <link rel="stylesheet" href="assets/css/sidebar-shell.css?v=sb1">
-    <link rel="stylesheet" href="assets/css/home-chatgpt.css?v=spfy7">
+    <link rel="stylesheet" href="assets/css/sidebar-shell.css?v=sb2">
+    <link rel="stylesheet" href="assets/css/home-chatgpt.css?v=ray1">
 </head>
 
 <body class="mt-home mt-chatgpt">
@@ -242,9 +241,12 @@
                                     <path d="m12 5 7 7-7 7"></path>
                                 </svg>
                             </a>
-                            <a href="pages/login.html" class="mt-btn mt-btn-secondary" id="heroSecondaryCta">
-                                Join the Community
-                            </a>
+                            <button type="button" class="mt-btn mt-btn-secondary ray-trigger-btn" id="askRayBtn" aria-expanded="false" aria-controls="rayPanel">
+                                <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"></path>
+                                </svg>
+                                <span>ASK RAY</span>
+                            </button>
                         </div>
 
                         <!-- Curated Poster Stage (Centered Emerald Spark Kept) -->
@@ -413,12 +415,63 @@
         </div>
     </div>
 
+    <!-- RAY Split-Screen Chat Panel (ChatGPT Style) -->
+    <aside class="ray-panel" id="rayPanel" aria-label="RAY AI Film Guide" aria-hidden="true">
+        <div class="ray-header">
+            <div class="ray-title-group">
+                <span class="ray-dot" aria-hidden="true"></span>
+                <span class="ray-title">RAY</span>
+                <span class="ray-badge">AI Film Guide</span>
+            </div>
+            <div class="ray-header-actions">
+                <button type="button" class="ray-text-btn" id="rayNewChatBtn">New chat</button>
+                <button type="button" class="ray-icon-btn" id="rayCloseBtn" aria-label="Close RAY and restore page" title="Close (Esc)">
+                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="ray-messages" id="rayMessages" role="log" aria-live="polite">
+            <div class="ray-welcome" id="rayWelcome">
+                <div class="ray-welcome-mark" aria-hidden="true">R</div>
+                <h2 class="ray-welcome-title">Hey, I'm RAY.</h2>
+                <p class="ray-welcome-sub">Ask for movie recommendations, hidden gems, genres, or what to watch tonight.</p>
+                <div class="ray-starter-list">
+                    <button type="button" class="ray-starter" data-ray-prompt="Recommend the best suspense thrillers to watch tonight">Best suspense thrillers</button>
+                    <button type="button" class="ray-starter" data-ray-prompt="Suggest top-rated Telugu movies worth watching">Top Telugu picks</button>
+                    <button type="button" class="ray-starter" data-ray-prompt="I want a feel-good movie to watch with friends tonight">Feel-good movie night</button>
+                </div>
+            </div>
+        </div>
+
+        <form class="ray-composer-wrap" id="rayForm">
+            <div class="ray-composer">
+                <textarea
+                    id="rayInput"
+                    class="ray-input"
+                    rows="1"
+                    placeholder="Message RAY..."
+                    aria-label="Message RAY"
+                ></textarea>
+                <button type="submit" class="ray-send-btn" id="raySendBtn" aria-label="Send message to RAY">
+                    <svg class="mt-icon mt-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m5 12 7-7 7 7"></path>
+                        <path d="M12 19V5"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="ray-hint">Press Enter to send &middot; Shift+Enter for newline &middot; Esc to close</div>
+        </form>
+    </aside>
+
     <!-- Existing shared interactive scripts (preserved) -->
     <script src="assets/js/toast.js" defer></script>
     <script src="assets/js/admin.js" defer></script>
-    <script src="assets/js/ai-chat.js?v=3" defer></script>
     <!-- Homepage controller -->
-    <script src="assets/js/home.js?v=5" defer></script>
+    <script src="assets/js/home.js?v=6" defer></script>
 </body>
 
 </html>

@@ -1331,6 +1331,7 @@
         setupInfoModal();
         setupRevealAnimations();
         setupChatGptShell();
+        setupRaySplitChat();
         polishChatWidgetIcon();
 
         // Inject admin modal lazily when script is ready
@@ -1483,6 +1484,206 @@
             chip.addEventListener('click', () => {
                 sendPromptToAiChat(chip.getAttribute('data-ai-prompt'));
             });
+        });
+    }
+
+    // ─── RAY Split-Screen Chat (Movie Grid Shifts Left, Big Chat Opens Right) ──
+    function setupRaySplitChat() {
+        const trigger = document.getElementById('askRayBtn');
+        const panel = document.getElementById('rayPanel');
+        const closeBtn = document.getElementById('rayCloseBtn');
+        const newChatBtn = document.getElementById('rayNewChatBtn');
+        const form = document.getElementById('rayForm');
+        const input = document.getElementById('rayInput');
+        const sendBtn = document.getElementById('raySendBtn');
+        const messagesEl = document.getElementById('rayMessages');
+        if (!trigger || !panel || !form || !input || !messagesEl) return;
+
+        let rayHistory = [];
+        let isSending = false;
+        let sidebarWasCollapsed = false;
+
+        function autoResize() {
+            input.style.height = 'auto';
+            input.style.height = `${Math.min(input.scrollHeight, 180)}px`;
+        }
+
+        function openRay() {
+            if (document.body.classList.contains('ray-open')) {
+                input.focus();
+                return;
+            }
+            sidebarWasCollapsed = document.body.classList.contains('sidebar-collapsed');
+            document.body.classList.remove('sidebar-mobile-open');
+            document.getElementById('sidebarBackdrop')?.classList.remove('open');
+            document.body.classList.add('ray-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            panel.setAttribute('aria-hidden', 'false');
+            setTimeout(() => input.focus(), 180);
+        }
+
+        function closeRay() {
+            if (!document.body.classList.contains('ray-open')) return;
+            document.body.classList.remove('ray-open');
+            if (sidebarWasCollapsed) {
+                document.body.classList.add('sidebar-collapsed');
+            } else {
+                document.body.classList.remove('sidebar-collapsed');
+            }
+            trigger.setAttribute('aria-expanded', 'false');
+            panel.setAttribute('aria-hidden', 'true');
+            trigger.focus();
+        }
+
+        function resetRayChat() {
+            rayHistory = [];
+            messagesEl.replaceChildren();
+
+            const welcome = document.createElement('div');
+            welcome.className = 'ray-welcome';
+            welcome.id = 'rayWelcome';
+
+            const mark = document.createElement('div');
+            mark.className = 'ray-welcome-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = 'R';
+
+            const h = document.createElement('h2');
+            h.className = 'ray-welcome-title';
+            h.textContent = "Hey, I'm RAY.";
+
+            const sub = document.createElement('p');
+            sub.className = 'ray-welcome-sub';
+            sub.textContent = 'Ask for movie recommendations, hidden gems, genres, or what to watch tonight.';
+
+            const starters = document.createElement('div');
+            starters.className = 'ray-starter-list';
+            const prompts = [
+                { label: 'Best suspense thrillers', text: 'Recommend the best suspense thrillers to watch tonight' },
+                { label: 'Top Telugu picks', text: 'Suggest top-rated Telugu movies worth watching' },
+                { label: 'Feel-good movie night', text: 'I want a feel-good movie to watch with friends tonight' },
+            ];
+            for (const p of prompts) {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = 'ray-starter';
+                b.textContent = p.label;
+                b.addEventListener('click', () => sendMessage(p.text));
+                starters.appendChild(b);
+            }
+
+            welcome.append(mark, h, sub, starters);
+            messagesEl.appendChild(welcome);
+            input.value = '';
+            autoResize();
+            input.focus();
+        }
+
+        function appendRayMsg(role, text) {
+            document.getElementById('rayWelcome')?.remove();
+            const row = document.createElement('div');
+            row.className = `ray-msg ${role}`;
+
+            if (role === 'assistant') {
+                const av = document.createElement('div');
+                av.className = 'ray-msg-av';
+                av.setAttribute('aria-hidden', 'true');
+                av.textContent = 'R';
+                row.appendChild(av);
+            }
+
+            const bubble = document.createElement('div');
+            bubble.className = 'ray-msg-bubble';
+            bubble.textContent = text;
+            row.appendChild(bubble);
+
+            messagesEl.appendChild(row);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            return row;
+        }
+
+        function showTyping() {
+            document.getElementById('rayWelcome')?.remove();
+            const row = document.createElement('div');
+            row.className = 'ray-msg assistant';
+            const av = document.createElement('div');
+            av.className = 'ray-msg-av';
+            av.setAttribute('aria-hidden', 'true');
+            av.textContent = 'R';
+            const dots = document.createElement('div');
+            dots.className = 'ray-typing';
+            dots.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
+            row.append(av, dots);
+            messagesEl.appendChild(row);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+            return row;
+        }
+
+        async function sendMessage(rawText) {
+            if (isSending) return;
+            const text = String(rawText || '').trim();
+            if (!text) return;
+
+            openRay();
+            rayHistory.push({ role: 'user', content: text });
+            appendRayMsg('user', text);
+            input.value = '';
+            autoResize();
+
+            const typingEl = showTyping();
+            isSending = true;
+            if (sendBtn) sendBtn.disabled = true;
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ messages: rayHistory }),
+                });
+                const data = await res.json();
+                typingEl.remove();
+
+                if (!res.ok || data.error) {
+                    appendRayMsg('error', data.error || 'Something went wrong. Please try again.');
+                } else {
+                    rayHistory.push({ role: 'assistant', content: data.reply });
+                    appendRayMsg('assistant', data.reply);
+                }
+            } catch {
+                typingEl.remove();
+                appendRayMsg('error', 'Network error. Please check your connection and try again.');
+            } finally {
+                isSending = false;
+                if (sendBtn) sendBtn.disabled = false;
+                input.focus();
+            }
+        }
+
+        trigger.addEventListener('click', openRay);
+        closeBtn?.addEventListener('click', closeRay);
+        newChatBtn?.addEventListener('click', resetRayChat);
+
+        input.addEventListener('input', autoResize);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage(input.value);
+            }
+        });
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            sendMessage(input.value);
+        });
+
+        panel.querySelectorAll('[data-ray-prompt]').forEach((btn) => {
+            btn.addEventListener('click', () => sendMessage(btn.getAttribute('data-ray-prompt')));
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && document.body.classList.contains('ray-open')) {
+                closeRay();
+            }
         });
     }
 
