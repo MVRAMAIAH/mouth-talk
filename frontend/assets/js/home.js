@@ -8,17 +8,6 @@
 (function () {
     'use strict';
 
-    // ─── Category Registry (strictly matches existing app pages) ──────────
-    const CATEGORIES = [
-        { key: 'tollywood',  name: 'Telugu Cinema', sub: 'Tollywood',   href: 'pages/tolly.html',      wide: true  },
-        { key: 'bollywood',  name: 'Bollywood',     sub: 'Hindi Cinema', href: 'pages/hindi.html',     wide: false },
-        { key: 'hollywood',  name: 'Hollywood',     sub: 'International', href: 'pages/hollywood.html', wide: false },
-        { key: 'kollywood',  name: 'Kollywood',     sub: 'Tamil Cinema', href: 'pages/kollywood.html', wide: false },
-        { key: 'mollywood',  name: 'Mollywood',     sub: 'Malayalam',   href: 'pages/mollywood.html',  wide: false },
-        { key: 'sandalwood', name: 'Sandalwood',    sub: 'Kannada',     href: 'pages/sandalwood.html', wide: false },
-        { key: 'webseries',  name: 'Web Series',    sub: 'Episodic',    href: 'pages/webseries.html',  wide: false },
-    ];
-
     const CATEGORY_LABELS = {
         tollywood: 'Telugu',
         bollywood: 'Bollywood',
@@ -1311,46 +1300,6 @@
         container.appendChild(grid);
     }
 
-    // ─── Discover More Categories Bento ───────────────────────────────────
-    function renderCategories(movies) {
-        const grid = document.getElementById('categoriesGrid');
-        if (!grid) return;
-        grid.replaceChildren();
-
-        const counts = new Map();
-        for (const m of movies) {
-            const c = String(m.category || '').toLowerCase();
-            counts.set(c, (counts.get(c) || 0) + 1);
-        }
-
-        for (const cat of CATEGORIES) {
-            const card = document.createElement('a');
-            card.className = `mt-cat-card${cat.wide ? ' wide' : ''}`;
-            card.href = cat.href;
-
-            const info = document.createElement('div');
-            const name = document.createElement('div');
-            name.className = 'mt-cat-name';
-            name.textContent = cat.name;
-
-            const count = counts.get(cat.key) || 0;
-            const sub = document.createElement('div');
-            sub.className = 'mt-cat-sub';
-            sub.textContent = count > 0
-                ? `${cat.sub} · ${count} ${count === 1 ? 'film' : 'films'}`
-                : `${cat.sub} · Browse catalogue`;
-
-            info.append(name, sub);
-
-            const arrow = document.createElement('span');
-            arrow.className = 'mt-cat-arrow';
-            arrow.appendChild(createIcon('arrowRight', 'mt-icon mt-icon-sm'));
-
-            card.append(info, arrow);
-            grid.appendChild(card);
-        }
-    }
-
     // ─── Footer Info Modal (Privacy / Terms / Contact) ────────────────────
     function setupInfoModal() {
         const backdrop = document.getElementById('infoModalBackdrop');
@@ -1553,7 +1502,6 @@
         renderHeroStage(allMovies);
         renderTrending(allMovies);
         renderSidebarMovies(allMovies);
-        renderCategories(allMovies);
         await renderReviews(reviewsList);
     }
 
