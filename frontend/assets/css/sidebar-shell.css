@@ -933,3 +933,40 @@ body.mt-has-sidebar.mt-sb-mini .mt-sb-login-icon {
     width: 21px !important;
     height: 21px !important;
 }
+
+/* ─── Larger Sidebar Fonts ─── */
+.mt-sb-brand {
+    font-size: 1.22rem !important;
+}
+
+.mt-sb-search-btn {
+    height: 44px !important;
+    font-size: 0.95rem !important;
+}
+
+.mt-sb-item {
+    height: 44px !important;
+    font-size: 1.02rem !important;
+}
+
+.mt-sb-label {
+    font-size: 0.78rem !important;
+}
+
+.mt-sb-link {
+    height: 39px !important;
+    font-size: 0.98rem !important;
+}
+
+.mt-sb-profile-name {
+    font-size: 1rem !important;
+}
+
+.mt-sb-profile-sub {
+    font-size: 0.82rem !important;
+}
+
+.mt-sb-login-btn {
+    height: 45px !important;
+    font-size: 1rem !important;
+}

@@ -1238,3 +1238,82 @@ body.mt-chatgpt.sidebar-mini .gpt-login-icon {
     width: 21px;
     height: 21px;
 }
+
+/* ─── Larger Sidebar Fonts + Clean Centered Hero Card Rating ─── */
+body.mt-chatgpt .gpt-brand {
+    font-size: 1.22rem;
+}
+
+body.mt-chatgpt .gpt-sidebar-search-btn {
+    height: 44px;
+    font-size: 0.95rem;
+}
+
+body.mt-chatgpt .gpt-nav-item {
+    height: 44px;
+    font-size: 1.02rem;
+}
+
+body.mt-chatgpt .gpt-section-label {
+    font-size: 0.78rem;
+}
+
+body.mt-chatgpt .gpt-history-item {
+    height: 39px;
+    font-size: 0.98rem;
+}
+
+body.mt-chatgpt .gpt-profile-meta .mt-profile-name {
+    font-size: 1rem;
+}
+
+body.mt-chatgpt .gpt-profile-sub {
+    font-size: 0.82rem;
+}
+
+body.mt-chatgpt .gpt-account-link {
+    height: 41px;
+    font-size: 0.98rem;
+}
+
+body.mt-chatgpt .gpt-login-btn {
+    height: 45px;
+    font-size: 1rem;
+}
+
+/* Remove name/year caption underneath the centered hero card */
+body.mt-chatgpt #heroCaption {
+    display: none !important;
+}
+
+/* Average star rating badge at top-right of the centered hero movie card */
+.mt-stage-rating-pill {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 7;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.88);
+    border: 1px solid rgba(230, 184, 92, 0.48);
+    color: #E6B85C;
+    font-size: 0.76rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.mt-stage-rating-pill .mt-icon {
+    width: 13px;
+    height: 13px;
+}
+
+body.mt-home .mt-stage-card[data-offset="0"] .mt-stage-rating-pill {
+    opacity: 1;
+}

@@ -637,6 +637,18 @@
             overlay.append(chip, name);
             card.append(overlay, createBorderSpark());
 
+            const ratingInfo = movieRatings.get(movie.id) || movieRatings.get(String(movie.id));
+            if (ratingInfo && ratingInfo.count > 0) {
+                const ratingPill = document.createElement('span');
+                ratingPill.className = 'mt-stage-rating-pill';
+                ratingPill.setAttribute('aria-label', `Average rating ${ratingInfo.avg.toFixed(1)} out of 5`);
+                ratingPill.appendChild(createIcon('star', 'mt-icon mt-icon-sm', 'currentColor'));
+                const rText = document.createElement('span');
+                rText.textContent = ratingInfo.avg.toFixed(1);
+                ratingPill.appendChild(rText);
+                card.appendChild(ratingPill);
+            }
+
             card.addEventListener('click', () => {
                 if (idx === activeSlide) {
                     window.location.href = `pages/movie.html?id=${encodeURIComponent(movie.id)}`;
@@ -693,8 +705,11 @@
             }
 
             const caption = document.getElementById('heroCaption');
-            if (!caption) return;
-            caption.replaceChildren();
+            if (caption) {
+                caption.replaceChildren();
+                caption.style.display = 'none';
+            }
+            return;
 
             const titleLink = document.createElement('a');
             titleLink.className = 'mt-stage-caption-title';
