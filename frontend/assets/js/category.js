@@ -525,30 +525,17 @@
         }
     }
 
-    // ─── Render Hero Metadata & Switch Pills ──────────────────────────────
+    // ─── Render Hero Metadata ─────────────────────────────────────────────
     function hydrateHeroMeta() {
         const bg = document.getElementById('catHeroBg');
         const titleEl = document.getElementById('catHeroTitle');
         const descEl = document.getElementById('catHeroDesc');
         const crumbEl = document.getElementById('catBreadcrumbName');
-        const switchRow = document.getElementById('catSwitchRow');
 
         if (bg) bg.style.backgroundImage = `url("${activeMeta.img}")`;
         if (titleEl) titleEl.textContent = activeMeta.title;
         if (descEl) descEl.textContent = activeMeta.subtitle;
         if (crumbEl) crumbEl.textContent = activeMeta.title;
-
-        if (switchRow) {
-            switchRow.replaceChildren();
-            for (const c of CATEGORIES) {
-                const a = document.createElement('a');
-                a.href = c.href;
-                a.className = `mt-switch-pill${c.key === activeKey ? ' active' : ''}`;
-                if (c.key === activeKey) a.setAttribute('aria-current', 'page');
-                a.textContent = c.pill;
-                switchRow.appendChild(a);
-            }
-        }
     }
 
     // ─── Render Category Movies Grid ──────────────────────────────────────
