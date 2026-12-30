@@ -3,8 +3,8 @@
    1. Ranks movies strictly by MOST REVIEWS (reviewCount DESC, avgRating & likes tiebreak).
       Every movie card displays its poster, review count pill, and average rating pill.
    2. Clicking any movie card opens an inline panel showing that film's:
-      - Top Rated Reviews (rating DESC, likes DESC)
-      - Most Liked Reviews (likes DESC, rating DESC)
+      - Most Liked Reviews (likes DESC, replies DESC, rating DESC)
+      - Most Replied Reviews (replies DESC, likes DESC, rating DESC)
    3. Also recommends reviews from movies in the user's category
       (user.motherTongue cinema industry, user.badge tribe, favourite actors/directors,
       and categories of films he has previously reviewed), with small movie poster icons.
@@ -571,7 +571,7 @@
 
             kicker.textContent = isLoggedIn ? 'Most Reviewed & Your Category' : 'Most Reviewed Movies';
             title.textContent = 'Reviews';
-            desc.textContent = 'Movies ranked by review count with average rating. Click any movie card to view its Top Rated and Most Liked reviews.';
+            desc.textContent = 'Movies ranked by review count with average rating. Click any movie card to view its Most Liked and Most Replied reviews.';
 
             metaPills.replaceChildren();
             if (langLabel) {
@@ -628,7 +628,7 @@
                 h2.textContent = 'Most Reviewed Movies';
                 const sub = document.createElement('p');
                 sub.className = 'mt-rf-section-sub';
-                sub.textContent = 'Ordered by number of reviews. Click any movie card to read its Top Rated and Most Liked reviews.';
+                sub.textContent = 'Ordered by number of reviews. Click any movie card to read its Most Liked and Most Replied reviews.';
                 left.append(h2, sub);
                 head.appendChild(left);
                 sec.appendChild(head);
