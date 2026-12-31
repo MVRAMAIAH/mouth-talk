@@ -51,12 +51,12 @@ button:active, .btn:active, .nav-item:active, .clickable:active {
 }
 
 .nav-item.active {
-    color: var(--mt-primary, #FF073A);
+    color: var(--mt-primary, #1ED760);
 }
 
 .nav-item.active span.icon {
     transform: translateY(-2px);
-    filter: drop-shadow(0 0 8px var(--mt-primary, #FF073A));
+    filter: drop-shadow(0 0 8px var(--mt-primary, #1ED760));
 }
 
 /* --- Mobile Notifications --- */
@@ -69,8 +69,8 @@ button:active, .btn:active, .nav-item:active, .clickable:active {
         width: 90%;
         max-height: 70vh;
         z-index: var(--z-dropdown, 2200);
-        border: 1px solid var(--mt-primary, #FF073A);
-        box-shadow: 0 0 40px rgba(255, 7, 58, 0.2);
+        border: 1px solid #333333;
+        box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
         animation: beastSlideUp 0.3s ease-out forwards;
     }
 
