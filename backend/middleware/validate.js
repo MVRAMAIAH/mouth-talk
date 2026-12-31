@@ -53,6 +53,8 @@ const movieRules = [
         .isIn(['tollywood', 'kollywood', 'sandalwood', 'mollywood', 'bollywood', 'hollywood', 'webseries'])
         .withMessage('Invalid category'),
     body('poster').trim().notEmpty().withMessage('Poster URL is required'),
+    body('genres').optional().isArray({ max: 20 }).withMessage('Genres must be an array of up to 20 tags'),
+    body('genres.*').optional().isString().trim().isLength({ min: 1, max: 40 }).withMessage('Each genre tag must be 1-40 characters'),
     handleValidation,
 ];
 

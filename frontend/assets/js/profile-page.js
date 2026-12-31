@@ -12,10 +12,10 @@
     'use strict';
 
     const TRIBE_NAMES = {
-        rocky: 'Rocky',
-        ram: 'Ram',
-        shivaji: 'Shivaji',
-        anil: 'Anil',
+        rocky: 'Action',
+        ram: 'Love',
+        shivaji: 'Period',
+        anil: 'Family',
     };
 
     const CATEGORY_LABELS = {

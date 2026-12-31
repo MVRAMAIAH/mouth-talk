@@ -24,18 +24,18 @@
     };
 
     const TRIBES = [
-        { key: '',        label: 'All Tribes' },
-        { key: 'rocky',   label: 'Rocky' },
-        { key: 'ram',     label: 'Ram' },
-        { key: 'shivaji', label: 'Shivaji' },
-        { key: 'anil',    label: 'Anil' },
+        { key: '',        label: 'All Categories' },
+        { key: 'anil',    label: 'Family' },
+        { key: 'ram',     label: 'Love' },
+        { key: 'shivaji', label: 'Period' },
+        { key: 'rocky',   label: 'Action' },
     ];
 
     const TRIBE_NAMES = {
-        rocky: 'Rocky',
-        ram: 'Ram',
-        shivaji: 'Shivaji',
-        anil: 'Anil',
+        rocky: 'Action',
+        ram: 'Love',
+        shivaji: 'Period',
+        anil: 'Family',
     };
 
     const INFO_COPY = {

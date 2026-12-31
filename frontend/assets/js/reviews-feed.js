@@ -32,10 +32,10 @@
     };
 
     const BADGE_LABELS = {
-        rocky: 'Rocky',
-        ram: 'Ram',
-        shivaji: 'Shivaji',
-        anil: 'Anil',
+        rocky: 'Action',
+        ram: 'Love',
+        shivaji: 'Period',
+        anil: 'Family',
     };
 
     const LANGUAGE_TO_CATEGORY = [

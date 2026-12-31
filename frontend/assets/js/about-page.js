@@ -17,10 +17,10 @@
     };
 
     const BADGE_LABELS = {
-        rocky: 'Mass & Action',
-        ram: 'Storyteller',
-        shivaji: 'Emotion & Craft',
-        anil: 'Entertainer',
+        rocky: 'Action',
+        ram: 'Love',
+        shivaji: 'Period',
+        anil: 'Family',
     };
 
     const INFO_COPY = {

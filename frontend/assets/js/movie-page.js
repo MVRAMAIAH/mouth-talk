@@ -22,10 +22,10 @@
     };
 
     const BADGE_LABELS = {
-        rocky: 'Mass & Action',
-        ram: 'Storyteller',
-        shivaji: 'Emotion & Craft',
-        anil: 'Entertainer',
+        rocky: 'Action',
+        ram: 'Love',
+        shivaji: 'Period',
+        anil: 'Family',
     };
 
     const INFO_COPY = {
@@ -756,6 +756,17 @@
             yrTag.className = 'mt-meta-pill neutral';
             yrTag.textContent = yearStr;
             tags.appendChild(yrTag);
+        }
+
+        if (Array.isArray(movie.genres) && movie.genres.length > 0) {
+            for (const g of movie.genres) {
+                const label = String(g || '').trim();
+                if (!label) continue;
+                const gTag = document.createElement('span');
+                gTag.className = 'mt-meta-pill neutral';
+                gTag.textContent = label;
+                tags.appendChild(gTag);
+            }
         }
 
         const titleEl = document.createElement('h1');

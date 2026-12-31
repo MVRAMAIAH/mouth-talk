@@ -104,7 +104,21 @@ router.post('/', authMiddleware, requireAdmin, movieRules, async (req, res) => {
     const reqId = generateId().substring(0, 6);
     console.time(`[Movies] POST /api/movies - ${reqId}`);
     try {
-        const movieData = req.body;
+        const movieData = { ...req.body };
+        if (Array.isArray(movieData.genres)) {
+            const seen = new Set();
+            movieData.genres = movieData.genres
+                .map((g) => String(g || '').trim())
+                .filter((g) => {
+                    if (!g) return false;
+                    const key = g.toLowerCase();
+                    if (seen.has(key)) return false;
+                    seen.add(key);
+                    return true;
+                });
+        } else {
+            delete movieData.genres;
+        }
         const { id, title, category } = movieData;
 
         if (hasDb()) {
