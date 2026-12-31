@@ -56,12 +56,13 @@
     "createdAt": "2026-04-18T06:10:46.416Z",
     "director": "mv ramaiah",
     "music": "none",
-    "poster": "WhatsApp_Image_2026-04-18_at_10.11.23_AM.jpeg",
+    "poster": "PIC_-LATEST.jpeg",
     "producer": "none",
     "synopsis": "a short fim on internal emotions",
     "title": "anthargatha",
     "trailer": "https://www.youtube.com/embed/VGKpDVfBm1M?si=XhzhCHtwWljZ_Hjf",
-    "updatedAt": "2026-05-29T09:33:23.324Z"
+    "updatedAt": "2026-05-29T09:33:23.324Z",
+    "genres": []
   },
   {
     "_id": "6a19090f02d4fa38e97e5406",
@@ -77,7 +78,14 @@
     "synopsis": "In 1980s rural Andhra Pradesh, A spirited villager unites his community through sports to defend their pride against a powerful rival.",
     "title": "peddi",
     "trailer": "https://www.youtube.com/embed/sF2dj7ycZvA?si=DlOxwU7suJZOy_B9",
-    "updatedAt": "2026-05-29T03:33:35.056Z"
+    "updatedAt": "2026-05-29T03:33:35.056Z",
+    "genres": [
+      "Action",
+      "Sports",
+      "Musical",
+      "Romance",
+      "Comedy"
+    ]
   },
   {
     "_id": "69a1ddcb645e91569eaf23f7",

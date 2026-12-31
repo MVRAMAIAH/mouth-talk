@@ -1081,7 +1081,7 @@
 
         if (!userName) { errEl.textContent = 'Please enter your name.'; return; }
         if (selectedRating === 0) { errEl.textContent = 'Please select a star rating.'; return; }
-        if (text.length < 10) { errEl.textContent = 'Review must be at least 10 characters.'; return; }
+        if (text.length < 1) { errEl.textContent = 'Please enter your review.'; return; }
 
         btn.disabled = true;
         btn.textContent = 'Posting...';

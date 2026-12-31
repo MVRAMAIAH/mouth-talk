@@ -1091,7 +1091,7 @@ body.mt-has-sidebar .mt-sb {
 /* Guarantee full readable 260px drawer on mobile even if desktop was minimized */
 @media (max-width: 960px) {
     body.mt-has-sidebar.mt-sb-mini {
-        --mt-sb-width: 270px !important;
+        --mt-sb-width: min(270px, 86vw) !important;
     }
 
     body.mt-has-sidebar.mt-sb-mini .mt-sb-top {
@@ -1556,6 +1556,41 @@ body.mt-has-sidebar.mt-sb-ray-open .mt-sb-ray-panel {
 
     .mt-sb-ray-panel {
         width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
         border-left: none;
+    }
+
+    .mt-sb-ray-input,
+    .mt-sb-search-input {
+        font-size: 16px;
+    }
+
+    .mt-sb-ray-composer-wrap {
+        padding: 10px 12px max(14px, env(safe-area-inset-bottom));
+    }
+}
+
+/* Mobile safety against horizontal overflow and tiny form inputs */
+@media (max-width: 640px) {
+    html,
+    body.mt-has-sidebar {
+        overflow-x: clip;
+    }
+
+    body.mt-has-sidebar main,
+    body.mt-has-sidebar .mt-review-card,
+    body.mt-has-sidebar .mt-rev-card,
+    body.mt-has-sidebar .mt-rm-card,
+    body.mt-has-sidebar .mt-movie-card {
+        min-width: 0;
+        word-wrap: break-word;
+        overflow-wrap: break-word;
+    }
+
+    body.mt-has-sidebar input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+    body.mt-has-sidebar textarea,
+    body.mt-has-sidebar select {
+        font-size: 16px;
     }
 }

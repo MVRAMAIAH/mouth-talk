@@ -1086,7 +1086,13 @@ body.mt-chatgpt.ray-open .ray-panel {
 
     .ray-panel {
         width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
         border-left: none;
+    }
+
+    .ray-input {
+        font-size: 16px;
     }
 
     .gpt-sidebar {
@@ -1148,15 +1154,53 @@ body.mt-chatgpt.ray-open .ray-panel {
     }
 
     body.mt-chatgpt .mt-stage-wrap {
-        padding: 0 12px;
+        padding: 0 10px;
+        overflow: hidden;
     }
 
     body.mt-chatgpt .mt-stage {
-        height: 310px;
+        height: 292px;
     }
 
     body.mt-chatgpt .mt-stage-card {
-        width: 176px;
+        width: 162px;
+    }
+
+    body.mt-chatgpt .mt-stage-card[data-offset="-1"] {
+        transform: translateX(-114px) scale(0.82);
+    }
+
+    body.mt-chatgpt .mt-stage-card[data-offset="1"] {
+        transform: translateX(114px) scale(0.82);
+    }
+
+    body.mt-chatgpt .mt-stage-card[data-offset="-2"],
+    body.mt-chatgpt .mt-stage-card[data-offset="2"] {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+@media (max-width: 420px) {
+    body.mt-chatgpt .mt-stage {
+        height: 256px;
+    }
+
+    body.mt-chatgpt .mt-stage-card {
+        width: 138px;
+    }
+
+    body.mt-chatgpt .mt-stage-card[data-offset="-1"] {
+        transform: translateX(-98px) scale(0.8);
+    }
+
+    body.mt-chatgpt .mt-stage-card[data-offset="1"] {
+        transform: translateX(98px) scale(0.8);
+    }
+
+    body.mt-chatgpt .mt-stage-nav {
+        width: 34px;
+        height: 34px;
     }
 }
 
@@ -1447,7 +1491,7 @@ body.mt-chatgpt.sidebar-mini .gpt-sidebar-scroll {
 /* Guarantee full readable 260px drawer on mobile even if desktop was minimized */
 @media (max-width: 960px) {
     body.mt-chatgpt.sidebar-mini {
-        --sidebar-width: 270px !important;
+        --sidebar-width: min(270px, 86vw) !important;
     }
 
     body.mt-chatgpt.sidebar-mini .gpt-sidebar-top {

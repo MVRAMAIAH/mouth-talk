@@ -95,7 +95,7 @@ function injectAdminModal() {
                 <span class="close-btn" onclick="closeModal()">&times;</span>
             </div>
             <form id="addMovieForm">
-                <div style="display: flex; gap: 15px;">
+                <div class="mt-admin-row">
                     <div class="form-group" style="flex: 1;">
                         <label>Movie ID (slug)</label>
                         <input type="text" id="movieId" class="premium-input" placeholder="e.g. hit3" required>
@@ -131,15 +131,15 @@ function injectAdminModal() {
                 </div>
                 <div class="form-group">
                     <label>Poster (Upload File OR Paste URL)</label>
-                    <div style="display: flex; gap: 10px; align-items: center;">
+                    <div class="mt-admin-row mt-admin-poster-row">
                         <input type="file" id="moviePosterFile" accept="image/*" class="premium-input" style="flex: 1; padding: 8px;">
-                        <span style="color: #aaa; font-size: 12px;">OR</span>
+                        <span class="mt-admin-or">OR</span>
                         <input type="text" id="moviePoster" class="premium-input" placeholder="Paste image URL" style="flex: 1;">
                     </div>
                     <div id="uploadStatus" style="color: #B3B3B3; font-size: 12px; margin-top: 6px; display: none;">Uploading...</div>
                     <img id="posterPreview" style="max-width: 100%; max-height: 200px; margin-top: 10px; display: none; border: 1px solid #333333; border-radius: 8px;" alt="Poster Preview">
                 </div>
-                <div style="display: flex; gap: 15px;">
+                <div class="mt-admin-row">
                     <div class="form-group" style="flex: 1;">
                         <label>Actor</label>
                         <input type="text" id="movieActor" class="premium-input">
@@ -149,7 +149,7 @@ function injectAdminModal() {
                         <input type="text" id="movieActress" class="premium-input">
                     </div>
                 </div>
-                <div style="display: flex; gap: 15px;">
+                <div class="mt-admin-row">
                     <div class="form-group" style="flex: 1;">
                         <label>Director</label>
                         <input type="text" id="movieDirector" class="premium-input">
@@ -357,6 +357,42 @@ function injectAdminModal() {
         .submit-btn {
             width: 100%;
             margin-top: 20px;
+        }
+        .mt-admin-row {
+            display: flex;
+            gap: 15px;
+        }
+        .mt-admin-poster-row {
+            gap: 10px;
+            align-items: center;
+        }
+        .mt-admin-or {
+            color: #9A9A9A;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+        @media (max-width: 560px) {
+            .modal-content {
+                width: 96%;
+                padding: 20px 16px;
+                max-height: 92dvh;
+                border-radius: 14px;
+            }
+            .mt-admin-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .mt-admin-poster-row {
+                gap: 8px;
+                align-items: stretch;
+            }
+            .mt-admin-or {
+                text-align: center;
+            }
+            .mt-genre-custom-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
         }
         .edit-overlay {
             /* Handled globally via premium-buttons.css */
