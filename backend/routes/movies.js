@@ -195,12 +195,32 @@ router.delete('/:id', authMiddleware, requireAdmin, async (req, res) => {
                 getCategoryCollection(cat).deleteOne({ id })
             );
             await Promise.all(promises);
+
+            // Cascade delete reviews, comments, and reactions belonging to the deleted movie
+            const reviewsCollection = getCollection('reviews');
+            const commentsCollection = getCollection('comments');
+            const reactionsCollection = getCollection('reactions');
+            if (reviewsCollection) {
+                const movieReviews = await reviewsCollection.find({ movieId: id }, { projection: { _id: 1 } }).toArray();
+                const reviewIds = movieReviews.map((r) => String(r._id));
+                if (reviewIds.length > 0) {
+                    if (commentsCollection) await commentsCollection.deleteMany({ reviewId: { $in: reviewIds } });
+                    if (reactionsCollection) await reactionsCollection.deleteMany({ reviewId: { $in: reviewIds } });
+                    await reviewsCollection.deleteMany({ movieId: id });
+                }
+            }
             console.timeEnd(`[Movies] MongoDB_DeleteAll - ${reqId}`);
         }
 
         const movies = await readJSON('movies.json');
         const updatedMovies = movies.filter(m => m.id !== id);
         await writeJSON('movies.json', updatedMovies);
+
+        const localReviews = await readJSON('reviews.json');
+        const remainingReviews = localReviews.filter(r => String(r.movieId || '') !== String(id));
+        if (remainingReviews.length !== localReviews.length) {
+            await writeJSON('reviews.json', remainingReviews);
+        }
 
         console.timeEnd(`[Movies] DELETE /api/movies/:id - ${reqId}`);
         console.log(`🗑️ Movie deleted: ${id} by admin`);
