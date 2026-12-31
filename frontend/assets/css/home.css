@@ -1752,18 +1752,14 @@ body.mt-home .mt-stage-card[data-offset="0"] .mt-border-spark rect {
 
 /* Upper Editorial CTA Strip */
 .mt-footer-cta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    padding-bottom: 24px;
-    margin-bottom: 24px;
+    display: block;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
     border-bottom: 1px solid #1F1F1F;
-    flex-wrap: wrap;
 }
 
 .mt-footer-cta-copy {
-    max-width: 520px;
+    max-width: 640px;
 }
 
 .mt-footer-eyebrow {

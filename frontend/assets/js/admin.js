@@ -136,8 +136,8 @@ function injectAdminModal() {
                         <span style="color: #aaa; font-size: 12px;">OR</span>
                         <input type="text" id="moviePoster" class="premium-input" placeholder="Paste image URL" style="flex: 1;">
                     </div>
-                    <div id="uploadStatus" style="color: #FF073A; font-size: 12px; margin-top: 5px; display: none;">Uploading...</div>
-                    <img id="posterPreview" style="max-width: 100%; max-height: 200px; margin-top: 10px; display: none; border: 1px solid #FF073A; border-radius: 8px;" alt="Poster Preview">
+                    <div id="uploadStatus" style="color: #B3B3B3; font-size: 12px; margin-top: 6px; display: none;">Uploading...</div>
+                    <img id="posterPreview" style="max-width: 100%; max-height: 200px; margin-top: 10px; display: none; border: 1px solid #333333; border-radius: 8px;" alt="Poster Preview">
                 </div>
                 <div style="display: flex; gap: 15px;">
                     <div class="form-group" style="flex: 1;">
@@ -173,7 +173,7 @@ function injectAdminModal() {
                 </div>
                 <div style="display: flex; gap: 10px;">
                     <button type="submit" class="submit-btn premium-btn" id="saveBtn" style="flex: 2;">Save Movie</button>
-                    <button type="button" class="delete-btn premium-btn" id="deleteBtn" style="flex: 1; margin-top: 20px; background: rgba(255, 7, 58, 0.1); border-color: rgba(255, 7, 58, 0.5); display: none;">Delete</button>
+                    <button type="button" class="delete-btn premium-btn" id="deleteBtn" style="flex: 1; margin-top: 20px; background: rgba(233, 93, 106, 0.14); border: 1px solid rgba(233, 93, 106, 0.45); color: #F28B95; display: none;">Delete</button>
                 </div>
             </form>
         </div>
@@ -422,7 +422,7 @@ function openModal(movieData = null) {
     const uploadStatus = document.getElementById('uploadStatus');
     if (uploadStatus) {
         uploadStatus.style.display = 'none';
-        uploadStatus.style.color = '#FF073A';
+        uploadStatus.style.color = '#B3B3B3';
     }
     const preview = document.getElementById('posterPreview');
     if (preview) {
@@ -444,7 +444,7 @@ function openModal(movieData = null) {
                 if (movieData.poster.startsWith('http') || movieData.poster.startsWith('data:')) {
                     tempPreview.src = movieData.poster;
                 } else {
-                    const filename = movieData.poster.includes('.') ? movieData.poster : movieData.poster + '.webp';
+                    const filename = movieData.poster.includes('.') ? movieData.poster : movieData.poster + '.jpg';
                     tempPreview.src = '/assets/images/' + encodeURIComponent(filename);
                 }
                 tempPreview.style.display = 'block';
@@ -478,6 +478,14 @@ function closeModal() {
     document.getElementById('movieModal').style.display = 'none';
 }
 
+function notifyAdmin(message, type = 'info') {
+    if (typeof mtToast === 'function') {
+        mtToast(message, type);
+    } else {
+        alert(message);
+    }
+}
+
 async function handleMovieSubmit(e) {
     e.preventDefault();
     let trailerInput = document.getElementById('movieTrailer').value;
@@ -509,15 +517,15 @@ async function handleMovieSubmit(e) {
         });
 
         if (res.ok) {
-            alert('🎬 Movie saved successfully!');
+            notifyAdmin('Movie saved successfully.', 'success');
             closeModal();
-            location.reload();
+            setTimeout(() => location.reload(), 450);
         } else {
             const err = await res.json();
-            alert('Error: ' + err.error);
+            notifyAdmin('Error: ' + (err.error || 'Could not save movie.'), 'error');
         }
     } catch (err) {
-        alert('Connection error.');
+        notifyAdmin('Connection error. Please try again.', 'error');
     }
 }
 
@@ -546,8 +554,8 @@ async function handlePosterUpload(e) {
         try {
             saveBtn.disabled = true;
             uploadStatus.style.display = 'block';
-            uploadStatus.style.color = '#FF073A';
-            uploadStatus.textContent = 'Uploading and pushing to cloud... Please wait.';
+            uploadStatus.style.color = '#B3B3B3';
+            uploadStatus.textContent = 'Uploading poster... Please wait.';
 
             const res = await fetch('/api/upload-image', {
                 method: 'POST',
@@ -558,15 +566,15 @@ async function handlePosterUpload(e) {
             const data = await res.json();
             if (data.success) {
                 posterInput.value = data.url;
-                uploadStatus.textContent = 'Upload and auto-push completely successful!';
-                uploadStatus.style.color = '#4caf50';
+                uploadStatus.textContent = 'Poster uploaded successfully.';
+                uploadStatus.style.color = '#1ED760';
             } else {
                 throw new Error(data.error || 'Server error');
             }
         } catch (err) {
             console.error('Upload Error:', err);
             uploadStatus.textContent = err.message || 'Image upload failed. Try pasting a URL instead.';
-            uploadStatus.style.color = '#FF073A';
+            uploadStatus.style.color = '#E95D6A';
         } finally {
             saveBtn.disabled = false;
         }
@@ -585,14 +593,14 @@ async function handleDeleteMovie(id) {
         });
 
         if (res.ok) {
-            alert('🗑️ Movie deleted successfully.');
+            notifyAdmin('Movie deleted successfully.', 'success');
             closeModal();
-            location.reload();
+            setTimeout(() => location.reload(), 450);
         } else {
             const err = await res.json();
-            alert('Error deleting movie: ' + err.error);
+            notifyAdmin('Error deleting movie: ' + (err.error || 'Server error.'), 'error');
         }
     } catch (err) {
-        alert('Connection error while deleting.');
+        notifyAdmin('Connection error while deleting.', 'error');
     }
 }

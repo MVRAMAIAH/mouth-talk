@@ -35,7 +35,7 @@
         },
         terms: {
             title: 'Terms & Conditions',
-            body: 'Community reviews must reflect genuine viewing experiences submitted with valid booking codes. Abusive, misleading, or automated content may be removed to protect the integrity of word-of-mouth ratings.',
+            body: 'Community reviews must reflect genuine viewing experiences. Abusive, misleading, or automated content may be removed to protect the integrity of word-of-mouth ratings.',
         },
         contact: {
             title: 'Contact MouthTalk',
@@ -796,7 +796,7 @@
         } else {
             const noRate = document.createElement('span');
             noRate.className = 'mt-rating-count';
-            noRate.textContent = 'Awaiting first ticket-verified review.';
+            noRate.textContent = 'Awaiting first audience review.';
             ratingStrip.appendChild(noRate);
         }
 
@@ -932,7 +932,7 @@
         } else {
             const emptyMsg = document.createElement('p');
             emptyMsg.className = 'mt-breakdown-empty';
-            emptyMsg.textContent = 'Ratings appear here only after ticket-verified viewers share their perspective. No scores are seeded or estimated.';
+            emptyMsg.textContent = 'Ratings appear here only after real viewers share their perspective. No scores are seeded or estimated.';
             breakdownCard.appendChild(emptyMsg);
         }
         edRail.appendChild(breakdownCard);
@@ -964,7 +964,7 @@
         rh.textContent = 'Audience Reviews';
         const rd = document.createElement('p');
         rd.className = 'mt-section-desc';
-        rd.textContent = 'Verified opinions from ticketed viewers.';
+        rd.textContent = 'Genuine opinions from real viewers.';
         rHeadText.append(rk, rh, rd);
 
         const viewAll = document.createElement('a');
@@ -981,7 +981,7 @@
             const eh = document.createElement('h3');
             eh.textContent = 'Be the first voice on this film';
             const ep = document.createElement('p');
-            ep.textContent = `Watched ${prettyTitle}? Verify your ticket booking code to start the conversation.`;
+            ep.textContent = `Watched ${prettyTitle}? Share your perspective to start the conversation.`;
             left.append(eh, ep);
             const eBtn = document.createElement('a');
             eBtn.href = `review.html?movieId=${encodeURIComponent(movie.id)}`;

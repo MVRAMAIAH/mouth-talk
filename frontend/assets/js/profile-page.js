@@ -35,7 +35,7 @@
         },
         terms: {
             title: 'Terms & Conditions',
-            body: 'Community reviews must reflect genuine viewing experiences submitted with valid booking codes. Abusive, misleading, or automated content may be removed to protect the integrity of word-of-mouth ratings.',
+            body: 'Community reviews must reflect genuine viewing experiences. Abusive, misleading, or automated content may be removed to protect the integrity of word-of-mouth ratings.',
         },
         contact: {
             title: 'Contact MouthTalk',
@@ -501,9 +501,9 @@
             empty.className = 'mt-prof-empty';
             empty.appendChild(createIcon('film', 'mt-icon mt-icon-lg'));
             const h = document.createElement('h3');
-            h.textContent = 'No verified reviews yet';
+            h.textContent = 'No reviews yet';
             const p = document.createElement('p');
-            p.textContent = 'Pick a film you have watched and verify your ticket booking code to share your perspective.';
+            p.textContent = 'Pick a film you have watched and share your honest perspective with the community.';
             const cta = document.createElement('a');
             cta.href = 'get-started.html';
             cta.className = 'mt-btn mt-btn-primary';

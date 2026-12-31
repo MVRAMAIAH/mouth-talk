@@ -12,7 +12,7 @@
             key: 'tollywood',
             title: 'Telugu Cinema',
             pill: 'Telugu',
-            subtitle: 'Tollywood releases, discussions, and ticket-verified audience opinions.',
+            subtitle: 'Tollywood releases, discussions, and genuine audience opinions.',
             href: 'tolly.html',
             img: '../assets/images/get_started_tolly.jpg',
         },
@@ -82,7 +82,7 @@
         },
         terms: {
             title: 'Terms & Conditions',
-            body: 'Community reviews must reflect genuine viewing experiences submitted with valid booking codes. Abusive, misleading, or automated content may be removed to protect the integrity of word-of-mouth ratings.',
+            body: 'Community reviews must reflect genuine viewing experiences. Abusive, misleading, or automated content may be removed to protect the integrity of word-of-mouth ratings.',
         },
         contact: {
             title: 'Contact MouthTalk',
