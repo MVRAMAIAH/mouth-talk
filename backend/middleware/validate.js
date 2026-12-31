@@ -18,9 +18,9 @@ const handleValidation = (req, res, next) => {
 // ─── Validation Rule Sets ─────────────────────────────
 
 const reviewRules = [
-    body('bookingId').trim().notEmpty().withMessage('Booking ID is required')
+    body('bookingId').optional({ values: 'falsy' }).trim()
         .isAlphanumeric().withMessage('Booking ID must be alphanumeric')
-        .isLength({ min: 1, max: 20 }).withMessage('Booking ID too long'),
+        .isLength({ max: 20 }).withMessage('Booking ID too long'),
     body('movieId').trim().notEmpty().withMessage('Movie ID is required'),
     body('userName').trim().notEmpty().withMessage('Username is required')
         .isLength({ max: 100 }).withMessage('Username too long')

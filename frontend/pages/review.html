@@ -207,39 +207,13 @@
 
     </main>
 
-    <!-- ─── MODAL: VERIFY BOOKING ─── -->
-    <div id="verifyModal" class="mt-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="verifyModalTitle">
-        <div class="mt-modal-card">
-            <div class="mt-modal-head">
-                <div>
-                    <h2 id="verifyModalTitle">Verify Your Booking</h2>
-                    <p class="mt-modal-sub" id="verifyMovieLabel">Film: —</p>
-                </div>
-                <button type="button" class="mt-icon-btn" data-close-modal aria-label="Close modal">
-                    <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M18 6 6 18"></path>
-                        <path d="m6 6 12 12"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <div class="mt-field">
-                <label for="bookingInput">Booking ID (10 characters)</label>
-                <input type="text" id="bookingInput" class="mt-field-input code" maxlength="10" placeholder="AB12CD34EF" autocomplete="off">
-            </div>
-
-            <p id="verifyError" class="mt-modal-error" role="alert"></p>
-            <button type="button" class="mt-btn mt-btn-primary mt-modal-submit" id="verifyBtn">Verify Booking</button>
-        </div>
-    </div>
-
     <!-- ─── MODAL: WRITE REVIEW ─── -->
     <div id="reviewModal" class="mt-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="reviewModalTitle">
         <div class="mt-modal-card">
             <div class="mt-modal-head">
                 <div>
                     <h2 id="reviewModalTitle">Share Your Opinion</h2>
-                    <p class="mt-modal-sub">Your verified ticket code is attached to this review.</p>
+                    <p class="mt-modal-sub">Share your genuine thoughts on this film.</p>
                 </div>
                 <button type="button" class="mt-icon-btn" data-close-modal aria-label="Close modal">
                     <svg class="mt-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -249,14 +223,10 @@
                 </button>
             </div>
 
-            <div class="mt-verified-strip">
+            <div class="mt-verified-strip" style="grid-template-columns: 1fr;">
                 <div class="mt-verified-chip">
                     <div class="mt-verified-chip-lbl">Film</div>
                     <div class="mt-verified-chip-val" id="rmMovieName">—</div>
-                </div>
-                <div class="mt-verified-chip">
-                    <div class="mt-verified-chip-lbl">Booking Code</div>
-                    <div class="mt-verified-chip-val" id="rmBookingId">—</div>
                 </div>
             </div>
 
@@ -407,7 +377,7 @@
     <script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-analytics-compat.js" defer></script>
     <script src="../assets/js/firebase-init.js" defer></script>
     <script src="../assets/js/toast.js" defer></script>
-    <script src="../assets/js/review-page.js?v=1" defer></script>
+    <script src="../assets/js/review-page.js?v=2" defer></script>
     <script src="../assets/js/sidebar-shell.js?v=sb15" defer></script>
 </body>
 

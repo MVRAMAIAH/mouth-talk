@@ -478,7 +478,7 @@
         if (total === 0) {
             const p = document.createElement('p');
             p.className = 'mt-breakdown-empty';
-            p.textContent = 'No verified ratings yet. Share your perspective using a valid booking code.';
+            p.textContent = 'No reviews yet. Be the first to share your perspective on this film.';
             el.appendChild(p);
             return;
         }
@@ -597,11 +597,11 @@
             iconBox.className = 'mt-rev-empty-icon';
             iconBox.appendChild(createIcon('message', 'mt-icon mt-icon-lg'));
             const h = document.createElement('h2');
-            h.textContent = activeTribe ? `No reviews from ${TRIBE_NAMES[activeTribe] || activeTribe} yet` : 'No verified reviews yet';
+            h.textContent = activeTribe ? `No reviews from ${TRIBE_NAMES[activeTribe] || activeTribe} yet` : 'No reviews yet';
             const p = document.createElement('p');
             p.textContent = activeTribe
                 ? 'Switch to All Tribes to read other audience opinions, or post your own.'
-                : 'Have a valid booking code? Be the first ticketed viewer to share your opinion.';
+                : 'Be the first moviegoer to share your opinion on this film.';
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'mt-btn mt-btn-primary';
@@ -614,7 +614,7 @@
                 });
             } else {
                 btn.textContent = 'Share My Opinion';
-                btn.addEventListener('click', openVerifyModal);
+                btn.addEventListener('click', openReviewModal);
             }
             empty.append(iconBox, h, p, btn);
             feed.appendChild(empty);
@@ -1038,7 +1038,7 @@
         btnEl.textContent = orig;
     }
 
-    // ─── Modals: Verify Booking -> Post Review ────────────────────────────
+    // ─── Modal: Post Review (direct, no booking ID required) ──────────────
     function closeModals() {
         document.querySelectorAll('.mt-modal-backdrop.active').forEach((m) => m.classList.remove('active'));
         verifiedBookingId = null;
@@ -1046,69 +1046,22 @@
         verifiedMovieTitle = null;
     }
 
-    function openVerifyModal() {
+    function openReviewModal() {
         if (!pageMovieId) {
             toast('Open this page from a movie to leave a review.', 'warning');
             return;
         }
-        document.getElementById('verifyMovieLabel').textContent = `Film: ${formatTitle(pageMovieTitle || pageMovieId)}`;
-        document.getElementById('bookingInput').value = '';
-        document.getElementById('verifyError').textContent = '';
-        document.getElementById('verifyModal').classList.add('active');
-        setTimeout(() => document.getElementById('bookingInput').focus(), 60);
-    }
-
-    async function verifyBooking() {
-        const input = document.getElementById('bookingInput');
-        const errEl = document.getElementById('verifyError');
-        const btn = document.getElementById('verifyBtn');
-        const id = input.value.trim().toUpperCase();
-
-        if (id.length !== 10) {
-            errEl.textContent = 'Booking ID must be exactly 10 characters.';
-            return;
-        }
-
-        btn.disabled = true;
-        btn.textContent = 'Verifying...';
-        errEl.textContent = '';
-
-        try {
-            const res = await fetch('/api/verify-booking', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
-                body: JSON.stringify({ bookingId: id, movieId: pageMovieId }),
-            });
-            const data = await res.json();
-            if (!res.ok) {
-                errEl.textContent = data.error || 'Verification failed.';
-                btn.disabled = false;
-                btn.textContent = 'Verify Booking';
-                return;
-            }
-            verifiedBookingId = data.bookingId;
-            verifiedMovieId = data.movieId;
-            verifiedMovieTitle = data.movieTitle;
-            document.getElementById('verifyModal').classList.remove('active');
-            openReviewModal();
-        } catch {
-            errEl.textContent = 'Network error. Please try again.';
-        }
-        btn.disabled = false;
-        btn.textContent = 'Verify Booking';
-    }
-
-    function openReviewModal() {
+        verifiedMovieId = pageMovieId;
+        verifiedMovieTitle = pageMovieTitle || pageMovieId;
         document.getElementById('rmName').value = currentUser ? (currentUser.fullName || '') : '';
-        document.getElementById('rmMovieName').textContent = formatTitle(verifiedMovieTitle || pageMovieTitle);
-        document.getElementById('rmBookingId').textContent = verifiedBookingId || '—';
+        document.getElementById('rmMovieName').textContent = formatTitle(verifiedMovieTitle);
         document.getElementById('reviewText').value = '';
         document.getElementById('reviewCharCount').textContent = '0 / 5000';
         document.getElementById('reviewError').textContent = '';
         selectedRating = 0;
         updateStarPicker();
         document.getElementById('reviewModal').classList.add('active');
+        setTimeout(() => document.getElementById('reviewText')?.focus(), 60);
     }
 
     function updateStarPicker() {
@@ -1140,9 +1093,8 @@
                 headers: { 'Content-Type': 'application/json' },
                 credentials: 'include',
                 body: JSON.stringify({
-                    bookingId: verifiedBookingId,
-                    movieId: verifiedMovieId,
-                    movieTitle: verifiedMovieTitle,
+                    movieId: verifiedMovieId || pageMovieId,
+                    movieTitle: verifiedMovieTitle || pageMovieTitle,
                     userName,
                     rating: selectedRating,
                     text,
@@ -1157,7 +1109,7 @@
                 return;
             }
             closeModals();
-            toast('Your verified review is live.', 'success');
+            toast('Your review is live.', 'success');
             await reloadReviews();
         } catch {
             errEl.textContent = 'Network error. Please try again.';
@@ -1277,16 +1229,12 @@
             });
         }
 
-        // Modal wiring
-        document.getElementById('openOpinionBtn')?.addEventListener('click', openVerifyModal);
-        document.getElementById('verifyBtn')?.addEventListener('click', verifyBooking);
+        // Modal wiring (direct review modal — no booking verification)
+        document.getElementById('openOpinionBtn')?.addEventListener('click', openReviewModal);
         document.getElementById('submitReviewBtn')?.addEventListener('click', submitReview);
         document.querySelectorAll('[data-close-modal]').forEach((btn) => btn.addEventListener('click', closeModals));
         document.querySelectorAll('.mt-modal-backdrop').forEach((bd) => {
             bd.addEventListener('click', (e) => { if (e.target === bd) closeModals(); });
-        });
-        document.getElementById('bookingInput')?.addEventListener('input', (e) => {
-            e.target.value = e.target.value.toUpperCase();
         });
         document.getElementById('reviewText')?.addEventListener('input', (e) => {
             document.getElementById('reviewCharCount').textContent = `${e.target.value.length} / 5000`;

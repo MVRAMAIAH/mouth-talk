@@ -103,32 +103,14 @@ router.get('/', async (req, res) => {
     }
 });
 
-// POST /api/reviews — Submit a new review
+// POST /api/reviews — Submit a new review (no booking ID required)
 router.post('/', authMiddleware, reviewRules, async (req, res) => {
     try {
         const { bookingId, movieId, movieTitle, userName, rating, text, userBadge } = req.body;
         const uid = req.user.uid;
-        const upperBookingId = bookingId.toUpperCase();
+        const upperBookingId = bookingId ? String(bookingId).trim().toUpperCase() : null;
 
-        const bookingsCollection = getCollection('bookings');
         const reviewsCollection = getCollection('reviews');
-
-        // Verify booking ID
-        if (bookingsCollection) {
-            const doc = await bookingsCollection.findOne({ movieId, bookingId: upperBookingId });
-            if (!doc) return res.status(404).json({ error: 'Invalid booking ID' });
-            if (doc.used) return res.status(400).json({ error: 'This booking ID has already been used for a review' });
-        } else {
-            const bookings = await readJSON('bookings.json');
-            const movieBookings = bookings[movieId];
-            if (!movieBookings || !movieBookings.includes(upperBookingId)) {
-                return res.status(404).json({ error: 'Invalid booking ID' });
-            }
-            const existingReviews = await readJSON('reviews.json');
-            if (existingReviews.some(r => r.bookingId === upperBookingId)) {
-                return res.status(400).json({ error: 'This booking ID has already been used for a review' });
-            }
-        }
 
         const review = {
             _id: generateId(),
@@ -148,10 +130,6 @@ router.post('/', authMiddleware, reviewRules, async (req, res) => {
         if (reviewsCollection) {
             const result = await reviewsCollection.insertOne(review);
             review._id = result.insertedId;
-            await bookingsCollection.updateOne(
-                { movieId, bookingId: upperBookingId },
-                { $set: { used: true, usedAt: new Date() } }
-            );
         } else {
             const reviews = await readJSON('reviews.json');
             reviews.push(review);
