@@ -25,11 +25,11 @@ self.addEventListener('notificationclick', function(event) {
 });
 
 // Cache basic assets for offline stability and instant second load
-const CACHE_NAME = 'mtalk-cache-v7';
+const CACHE_NAME = 'mtalk-cache-v8';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/manifest.json',
+  '/manifest.json?v=2',
   '/assets/css/performance.css',
   '/assets/css/interactive-heading.css',
   '/assets/css/premium-buttons.css',

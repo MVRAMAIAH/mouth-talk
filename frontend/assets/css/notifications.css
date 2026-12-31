@@ -24,7 +24,7 @@
 }
 
 .notification-btn:hover {
-    color: var(--mt-primary, #FF073A);
+    color: var(--mt-primary, #1ED760);
 }
 
 .notification-badge {
@@ -43,7 +43,7 @@
     justify-content: center;
     font-weight: bold;
     border: 1px solid black;
-    box-shadow: 0 0 10px rgba(255, 7, 58, 0.4);
+    box-shadow: 0 0 10px rgba(30, 215, 96, 0.4);
 }
 
 .notification-badge.active {
@@ -56,9 +56,9 @@
     right: 0;
     width: 320px;
     background: var(--mt-bg-elevated, #0a0a0a);
-    border: 1px solid var(--mt-border-accent, rgba(255, 7, 58, 0.2));
+    border: 1px solid var(--mt-border-accent, rgba(30, 215, 96, 0.2));
     border-radius: var(--radius-lg, 16px);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(255, 7, 58, 0.05);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.9), 0 0 20px rgba(30, 215, 96, 0.05);
     display: none;
     flex-direction: column;
     z-index: var(--z-dropdown, 2000);
@@ -84,13 +84,13 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(255, 7, 58, 0.03);
+    background: rgba(30, 215, 96, 0.03);
 }
 
 .notifications-header h3 {
     font-size: var(--fs-base, 0.875rem);
     font-family: var(--font-display, 'Orbitron', sans-serif);
-    color: var(--mt-primary, #FF073A);
+    color: var(--mt-primary, #1ED760);
     margin: 0;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -131,7 +131,7 @@
 }
 
 .notification-item.unread {
-    background: rgba(255, 7, 58, 0.03);
+    background: rgba(30, 215, 96, 0.03);
 }
 
 .notification-item.unread::before {
@@ -142,7 +142,7 @@
     transform: translateY(-50%);
     width: 6px;
     height: 6px;
-    background: var(--mt-primary, #FF073A);
+    background: var(--mt-primary, #1ED760);
     border-radius: 50%;
 }
 
@@ -150,7 +150,7 @@
     width: 40px;
     height: 40px;
     border-radius: var(--radius-full, 50%);
-    border: 1px solid var(--mt-border-accent, rgba(255, 7, 58, 0.2));
+    border: 1px solid var(--mt-border-accent, rgba(30, 215, 96, 0.2));
     object-fit: cover;
     flex-shrink: 0;
 }

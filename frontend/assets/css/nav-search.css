@@ -26,7 +26,7 @@
     width: 100%;
     padding: 8px 15px;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 7, 58, 0.3);
+    border: 1px solid rgba(30, 215, 96, 0.3);
     border-radius: 20px;
     color: white;
     font-family: var(--font-body, 'Inter', sans-serif);
@@ -40,8 +40,8 @@
 }
 
 .nav-search-input:focus {
-    border-color: #FF073A;
-    box-shadow: 0 0 10px rgba(255, 7, 58, 0.4);
+    border-color: #1ED760;
+    box-shadow: 0 0 10px rgba(30, 215, 96, 0.4);
 }
 
 .search-toggle-btn {
@@ -61,7 +61,7 @@
 }
 
 .search-toggle-btn:hover {
-    color: #FF073A;
+    color: #1ED760;
     transform: scale(1.15);
 }
 
@@ -73,10 +73,10 @@
     width: 300px;
     background: rgba(10, 10, 10, 0.95);
     backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 7, 58, 0.2);
+    border: 1px solid rgba(30, 215, 96, 0.2);
     border-radius: 12px;
     margin-top: 15px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 7, 58, 0.1);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 20px rgba(30, 215, 96, 0.1);
     display: none;
     flex-direction: column;
     overflow: hidden;
@@ -105,7 +105,7 @@
 }
 
 .search-result-item:hover {
-    background: rgba(255, 7, 58, 0.1);
+    background: rgba(30, 215, 96, 0.1);
 }
 
 .search-result-avatar {
@@ -113,7 +113,7 @@
     height: 40px;
     border-radius: 50%;
     object-fit: cover;
-    border: 1px solid rgba(255, 7, 58, 0.4);
+    border: 1px solid rgba(30, 215, 96, 0.4);
 }
 
 .search-result-info {
@@ -129,7 +129,7 @@
 
 .search-result-badge {
     font-size: 10px;
-    color: #FF073A;
+    color: #1ED760;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -145,8 +145,8 @@
     width: 20px;
     height: 20px;
     margin: 0 auto 10px;
-    border: 2px solid rgba(255, 7, 58, 0.1);
-    border-top: 2px solid #FF073A;
+    border: 2px solid rgba(30, 215, 96, 0.1);
+    border-top: 2px solid #1ED760;
     border-radius: 50%;
     animation: spin 1s linear infinite;
 }
@@ -193,7 +193,7 @@
     cursor: pointer;
     transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, color 0.3s ease;
     margin-top: 15px;
-    border: 2px solid #FF073A;
+    border: 2px solid #1ED760;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -206,12 +206,12 @@
 
 .follow-btn.unfollow {
     background: transparent;
-    color: #FF073A;
+    color: #1ED760;
 }
 
 .follow-btn:hover {
     transform: scale(1.05);
-    box-shadow: 0 0 25px rgba(255, 7, 58, 0.6);
+    box-shadow: 0 0 25px rgba(30, 215, 96, 0.6);
 }
 
 .follow-btn:disabled {
@@ -225,7 +225,7 @@
     gap: 40px;
     margin-top: 25px;
     padding-top: 20px;
-    border-top: 1px solid rgba(255, 7, 58, 0.1);
+    border-top: 1px solid rgba(30, 215, 96, 0.1);
 }
 
 .stat-item {
@@ -272,14 +272,14 @@
 
 .modal-content {
     background: #0a0a0a;
-    border: 1px solid rgba(255, 7, 58, 0.3);
+    border: 1px solid rgba(30, 215, 96, 0.3);
     border-radius: 16px;
     width: 90%;
     max-width: 450px;
     max-height: 80vh;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 7, 58, 0.1);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(30, 215, 96, 0.1);
 }
 
 .modal-header {
@@ -292,7 +292,7 @@
 
 .modal-title {
     font-size: 16px;
-    color: #FF073A;
+    color: #1ED760;
     text-transform: uppercase;
 }
 
@@ -318,10 +318,10 @@
 .mutual-label {
     padding: 15px 20px 5px;
     font-size: 10px;
-    color: #FF073A;
+    color: #1ED760;
     text-transform: uppercase;
     letter-spacing: 1px;
-    background: rgba(255, 7, 58, 0.05);
+    background: rgba(30, 215, 96, 0.05);
 }
 
 .list-item {
@@ -340,7 +340,7 @@
     width: 45px;
     height: 45px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 7, 58, 0.3);
+    border: 1px solid rgba(30, 215, 96, 0.3);
     object-fit: cover;
     cursor: pointer;
 }
